@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "existing": false,
+  "directory": "content/blog",
+  "filename": "{slug}.html",
+  "format": "html",
+  "fields": {
+    "title": "title",
+    "description": "description",
+    "date": "date",
+    "updated": "updated",
+    "image": "image",
+    "imageAlt": "imageAlt",
+    "author": null,
+    "category": "category",
+    "tags": "tags",
+    "slug": null
+  },
+  "constants": {},
+  "dateFormat": "iso",
+  "tagsFormat": "list",
+  "images": {
+    "directory": "public/img/blog",
+    "url": "/img/blog"
+  },
+  "url": "/blog/{slug}",
+  "index": "/blog"
+}

@@ -1,0 +1,283 @@
+// ============================================================
+//  Blog — génération au build
+// ============================================================
+// Lit les articles de content/blog/<slug>.html (en-tête YAML simple entre
+// deux lignes « --- », puis le corps en HTML) et écrit une page statique par
+// article (blog/<slug>.html) plus la liste (blog/index.html), dans le design
+// du site. Les fichiers blog/*.html sont des artefacts générés (ignorés par
+// git) : la source de vérité est le dossier content/blog.
+// Aucune dépendance : appelé depuis vite.config.js, avant la résolution des
+// entrées multi-pages. Le contrat d'écriture est dans .got-the-ref/blog.json.
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from "fs";
+import { resolve } from "path";
+
+const SITE = "https://www.diurnstudio.fr";
+const SOURCE_DIR = "content/blog";
+
+const esc = (t) =>
+  String(t ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+// ---------- Lecture d'un article ----------
+function unquote(v) {
+  v = v.trim();
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+    return v.slice(1, -1).replace(/\\"/g, '"');
+  }
+  return v;
+}
+
+function parseFrontMatter(raw) {
+  const m = raw.replace(/^﻿/, "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) return { data: {}, body: raw };
+  const data = {};
+  let listKey = null;
+  for (const line of m[1].split(/\r?\n/)) {
+    const item = line.match(/^\s+-\s+(.*)$/);
+    if (item && listKey) {
+      data[listKey].push(unquote(item[1]));
+      continue;
+    }
+    const kv = line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
+    if (!kv) continue;
+    const [, key, value] = kv;
+    if (value === "") {
+      data[key] = [];
+      listKey = key;
+    } else if (value.startsWith("[") && value.endsWith("]")) {
+      data[key] = value.slice(1, -1).split(",").map(unquote).filter(Boolean);
+      listKey = null;
+    } else {
+      data[key] = unquote(value);
+      listKey = null;
+    }
+  }
+  return { data, body: m[2] };
+}
+
+function toDate(v) {
+  if (!v) return null;
+  const d = new Date(String(v));
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+const frDate = (d) =>
+  new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+const isoDay = (d) => d.toISOString().slice(0, 10);
+
+function readArticles(root) {
+  const dir = resolve(root, SOURCE_DIR);
+  if (!existsSync(dir)) return [];
+  const list = [];
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith(".html")) continue;
+    const raw = readFileSync(resolve(dir, file), "utf8");
+    const { data, body } = parseFrontMatter(raw);
+    const date = toDate(data.date);
+    const slug = file.replace(/\.html$/, "");
+    if (!data.title || !date || !/^[a-z0-9-]+$/i.test(slug)) continue;
+    if (String(data.draft) === "true") continue;
+    list.push({
+      slug,
+      raw,
+      title: data.title,
+      description: data.description || "",
+      date,
+      updated: toDate(data.updated),
+      image: data.image || "",
+      imageAlt: data.imageAlt || "",
+      category: data.category || "Article",
+      tags: Array.isArray(data.tags) ? data.tags : data.tags ? String(data.tags).split(",").map((s) => s.trim()) : [],
+      body,
+    });
+  }
+  return list.sort((a, b) => b.date - a.date);
+}
+
+// ---------- Gabarits ----------
+const head = ({ title, description, canonical, type, image, imageAlt, jsonLd }) => `<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Analytics (G-FGQXLJR38H) est chargé après consentement, voir /src/modules/consent.js -->
+
+    <meta name="description" content="${esc(description)}" />
+    <title>${esc(title)}</title>
+
+    <!-- Favicon (carré bleu de marque) -->
+    <!--#include partials/head-icons.html-->
+
+    <meta property="og:type" content="${type}" />
+    <meta property="og:site_name" content="Diurn Studio" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+${image ? `    <meta property="og:image" content="${esc(image)}" />\n    <meta property="og:image:alt" content="${esc(imageAlt)}" />\n` : ""}
+    <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}" />
+    <meta name="twitter:title" content="${esc(title)}" />
+    <meta name="twitter:description" content="${esc(description)}" />
+${image ? `    <meta name="twitter:image" content="${esc(image)}" />\n` : ""}
+    <link rel="canonical" href="${canonical}" />
+
+    <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2).replace(/</g, "\\u003c")}
+    </script>
+  </head>
+  <body>
+    <!--#include partials/nav.html-->
+`;
+
+const tail = `
+    <!--#include partials/footer.html-->
+
+    <!--#include partials/overlays.html-->
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+`;
+
+const absolute = (u) => (/^https?:\/\//.test(u) ? u : u ? SITE + (u.startsWith("/") ? u : "/" + u) : "");
+
+const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.webp" alt="" width="40" height="40" /><span>Par <strong>Jérémy Bendenoun</strong>, Diurn Studio, designer et développeur web à Nice</span></p>`;
+
+export function renderArticle(a) {
+  const canonical = `${SITE}/blog/${a.slug}`;
+  const image = absolute(a.image);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: a.title,
+    description: a.description,
+    datePublished: isoDay(a.date),
+    dateModified: isoDay(a.updated || a.date),
+    mainEntityOfPage: canonical,
+    author: { "@type": "Person", name: "Jérémy Bendenoun" },
+    publisher: { "@type": "Organization", name: "Diurn Studio", url: SITE },
+    ...(image ? { image } : {}),
+  };
+  const cover = a.image
+    ? `            <figure class="article-cover"><img src="${esc(a.image)}" alt="${esc(a.imageAlt)}" loading="eager" /></figure>\n`
+    : "";
+  return (
+    head({ title: `${a.title} | Diurn Studio`, description: a.description, canonical, type: "article", image, imageAlt: a.imageAlt, jsonLd }) +
+    `
+    <main class="article-page" id="main">
+      <article>
+        <header class="article-hero">
+          <div class="article-wrap">
+            <p class="article-hero__meta"><a href="/">Accueil</a><span aria-hidden="true">·</span><a href="/blog">Blog</a><span aria-hidden="true">·</span><span>Publié le <time datetime="${isoDay(a.date)}">${frDate(a.date)}</time></span></p>
+            <h1 class="article-hero__title">${esc(a.title)}</h1>
+${a.description ? `            <p class="article-hero__lede">${esc(a.description)}</p>\n` : ""}            ${byline}
+          </div>
+          <div class="article-hero__fade" aria-hidden="true"></div>
+        </header>
+
+        <div class="article-body" data-nav-light>
+          <div class="article-wrap">
+${cover}            <div class="article-content">
+${a.body}
+            </div>
+          </div>
+          <div class="article-end" aria-hidden="true"></div>
+        </div>
+      </article>
+    </main>
+` +
+    tail
+  );
+}
+
+export function renderIndex(articles) {
+  const canonical = `${SITE}/blog`;
+  const title = "Blog | Diurn Studio";
+  const description = "Les articles de Diurn Studio : sites web sur mesure, design graphique et branding.";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Blog Diurn Studio",
+    url: canonical,
+    hasPart: articles.map((a) => ({ "@type": "BlogPosting", headline: a.title, url: `${SITE}/blog/${a.slug}` })),
+  };
+  const cards = articles
+    .map(
+      (a) => `                <li>
+                  <a class="article-card" href="/blog/${a.slug}">
+${a.image ? `                    <span class="article-card__media"><img src="${esc(a.image)}" alt="${esc(a.imageAlt)}" loading="lazy" /></span>\n` : ""}                    <span class="article-card__kicker">${esc(a.category)}</span>
+                    <h3 class="article-card__title">${esc(a.title)}</h3>
+                    <p class="article-card__desc">${esc(a.description)}</p>
+                    <p class="article-card__more">Lire l'article <span aria-hidden="true">→</span></p>
+                  </a>
+                </li>`
+    )
+    .join("\n");
+  const list = articles.length
+    ? `              <ul class="article-related__grid" role="list">\n${cards}\n              </ul>`
+    : `              <p>Les premiers articles arrivent bientôt.</p>`;
+  return (
+    head({ title, description, canonical, type: "website", image: "", imageAlt: "", jsonLd }) +
+    `
+    <main class="article-page" id="main">
+      <article>
+        <header class="article-hero">
+          <div class="article-wrap">
+            <p class="article-hero__meta"><a href="/">Accueil</a><span aria-hidden="true">·</span><span>Blog</span></p>
+            <h1 class="article-hero__title">Le blog de Diurn Studio</h1>
+            <p class="article-hero__lede">${esc(description)}</p>
+          </div>
+          <div class="article-hero__fade" aria-hidden="true"></div>
+        </header>
+
+        <div class="article-body" data-nav-light>
+          <div class="article-wrap">
+            <section class="article-related article-related--guides" aria-labelledby="blog-liste-titre">
+              <h2 class="article-related__title" id="blog-liste-titre">Les articles</h2>
+${list}
+            </section>
+          </div>
+          <div class="article-end" aria-hidden="true"></div>
+        </div>
+      </article>
+    </main>
+` +
+    tail
+  );
+}
+
+function writeIfChanged(file, content) {
+  if (existsSync(file) && readFileSync(file, "utf8") === content) return;
+  writeFileSync(file, content);
+}
+
+export function generateBlog(root) {
+  const dir = resolve(root, "blog");
+  mkdirSync(dir, { recursive: true });
+  const articles = readArticles(root);
+
+  const wanted = new Set(articles.map((a) => `${a.slug}.html`));
+  wanted.add("index.html");
+  for (const file of readdirSync(dir)) {
+    if (file.endsWith(".html") && !wanted.has(file)) rmSync(resolve(dir, file));
+  }
+
+  const input = {};
+  const fingerprints = {};
+  const template = readFileSync(resolve(root, "src/blog/generate.js"), "utf8");
+  for (const a of articles) {
+    const target = resolve(dir, `${a.slug}.html`);
+    writeIfChanged(target, renderArticle(a));
+    fingerprints[target] = a.raw + template;
+    input[`blog_${a.slug.replace(/[^a-z0-9]/gi, "_")}`] = target;
+  }
+  const indexFile = resolve(dir, "index.html");
+  writeIfChanged(indexFile, renderIndex(articles));
+  input.blogIndex = indexFile;
+  fingerprints[indexFile] = articles.map((a) => a.raw).join("\n") + template;
+  return { input, fingerprints };
+}

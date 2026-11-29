@@ -25,6 +25,7 @@ const STORE = "src/data/sitemap-lastmod.json";
 // Fichiers sources dont dépend une page générée (pour la date git).
 const GENERATED_SOURCES = {
   "realisations/": ["src/data/caseStudies.js", "src/case-study/render.js"],
+  "blog/": ["content/blog", "src/blog/generate.js"],
 };
 
 // fingerprints : { cheminAbsolu: texte } remplace, pour une page, le HTML

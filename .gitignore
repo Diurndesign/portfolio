@@ -7,6 +7,9 @@ dist/
 # Pages d'études de cas générées (source : src/data/caseStudies.js)
 /realisations/
 
+# Pages du blog générées (source : content/blog/)
+/blog/
+
 # Vite cache
 .vite/
 
