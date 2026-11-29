@@ -4,13 +4,18 @@ import { resolve } from "path";
 import { fileURLToPath } from "url";
 import { readFileSync } from "fs";
 import { generateCaseStudies } from "./src/case-study/generate.js";
+import { generateBlog } from "./src/blog/generate.js";
 import { sitemap } from "./src/sitemap/sitemap.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 
 // Génère les pages d'études de cas (realisations/<slug>.html) à partir
 // des données, AVANT que Vite ne résolve les entrées.
-const { input: caseStudyInput, fingerprints } = generateCaseStudies(root);
+const { input: caseStudyInput, fingerprints: caseFingerprints } = generateCaseStudies(root);
+
+// Blog : une page par article de content/blog/<slug>.html + la liste /blog.
+const { input: blogInput, fingerprints: blogFingerprints } = generateBlog(root);
+const fingerprints = { ...caseFingerprints, ...blogFingerprints };
 
 // Inclusion de fragments HTML partagés (aucune dépendance npm).
 // Dans une page : <!--#include partials/footer.html--> est remplacé par le
@@ -161,6 +166,8 @@ export default defineConfig(() => ({
         notFound: resolve(root, "404.html"),
         // Pages d'études de cas générées depuis src/data/caseStudies.js
         ...caseStudyInput,
+        // Pages du blog générées depuis content/blog/
+        ...blogInput,
       },
     },
   },
