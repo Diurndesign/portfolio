@@ -24,5 +24,6 @@
     "url": "/img/blog"
   },
   "url": "/blog/{slug}",
-  "index": "/blog"
+  "index": "/blog",
+  "webhook": null
 }
