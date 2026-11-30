@@ -1,6 +1,7 @@
 // ============================================================
 //  Blog — génération au build
 // ============================================================
+// La liste /blog reste en noindex (hors sitemap) tant qu'aucun article n'est publié.
 // Lit les articles de content/blog/<slug>.html (en-tête YAML simple entre
 // deux lignes « --- », puis le corps en HTML) et écrit une page statique par
 // article (blog/<slug>.html) plus la liste (blog/index.html), dans le design
@@ -99,7 +100,7 @@ function readArticles(root) {
 }
 
 // ---------- Gabarits ----------
-const head = ({ title, description, canonical, type, image, imageAlt, jsonLd }) => `<!DOCTYPE html>
+const head = ({ title, description, canonical, type, image, imageAlt, jsonLd, noindex = false }) => `<!DOCTYPE html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
@@ -107,7 +108,7 @@ const head = ({ title, description, canonical, type, image, imageAlt, jsonLd }) 
     <!-- Google Analytics (G-FGQXLJR38H) est chargé après consentement, voir /src/modules/consent.js -->
 
     <meta name="description" content="${esc(description)}" />
-    <title>${esc(title)}</title>
+${noindex ? `    <meta name="robots" content="noindex, follow" />\n` : ""}    <title>${esc(title)}</title>
 
     <!-- Favicon (carré bleu de marque) -->
     <!--#include partials/head-icons.html-->
@@ -221,7 +222,7 @@ ${a.image ? `                    <span class="article-card__media"><img src="${e
     ? `              <ul class="article-related__grid" role="list">\n${cards}\n              </ul>`
     : `              <p>Les premiers articles arrivent bientôt.</p>`;
   return (
-    head({ title, description, canonical, type: "website", image: "", imageAlt: "", jsonLd }) +
+    head({ title, description, canonical, type: "website", image: "", imageAlt: "", jsonLd, noindex: articles.length === 0 }) +
     `
     <main class="article-page" id="main">
       <article>
