@@ -427,7 +427,7 @@ En cherchant ${qui} à ${ville} sur Google Maps, je suis tombé sur ${nom}. [Un 
 
 ${constats.join("\n\n")}
 
-Je suis Jérémy, designer et développeur web près de Nice. Je crée des sites d'une page sur mesure, à partir de 900 € et en deux semaines, à votre nom et sans abonnement obligatoire.
+Je suis Jérémy, designer et développeur web près de Nice. Je crée des sites d'une page sur mesure, à partir de 1 500 € et en deux semaines, à votre nom et sans abonnement obligatoire.
 
 Si cela vous intéresse, je vous montre en 30 minutes ce que cela donnerait pour vous : ${CALENDLY}
 
