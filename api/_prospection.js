@@ -429,7 +429,7 @@ ${constats.join("\n\n")}
 
 Je suis Jérémy, designer et développeur web près de Nice. Je crée des sites d'une page sur mesure, à partir de 1 500 € et en deux semaines, à votre nom et sans abonnement obligatoire.
 
-Si cela vous intéresse, je vous montre en 30 minutes ce que cela donnerait pour vous : ${CALENDLY}
+Si cela vous intéresse, je vous montre en 15 minutes ce que cela donnerait pour vous : ${CALENDLY}
 
 Bonne journée,
 ${SIGNATURE}
@@ -453,7 +453,7 @@ En le parcourant, j'ai remarqué trois points qui peuvent freiner un futur clien
 
 Je suis Jérémy, designer et développeur web près de Nice. Je conçois des sites de cabinets sobres et clairs, dans le respect des règles de communication de la profession : une page par domaine d'intervention, vos honoraires présentés simplement si vous le souhaitez, une prise de rendez-vous en ligne, et un bon référencement sur « avocat ${ville} ».
 
-Je peux vous montrer en 30 minutes ce que cela donnerait pour votre cabinet : ${CALENDLY}
+Je peux vous montrer en 15 minutes ce que cela donnerait pour votre cabinet : ${CALENDLY}
 
 Bien à vous,
 ${SIGNATURE}
@@ -478,7 +478,7 @@ Pour un cabinet, le site est souvent la première impression d'un futur client :
 
 Je suis Jérémy, designer et développeur web près de Nice. Je conçois des sites d'architectes sur mesure : grandes photos, une fiche par projet, un classement par type, et une interface pour ajouter vos réalisations vous-même.
 
-Je peux vous montrer en 30 minutes, en visio ou à votre cabinet, ce que cela donnerait pour vous : ${CALENDLY}
+Je peux vous montrer en 15 minutes, en visio ou à votre cabinet, ce que cela donnerait pour vous : ${CALENDLY}
 
 Bien à vous,
 ${SIGNATURE}

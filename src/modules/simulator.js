@@ -124,9 +124,9 @@ function renderResult(answers, offre) {
     ${inclus}
     <h3 class="sim__subtitle">Pour réduire la facture</h3>
     <ul class="sim__tips">${list.map((t) => `<li>${t}</li>`).join("")}</ul>
-    <p class="sim__note">Estimation indicative, établie à partir de mes tarifs publiés. Le prix exact est fixé dans un devis gratuit, après un échange de 30&nbsp;minutes.</p>
+    <p class="sim__note">Estimation indicative, établie à partir de mes tarifs publiés. Le prix exact est fixé dans un devis gratuit, après un échange de 15&nbsp;minutes.</p>
     <div class="sim__actions">
-      <a class="sim__next" href="${CALENDLY}" target="_blank" rel="noopener" data-calendly>Réserver un appel de 30&nbsp;min</a>
+      <a class="sim__next" href="${CALENDLY}" target="_blank" rel="noopener" data-calendly>Réserver un appel de 15&nbsp;min</a>
       <button class="sim__restart" type="button" data-sim-restart>Refaire l'estimation</button>
     </div>
     <form class="sim__lead" novalidate data-sim-lead>
