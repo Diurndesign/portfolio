@@ -32,13 +32,13 @@ export const caseStudies = [
     seo: {
       title: "Site d'un institut de beauté à Nice : The Beauty Corner",
       description:
-        "Le site sur mesure de The Beauty Corner, institut de beauté à Nice : livré en 2 semaines, avec avant/après, réservation Planity et avis Google.",
+        "Le site de The Beauty Corner, institut de beauté à Nice : livré en 2 semaines, avec avant/après, réservation Planity et avis Google.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-beauty-corner.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/beauty-corner",
     },
     breadcrumb: "The Beauty Corner",
     cat: "Site internet",
-    h1: "The Beauty Corner : le site sur mesure d'un institut de beauté à Nice",
+    h1: "The Beauty Corner : le site d'un institut de beauté à Nice",
     intro:
       "Alexandra tient The Beauty Corner, un institut de beauté à Nice. J'ai conçu et codé son site internet : un site à son image, qu'elle met à jour seule et qui l'aide à être trouvée sur Google.",
     hero: {
@@ -111,7 +111,7 @@ export const caseStudies = [
     ],
     cta: {
       heading: "Vous tenez un institut ou un commerce à Nice ?",
-      text: "Je crée des sites sur mesure qui rassurent vos futures clientes, se relient à vos outils de réservation et vous aident à être trouvé sur Google. Parlons de votre projet lors d'un court appel.",
+      text: "Je crée des sites qui rassurent vos futures clientes, se relient à vos outils de réservation et vous aident à être trouvé sur Google. Parlons de votre projet lors d'un court appel.",
     },
   },
   {
@@ -119,7 +119,7 @@ export const caseStudies = [
     seo: {
       title: "Identité visuelle d'architecte d'intérieur à Nice : Gdunan | Diurn Studio",
       description:
-        "L'identité complète de Gdunan, architecte d'intérieur à Nice : monogramme GD, site codé sur mesure, carte de visite gaufrée et shooting photo.",
+        "L'identité complète de Gdunan, architecte d'intérieur à Nice : monogramme GD, site internet, carte de visite gaufrée et shooting photo.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-gdunan.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/gdunan",
     },
@@ -159,7 +159,7 @@ export const caseStudies = [
             text: "Deux lettres réduites à l'essentiel, assez simples pour être lisibles en petit sur un écran de téléphone et assez fortes pour tenir seules sur un support imprimé.",
           },
           {
-            title: "Un site internet codé sur mesure.",
+            title: "Un site internet dessiné et codé.",
             text: "J'ai mené la conception et la direction artistique du site, puis son développement. Il a été pensé aussi soigneusement pour le mobile que pour l'ordinateur.",
           },
           {
