@@ -17,10 +17,10 @@ const CALENDLY = "https://calendly.com/diurnstudio/appel-decouvert";
 
 // Tarifs publiés (combien-coute-site-internet-nice.html, tableau des tarifs)
 const OFFRES = {
-  onepage: { label: "Site d'une page sur mesure", min: 1500, max: 1800, weeks: [2, 2] },
+  onepage: { label: "Site d'une page", min: 1500, max: 1800, weeks: [2, 2] },
   vitrine: { label: "Site vitrine (4 à 6 pages)", min: 1800, max: 3200, weeks: [3, 5] },
   refonte: { label: "Refonte de votre site", min: 1500, max: 3500, weeks: [3, 6] },
-  boutique: { label: "Boutique en ligne Shopify sur mesure", min: 3000, max: 6000, weeks: [4, 8] },
+  boutique: { label: "Boutique en ligne Shopify", min: 3000, max: 6000, weeks: [4, 8] },
   logo: { label: "Identité visuelle essentielle", min: 1500, max: null, weeks: [2, 3] },
 };
 const LOGO_PRIX = 1500;

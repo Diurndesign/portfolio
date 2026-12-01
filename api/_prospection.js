@@ -427,7 +427,7 @@ En cherchant ${qui} à ${ville} sur Google Maps, je suis tombé sur ${nom}. [Un 
 
 ${constats.join("\n\n")}
 
-Je suis Jérémy, designer et développeur web près de Nice. Je crée des sites d'une page sur mesure, à partir de 1 500 € et en deux semaines, à votre nom et sans abonnement obligatoire.
+Je suis Jérémy, designer et développeur web près de Nice. Je dessine et je code des sites d'une page, à partir de 1 500 € et en deux semaines, à votre nom et sans abonnement obligatoire.
 
 Si cela vous intéresse, je vous montre en 15 minutes ce que cela donnerait pour vous : ${CALENDLY}
 
@@ -476,7 +476,7 @@ En parcourant votre site, j'ai remarqué trois points :
 
 Pour un cabinet, le site est souvent la première impression d'un futur client : vos projets y méritent la même exigence que sur le chantier.
 
-Je suis Jérémy, designer et développeur web près de Nice. Je conçois des sites d'architectes sur mesure : grandes photos, une fiche par projet, un classement par type, et une interface pour ajouter vos réalisations vous-même.
+Je suis Jérémy, designer et développeur web près de Nice. Je conçois des sites d'architectes : grandes photos, une fiche par projet, un classement par type, et une interface pour ajouter vos réalisations vous-même.
 
 Je peux vous montrer en 15 minutes, en visio ou à votre cabinet, ce que cela donnerait pour vous : ${CALENDLY}
 
@@ -498,7 +498,7 @@ J'ai remarqué trois points qui vous font probablement perdre des clients :
 2. ${liste[1]}
 3. ${liste[2]}
 
-Je suis Jérémy, designer et développeur web près de Nice. Je refais des sites comme le vôtre sur mesure, en gardant votre nom de domaine et votre place sur Google, et sans abonnement à une plateforme.
+Je suis Jérémy, designer et développeur web près de Nice. Je refais des sites comme le vôtre, en gardant votre nom de domaine et votre place sur Google, et sans abonnement à une plateforme.
 
 Vous pouvez voir la note de votre site en 1 minute, gratuitement et sans inscription : https://www.diurnstudio.fr/diagnostic-site-gratuit. Et si vous voulez en parler, il suffit de me répondre.
 

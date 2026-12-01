@@ -44,7 +44,7 @@ export const projects = [
       height: 2160,
     },
     detail: {
-      cat: "Site internet · Sur mesure",
+      cat: "Site internet",
       stack: ["Design web", "Développement", "Espace admin", "Supabase", "SEO local"],
       sections: [
         { heading: "Contexte", text: "Alexandra, esthéticienne depuis 20 ans et spécialiste de la dermopigmentation des sourcils, tient un institut à Nice. Ses clientes la découvraient sur Instagram et réservaient sur Planity, mais il lui manquait un site à elle." },
