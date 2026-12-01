@@ -1,5 +1,6 @@
 // Génère les images de partage (Open Graph / X) par page, dans public/img/og/.
 // Usage : node scripts/og-images.mjs   (nécessite Playwright + Chromium)
+// Une partie seulement : ONLY=graphiste-nice,guides node scripts/og-images.mjs
 // Format : 1200 × 630 rendu en ×2, soit 2400 × 1260 comme og-cover.png.
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
@@ -32,7 +33,7 @@ const pages = [
     theme: "blue",
     eyebrow: "Guide · prix 2026",
     kicker: "Prix d'un site internet à Nice",
-    title: "900&nbsp;€ <span class=\"arrow\">→</span> 4&nbsp;500&nbsp;€",
+    title: "1&nbsp;500&nbsp;€ <span class=\"arrow\">→</span> 6&nbsp;000&nbsp;€",
     titleSize: 175,
     sub: "La grille réelle, poste par poste.",
   },
@@ -42,7 +43,7 @@ const pages = [
     eyebrow: "Identité de marque",
     kicker: "Graphiste à",
     title: "Nice",
-    sub: "Logo dès 700&nbsp;€ · charte graphique · print &amp; web",
+    sub: "Identité visuelle dès 1&nbsp;500&nbsp;€ · print &amp; web",
   },
   {
     file: "creation-site-internet-nice",
@@ -50,7 +51,7 @@ const pages = [
     eyebrow: "43,70° N · 7,26° E",
     kicker: "Création de site internet",
     title: "Nice",
-    sub: "Sur mesure, dès 900&nbsp;€ · un seul interlocuteur",
+    sub: "Dès 1&nbsp;500&nbsp;€ · un seul interlocuteur",
   },
   {
     file: "creation-site-internet-cannes",
@@ -145,7 +146,7 @@ const pages = [
   {
     file: "site-one-page-nice",
     theme: "blue",
-    eyebrow: "Dès 900&nbsp;€ · 2 semaines",
+    eyebrow: "Dès 1&nbsp;500&nbsp;€ · 2 semaines",
     kicker: "Site one page à",
     title: "Nice",
     sub: "Une seule page, sur mesure, pensée pour Google",
@@ -174,6 +175,15 @@ const pages = [
     title: "charte graphique",
     titleSize: 120,
     sub: "Moderniser sans perdre ce qui fait votre marque",
+  },
+  {
+    file: "identite-de-marque",
+    theme: "cream",
+    eyebrow: "Studio de design · Nice",
+    kicker: "Création d'",
+    title: "identité de marque",
+    titleSize: 120,
+    sub: "Logo, couleurs, typographies, et le site qui les porte",
   },
   {
     file: "wix-ou-squarespace",
@@ -216,9 +226,9 @@ body{background:${bg};color:${fg};font-family:"Helvetica Neue",Arial,sans-serif;
 </body></html>`;
 };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
-for (const p of pages) {
+for (const p of pages.filter((x) => !process.env.ONLY || process.env.ONLY.split(",").includes(x.file))) {
   await page.setContent(html(p), { waitUntil: "load" });
   await page.evaluate(async () => { await document.fonts.load('40px HPLight'); await document.fonts.load('40px HPXLight'); await document.fonts.ready; });
   await page.screenshot({ path: resolve(outDir, `${p.file}.png`) });
