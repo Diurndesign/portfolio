@@ -17,7 +17,7 @@ const CALENDLY = "https://calendly.com/diurnstudio/appel-decouvert";
 
 // Tarifs publiés (combien-coute-site-internet-nice.html, tableau des tarifs)
 const OFFRES = {
-  onepage: { label: "Site d'une page sur mesure", min: 900, max: 1500, weeks: [2, 2] },
+  onepage: { label: "Site d'une page sur mesure", min: 1500, max: 1800, weeks: [2, 2] },
   vitrine: { label: "Site vitrine (4 à 6 pages)", min: 1800, max: 3200, weeks: [3, 5] },
   refonte: { label: "Refonte de votre site", min: 1500, max: 3500, weeks: [3, 6] },
   boutique: { label: "Boutique en ligne Shopify sur mesure", min: 3000, max: 6000, weeks: [4, 8] },
@@ -67,7 +67,7 @@ function conseils(answers, offre) {
   const plafond = BUDGET_MAX[answers.budget];
   if (answers.projet === "vitrine" || answers.projet === "refonte") {
     list.push(
-      `Commencer par un site d'une page (à partir de ${euros(900)}), puis ajouter des pages quand votre activité grandit&nbsp;: le site est conçu pour évoluer.`
+      `Commencer par un site d'une page (à partir de ${euros(1500)}), puis ajouter des pages quand votre activité grandit&nbsp;: le site est conçu pour évoluer.`
     );
   }
   if (answers.projet === "boutique") {
