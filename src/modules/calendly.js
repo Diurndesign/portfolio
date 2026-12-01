@@ -29,7 +29,7 @@ function build() {
   modal.className = "booking";
   modal.setAttribute("role", "dialog");
   modal.setAttribute("aria-modal", "true");
-  modal.setAttribute("aria-label", "Réserver un appel découverte de 30 minutes");
+  modal.setAttribute("aria-label", "Réserver un appel découverte de 15 minutes");
   modal.hidden = true;
   modal.innerHTML = `
     <div class="booking__backdrop" data-booking-close></div>
