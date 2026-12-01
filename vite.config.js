@@ -162,6 +162,7 @@ export default defineConfig(() => ({
         ecommerceNice: resolve(root, "creation-site-e-commerce-nice.html"),
         logoNice: resolve(root, "creation-logo-nice.html"),
         refonteCharte: resolve(root, "refonte-charte-graphique.html"),
+        identiteMarque: resolve(root, "identite-de-marque.html"),
         wixOuSquarespace: resolve(root, "wix-ou-squarespace.html"),
         notFound: resolve(root, "404.html"),
         // Pages d'études de cas générées depuis src/data/caseStudies.js
