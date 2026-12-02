@@ -8,6 +8,8 @@
 // (« chezDiurn ») et une suite de capitales (IA, FAQ…) devient illisible.
 // Ces capitales sont enveloppées dans <span class="caps">, affichées en
 // minuscules, donc en petites capitales nettes. Le texte ne change pas.
+// Exception à la capitale initiale : le T orné se lit comme un I
+// (« Irouvé sur Google ») ; un titre qui commence par T le garde droit.
 // Les noms de projets (cartes, fiches) gardent leur graphie : seules
 // leurs suites de capitales sont adoucies.
 
@@ -47,7 +49,7 @@ function wrapText(node) {
     const initial = !seenLetter;
     // capitale initiale du titre : gardée ; ailleurs, adoucie (sauf noms
     // de projets, où seules les suites de capitales le sont)
-    const keep = match.length === 1 && (initial || brand);
+    const keep = match.length === 1 && (initial || brand) && !(initial && match === "T");
     const start = initial && match.length > 1 ? 1 : 0;
     if (!keep && match.length > start) {
       if (index + start > last) frag.appendChild(document.createTextNode(text.slice(last, index + start)));
