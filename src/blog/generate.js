@@ -148,6 +148,39 @@ const absolute = (u) => (/^https?:\/\//.test(u) ? u : u ? SITE + (u.startsWith("
 
 const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.webp" alt="" width="40" height="40" /><span>Par <strong>Jérémy Bendenoun</strong>, Diurn Studio, designer et développeur web à Nice</span></p>`;
 
+// Les guides du site (pages écrites à la main), repris sous chaque article
+// et sur la page du blog : un lecteur arrivé par un article trouve la suite.
+const GUIDES = [
+  { href: "/combien-coute-site-internet-nice", kicker: "Prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Ce qui fait vraiment varier le tarif, et comment obtenir un devis clair." },
+  { href: "/site-sur-mesure-ou-wix-squarespace", kicker: "Comparatif", title: "Coder son site ou utiliser Wix ou Squarespace&nbsp;?", desc: "Propriété, référencement, performances et coût sur la durée." },
+  { href: "/wix-ou-squarespace", kicker: "Comparatif", title: "Wix ou Squarespace&nbsp;: lequel choisir&nbsp;?", desc: "Les deux plateformes comparées sans jargon." },
+  { href: "/site-avec-ia-ou-developpeur", kicker: "IA", title: "Faire son site avec l'IA ou un développeur&nbsp;?", desc: "Ce que l'IA sait faire, ses limites cachées, et quand faire appel à un professionnel." },
+  { href: "/refonte-site-et-charte-graphique", kicker: "Refonte", title: "Refaire son site et sa charte graphique en même temps&nbsp;?", desc: "Quand tout revoir, et quand s'en tenir à un seul chantier." },
+];
+
+// Sous chaque article : le service, les réalisations et le prix, pour que
+// chaque article mène à l'étape suivante.
+const NEXT_STEPS = [
+  { href: "/creation-site-internet-nice", kicker: "Le service", title: "Création de site internet à Nice", desc: "Un site dessiné et codé par la même personne, dès 1&nbsp;500&nbsp;€." },
+  { href: "/realisations", kicker: "Les réalisations", title: "Identités et sites réalisés", desc: "Duova, The Beauty Corner, Gdunan, Ewa FLR et les autres projets du studio." },
+  { href: "/combien-coute-site-internet-nice", kicker: "Le prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Les tarifs, et ce qui les fait varier." },
+];
+
+function linkCards(items) {
+  return items
+    .map(
+      (c) => `                <li>
+                  <a class="article-card" href="${c.href}">
+                    <span class="article-card__kicker">${c.kicker}</span>
+                    <h3 class="article-card__title">${c.title}</h3>
+                    <p class="article-card__desc">${c.desc}</p>
+                    <p class="article-card__more">Lire <span aria-hidden="true">→</span></p>
+                  </a>
+                </li>`
+    )
+    .join("\n");
+}
+
 export function renderArticle(a) {
   const canonical = `${SITE}/blog/${a.slug}`;
   const image = absolute(a.image);
@@ -185,6 +218,12 @@ ${a.description ? `            <p class="article-hero__lede">${esc(a.description
 ${cover}            <div class="article-content">
 ${a.body}
             </div>
+            <section class="article-related" aria-labelledby="suite-titre">
+              <h2 class="article-related__title" id="suite-titre">Pour aller plus loin</h2>
+              <ul class="article-related__grid" role="list">
+${linkCards(NEXT_STEPS)}
+              </ul>
+            </section>
           </div>
           <div class="article-end" aria-hidden="true"></div>
         </div>
@@ -240,6 +279,12 @@ ${a.image ? `                    <span class="article-card__media"><img src="${e
             <section class="article-related article-related--guides" aria-labelledby="blog-liste-titre">
               <h2 class="article-related__title" id="blog-liste-titre">Les articles</h2>
 ${list}
+            </section>
+            <section class="article-related article-related--guides" aria-labelledby="blog-guides-titre">
+              <h2 class="article-related__title" id="blog-guides-titre">Les guides</h2>
+              <ul class="article-related__grid" role="list">
+${linkCards(GUIDES)}
+              </ul>
             </section>
           </div>
           <div class="article-end" aria-hidden="true"></div>

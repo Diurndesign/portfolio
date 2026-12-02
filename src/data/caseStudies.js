@@ -345,6 +345,11 @@ export const caseStudies = [
         ],
       },
     ],
+    related: [
+      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
+      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+      { kicker: "Le guide", title: "Site avec l'IA ou un développeur ?", href: "/site-avec-ia-ou-developpeur" },
+    ],
     cta: {
       heading: "Votre marque mérite d'être pensée jusqu'au bout ?",
       text: "Le nom, le logo, les couleurs et le site : je les conçois ensemble, comme pour Duova. Parlons de votre projet lors d'un court appel.",
@@ -480,6 +485,11 @@ export const caseStudies = [
         ],
       },
     ],
+    related: [
+      { kicker: "Le service", title: "Création de site internet à Nice", href: "/creation-site-internet-nice" },
+      { kicker: "Le guide", title: "Prix d'un site internet à Nice", href: "/combien-coute-site-internet-nice" },
+      { kicker: "Le comparatif", title: "Wix, Squarespace ou site codé ?", href: "/site-sur-mesure-ou-wix-squarespace" },
+    ],
     cta: {
       heading: "Vous tenez un institut ou un commerce à Nice ?",
       text: "Je crée des sites qui rassurent vos futures clientes, se relient à vos outils de réservation et vous aident à être trouvé sur Google. Parlons de votre projet lors d'un court appel.",
@@ -581,6 +591,11 @@ export const caseStudies = [
           "C'est l'intérêt de confier l'identité et le site à la même personne : rien ne se perd entre le graphiste et le développeur, parce qu'il n'y en a qu'un.",
         ],
       },
+    ],
+    related: [
+      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
+      { kicker: "Le service", title: "Création de site internet à Nice", href: "/creation-site-internet-nice" },
+      { kicker: "Le guide", title: "Refaire son site et sa charte ensemble ?", href: "/refonte-site-et-charte-graphique" },
     ],
     cta: {
       heading: "Votre marque mérite la même cohérence ?",
@@ -696,6 +711,11 @@ export const caseStudies = [
         ],
       },
     ],
+    related: [
+      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
+      { kicker: "Le service", title: "Création de logo à Nice", href: "/creation-logo-nice" },
+      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+    ],
     cta: {
       heading: "Restaurant, traiteur ou chef à domicile ?",
       text: "Je crée des identités qui tiennent sur un menu comme sur un écran de téléphone, et le site qui va avec. Parlons de votre projet lors d'un court appel.",
@@ -803,6 +823,11 @@ export const caseStudies = [
         ],
         images: [{ src: "/img/projets/elo-3.webp", alt: "Composition florale avec le logo Elo Ab", width: 1000, height: 1254, narrow: true }],
       },
+    ],
+    related: [
+      { kicker: "Le service", title: "Refonte de charte graphique", href: "/refonte-charte-graphique" },
+      { kicker: "Le guide", title: "Refaire son site et sa charte ensemble ?", href: "/refonte-site-et-charte-graphique" },
+      { kicker: "Le service", title: "Création de logo à Nice", href: "/creation-logo-nice" },
     ],
     cta: {
       heading: "Votre logo ne raconte pas votre métier ?",
@@ -923,6 +948,11 @@ export const caseStudies = [
         ],
       },
     ],
+    related: [
+      { kicker: "Le service", title: "Création de logo à Nice", href: "/creation-logo-nice" },
+      { kicker: "Le service", title: "Graphiste à Nice", href: "/graphiste-nice" },
+      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
+    ],
     cta: {
       heading: "Votre commerce mérite une image qu'on retient ?",
       text: "Logo, mascotte ou identité complète : je dessine des marques qui ont du caractère et je les décline sur vos supports et votre site. Parlons-en lors d'un court appel.",
@@ -1034,6 +1064,11 @@ export const caseStudies = [
           "Un événement impose une date qui ne bouge pas et des supports très différents à tenir ensemble. C'est la même méthode que j'applique en <a href=\"/creation-site-internet-monaco\">création de site internet à Monaco</a> et sur la Côte d'Azur, quand un site doit être en ligne pour un lancement.",
         ],
       },
+    ],
+    related: [
+      { kicker: "Le service", title: "Graphiste à Nice", href: "/graphiste-nice" },
+      { kicker: "Le service", title: "Création de site internet à Monaco", href: "/creation-site-internet-monaco" },
+      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
     ],
     cta: {
       heading: "Vous organisez un événement ?",
