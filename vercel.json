@@ -25,6 +25,26 @@
       "source": "/audit-site-web-gratuit",
       "destination": "/diagnostic-site-gratuit",
       "permanent": true
+    },
+    {
+      "source": "/wix-ou-squarespace",
+      "destination": "/site-sur-mesure-ou-wix-squarespace#wix-ou-squarespace",
+      "permanent": true
+    },
+    {
+      "source": "/webdesigner-nice",
+      "destination": "/creation-site-internet-nice",
+      "permanent": true
+    },
+    {
+      "source": "/creation-site-internet-cannes",
+      "destination": "/creation-site-internet-nice",
+      "permanent": true
+    },
+    {
+      "source": "/creation-site-internet-antibes",
+      "destination": "/creation-site-internet-nice",
+      "permanent": true
     }
   ],
   "headers": [

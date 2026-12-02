@@ -20,11 +20,8 @@ Diurn Studio est dirigé par Jérémy Bendenoun, designer et développeur web ba
 - [Accueil](https://www.diurnstudio.fr/) : présentation du studio, projets réalisés, à propos, FAQ et contact.
 - [Création de site internet à Nice](https://www.diurnstudio.fr/creation-site-internet-nice) : sites sur mesure à Nice, du design au référencement.
 - [Identité de marque](https://www.diurnstudio.fr/identite-de-marque) : création d'identité de marque à Nice, de la stratégie au logo, à la charte et au site.
-- [Graphiste à Nice](https://www.diurnstudio.fr/graphiste-nice) : logo, charte graphique et identité visuelle complète.
+- [Graphiste à Nice](https://www.diurnstudio.fr/graphiste-nice) : identité visuelle, affiches, édition et supports imprimés, suivis jusqu'au bon à tirer.
 - [Studio de design à Nice](https://www.diurnstudio.fr/studio-design-nice) : design global, de la marque au site.
-- [Webdesigner à Nice](https://www.diurnstudio.fr/webdesigner-nice) : le site dessiné puis codé sur mesure, par la même personne.
-- [Création de site internet à Cannes](https://www.diurnstudio.fr/creation-site-internet-cannes) : sites sur mesure pour les entreprises de Cannes.
-- [Création de site internet à Antibes](https://www.diurnstudio.fr/creation-site-internet-antibes) : sites sur mesure sur le bassin d'Antibes.
 - [Création de site internet à Monaco](https://www.diurnstudio.fr/creation-site-internet-monaco) : sites sur mesure pour la Principauté de Monaco.
 - [Diagnostic gratuit en 1 minute](https://www.diurnstudio.fr/diagnostic-site-gratuit) : note sur 100 et 3 priorités, mesurées automatiquement (vitesse mobile, référencement, accessibilité, essentiels).
 
@@ -43,7 +40,6 @@ Diurn Studio est dirigé par Jérémy Bendenoun, designer et développeur web ba
 
 - [Combien coûte un site internet à Nice ?](https://www.diurnstudio.fr/combien-coute-site-internet-nice) : prix réels par type de projet (site d'une page dès 1 500 €, site vitrine dès 1 800 €, identité visuelle dès 1 500 €, boutique Shopify dès 3 000 €).
 - [Coder son site ou utiliser Wix ou Squarespace ?](https://www.diurnstudio.fr/site-sur-mesure-ou-wix-squarespace) : propriété, SEO, performances et coût sur la durée.
-- [Wix ou Squarespace : lequel choisir ?](https://www.diurnstudio.fr/wix-ou-squarespace) : prise en main, design, prix, SEO, boutique et liberté de partir.
 - [Faire son site avec l'IA ou un développeur ?](https://www.diurnstudio.fr/site-avec-ia-ou-developpeur) : limites du vibe coding, rôle du professionnel.
 - [Refaire son site et sa charte graphique en même temps ?](https://www.diurnstudio.fr/refonte-site-et-charte-graphique) : quand tout reprendre, quand garder l'identité ou le site.
 - [Tous les guides](https://www.diurnstudio.fr/guides)
