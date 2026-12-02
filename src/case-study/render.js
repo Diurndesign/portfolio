@@ -62,6 +62,43 @@ ${JSON.stringify(data, null, 2)}
     </script>`;
 }
 
+// Images et vidéos d'une mosaïque. full: true = toute la largeur ; une vidéo
+// joue en boucle, sans le son, avec un bouton pour la mettre en pause.
+function renderFigures(images) {
+  return images
+    .map((im) => {
+      const cls = `cs-fig${im.full ? " cs-fig--full" : ""}${im.tall ? " cs-fig--tall" : ""}`;
+      const caption = im.caption ? `\n              <figcaption class="cs-fig__caption">${im.caption}</figcaption>` : "";
+      if (im.video) {
+        return `            <figure class="${cls} cs-fig--video">
+              <video src="${im.video}" poster="${im.src}" width="${im.width}" height="${im.height}" muted loop playsinline preload="none" data-autoplay aria-label="${im.alt}"></video>
+              <button class="cs-fig__toggle" type="button" data-video-toggle aria-label="Mettre la vidéo en pause">Pause</button>${caption}
+            </figure>`;
+      }
+      return `            <figure class="${cls}">
+              <img src="${im.src}" alt="${im.alt}" loading="lazy" width="${im.width}" height="${im.height}" />${caption}
+            </figure>`;
+    })
+    .join("\n");
+}
+
+// Palette : de vraies couleurs (pas une image), avec leur code et leur rôle.
+function renderPalette(colors) {
+  const items = colors
+    .map(
+      (c) => `            <li class="cs-swatch${c.dark ? " cs-swatch--dark" : ""}" style="--swatch: ${c.hex}">
+              <span class="cs-swatch__name">${c.name}</span>
+              <span class="cs-swatch__hex">${c.hex}</span>
+              <span class="cs-swatch__role">${c.role}</span>
+            </li>`
+    )
+    .join("\n");
+  return `
+          <ul class="cs-palette" aria-label="Palette">
+${items}
+          </ul>`;
+}
+
 function renderSection(section) {
   if (section.type === "text") {
     const body = section.paragraphs.map((t) => `          ${p(t)}`).join("\n");
@@ -133,6 +170,86 @@ ${items}
         </section>`;
   }
 
+
+  // --- Mise en page éditoriale (layout: "editorial") ----------------------
+  // Inspirée des études de cas des agences de branding : un panneau
+  // d'informations collant à gauche et une mosaïque d'images à droite, puis
+  // des chapitres numérotés, chacun avec une phrase forte et ses planches.
+
+  // Panneau « Informations / Ce que j'ai fait / En chiffres » + mosaïque.
+  if (section.type === "brief") {
+    const panels = section.panels
+      .map((pa, i) => {
+        let body = "";
+        if (pa.paragraphs) body = pa.paragraphs.map((t) => `                ${p(t)}`).join("\n");
+        if (pa.roles)
+          body = `                <dl class="cs-brief__roles">
+${pa.roles.map((r) => `                  <div><dt>${r.label}</dt><dd>${r.value}</dd></div>`).join("\n")}
+                </dl>`;
+        if (pa.list)
+          body = `                <ul class="cs-brief__list">
+${pa.list.map((it) => `                  <li>${it}</li>`).join("\n")}
+                </ul>${pa.note ? `\n                <p class="cs-brief__note">${pa.note}</p>` : ""}`;
+        if (pa.figures)
+          body = `                <dl class="cs-brief__figures">
+${pa.figures.map((f) => `                  <div><dt>${f.value}</dt><dd>${f.label}</dd></div>`).join("\n")}
+                </dl>`;
+        return `              <details class="cs-brief__panel"${i === 0 || pa.open ? " open" : ""}>
+                <summary>${pa.title}</summary>
+                <div class="cs-brief__body">
+${body}
+                </div>
+              </details>`;
+      })
+      .join("\n");
+    const link = section.link
+      ? `\n              <a class="case-study__live cs-brief__live" href="${section.link.url}" target="_blank" rel="noopener">${section.link.label} <span aria-hidden="true">↗</span></a>`
+      : "";
+    return `        <section class="cs-brief" aria-label="${section.label || "Le projet en bref"}">
+          <aside class="cs-brief__aside">
+            <div class="cs-brief__sticky">
+${panels}${link}
+            </div>
+          </aside>
+          <div class="cs-mosaic">
+${renderFigures(section.images)}
+          </div>
+        </section>`;
+  }
+
+  // Chapitre numéroté : numéro + titre court, une phrase forte, le texte,
+  // puis ses planches (images, vidéo, palette).
+  if (section.type === "chapter") {
+    const body = (section.paragraphs || []).map((t) => `              ${p(t)}`).join("\n");
+    const palette = section.palette ? renderPalette(section.palette) : "";
+    const media = section.images && section.images.length
+      ? `\n          <div class="cs-mosaic cs-mosaic--chapter">
+${renderFigures(section.images)}
+          </div>`
+      : "";
+    return `        <section class="cs-chapter${section.tone ? ` cs-chapter--${section.tone}` : ""}" id="${section.id || ""}">
+          <div class="cs-chapter__head">
+            <p class="cs-chapter__num"><span>${section.num}</span> ${section.label}</p>
+            <h2 class="cs-chapter__title">${section.heading}</h2>
+          </div>
+          <div class="cs-chapter__text">
+${body}
+          </div>${palette}${media}
+        </section>`;
+  }
+
+  // Bande de chiffres (uniquement des faits vérifiables).
+  if (section.type === "stats") {
+    const items = section.items
+      .map((it) => `            <div class="cs-stats__item"><dt>${it.value}</dt><dd>${it.label}</dd></div>`)
+      .join("\n");
+    return `        <section class="cs-stats" aria-label="${section.label || "En chiffres"}">
+          <dl class="cs-stats__list">
+${items}
+          </dl>
+        </section>`;
+  }
+
   // « Le système » : la planche de l'identité (logo, couleurs, typographies,
   // déclinaisons). Images en pleine largeur par défaut (full: false pour
   // une demi-largeur), légende facultative sous chaque image.
@@ -192,6 +309,9 @@ const PARTS = {
 function partOf(section) {
   if (section.part) return section.part;
   if (section.type === "system") return "systeme";
+  if (section.type === "chapter" && /résultat/i.test(section.label || "")) return "resultat";
+  if (section.type === "chapter" && /constat|départ|enjeu/i.test(section.label || "")) return "enjeu";
+  if (section.type === "chapter" && /symbole|identité|système/i.test(section.label || "")) return "systeme";
   if (section.type === "quote" || section.type === "testimonial") return "temoignage";
   if (section.type === "text") {
     const h = section.heading || "";
@@ -217,6 +337,10 @@ function hasContent(section) {
     case "quote":
     case "testimonial":
       return filled(section.quote);
+    case "brief":
+    case "chapter":
+    case "stats":
+      return true;
     default:
       return false;
   }
@@ -287,6 +411,20 @@ ${cards}
         </section>`;
 }
 
+// Image principale ; en mise en page éditoriale, elle peut être un film.
+function renderHero(entry) {
+  const h = entry.hero;
+  if (h.video) {
+    return `        <figure class="case-study__hero cs-hero">
+          <video src="${h.video}" poster="${h.poster}" width="${h.videoWidth || 1600}" height="${h.videoHeight || 900}" muted loop playsinline preload="metadata" data-autoplay aria-label="${h.videoAlt || h.alt}"></video>
+          <button class="cs-fig__toggle" type="button" data-video-toggle aria-label="Mettre la vidéo en pause">Pause</button>
+        </figure>`;
+  }
+  return `        <figure class="case-study__hero">
+          <img src="${h.src}" alt="${h.alt}" width="${h.width}" height="${h.height}" fetchpriority="high" />
+        </figure>`;
+}
+
 export function renderCaseStudy(entry, allEntries) {
   const { seo } = entry;
 
@@ -301,6 +439,7 @@ export function renderCaseStudy(entry, allEntries) {
   };
 
   const sections = renderSections(entry);
+  const editorial = entry.layout === "editorial";
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -348,20 +487,19 @@ ${renderFaqJsonLd(entry)}
 
     <!-- ===================== ÉTUDE DE CAS ===================== -->
     <!-- data-nav-light : page claire → la nav passe en encre (comme la section Projets) -->
-    <main class="landing case-study-page" data-nav-light>
-      <article class="landing__article case-study">
+    <main class="landing case-study-page${editorial ? " case-study-page--editorial" : ""}" data-nav-light>
+      <article class="landing__article case-study${editorial ? " case-study--editorial" : ""}">
         <a class="case-study__back" href="/realisations">
           <span class="case-study__back-arrow" aria-hidden="true">←</span> Toutes les réalisations
         </a>
 
         <header class="landing__head">
-          <h1 class="landing__title">${entry.h1}</h1>
+${entry.kicker ? `          <p class="cs-kicker">${entry.kicker}</p>
+` : ""}          <h1 class="landing__title">${entry.h1}</h1>
           <p class="landing__lede">${entry.intro}</p>
         </header>
 
-        <figure class="case-study__hero">
-          <img src="${entry.hero.src}" alt="${entry.hero.alt}" width="${entry.hero.width}" height="${entry.hero.height}" fetchpriority="high" />
-        </figure>
+${renderHero(entry)}
 
 ${renderFacts(entry)}
 

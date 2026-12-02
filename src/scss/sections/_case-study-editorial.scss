@@ -1,0 +1,530 @@
+// ============================================================
+//  ÉTUDE DE CAS — mise en page éditoriale (layout: "editorial")
+//  Inspirée des études de cas des agences de branding : un film en
+//  tête, un panneau d'informations collant à gauche et une mosaïque
+//  d'images à droite, puis des chapitres numérotés, chacun avec une
+//  phrase forte, son texte et ses planches.
+// ============================================================
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+$ed-max: 1320px;
+$ed-gap: clamp(0.5rem, 1vw, 0.85rem);
+
+.case-study--editorial {
+  max-width: $ed-max;
+
+  .landing__head {
+    max-width: 980px;
+    margin-bottom: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .landing__title {
+    font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+    line-height: 0.98;
+  }
+
+  .case-study__facts-wrap {
+    margin-top: 0;
+  }
+
+  // Les sections de texte classiques (Le résultat, CTA, autres réalisations)
+  // gardent une colonne de lecture.
+  > .landing__section {
+    max-width: 760px;
+  }
+
+  > .case-study__others {
+    max-width: none;
+  }
+}
+
+.cs-kicker {
+  margin-bottom: 1.1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $color-blue;
+}
+
+// --- Film d'en-tête ------------------------------------------
+.cs-hero {
+  position: relative;
+  background: #0e0e0e;
+  border-radius: 18px;
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+// Bouton pause / lecture des vidéos (WCAG 2.2.2 : tout ce qui bouge
+// plus de 5 s doit pouvoir s'arrêter).
+.cs-fig__toggle {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 1;
+  min-height: 36px;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(14, 14, 14, 0.55);
+  backdrop-filter: blur(6px);
+  color: $white;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background $transition;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(14, 14, 14, 0.8);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 2px;
+  }
+}
+
+// --- Panneau collant + mosaïque ------------------------------
+.cs-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin: clamp(2.5rem, 6vh, 4rem) 0 clamp(4rem, 10vh, 7rem);
+
+  @include from($bp-lg) {
+    grid-template-columns: 320px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  &__sticky {
+    display: grid;
+    gap: 0.5rem;
+
+    @include from($bp-lg) {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  &__panel {
+    border-radius: 12px;
+    background: rgba(var(--c-ink), 0.05);
+
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 48px;
+      padding: 0.75rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: $color-ink;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before {
+        content: "+";
+        display: inline-block;
+        width: 1ch;
+        font-weight: 400;
+        color: $color-ink-muted;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $color-ink;
+        outline-offset: -2px;
+        border-radius: 12px;
+      }
+    }
+
+    &[open] summary::before {
+      content: "−";
+    }
+  }
+
+  &__body {
+    padding: 0 1.1rem 1.1rem;
+
+    p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: rgba(var(--c-ink), 0.8);
+
+      & + p {
+        margin-top: 0.8rem;
+      }
+    }
+  }
+
+  &__roles,
+  &__figures {
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(var(--c-ink), 0.1);
+
+      &:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+    }
+
+    dt,
+    dd {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    dt {
+      color: $color-ink-muted;
+    }
+
+    dd {
+      color: $color-ink;
+      text-align: right;
+    }
+  }
+
+  &__figures {
+    gap: 0.8rem;
+
+    div {
+      display: block;
+      padding-bottom: 0.8rem;
+    }
+
+    dt {
+      font-family: $font-display;
+      font-weight: 300;
+      font-size: 1.9rem;
+      line-height: 1;
+      color: $color-ink;
+    }
+
+    dd {
+      margin-top: 0.3rem;
+      text-align: left;
+      color: rgba(var(--c-ink), 0.75);
+    }
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    li {
+      padding: 0.3rem 0.7rem;
+      border: 1px solid rgba(var(--c-ink), 0.18);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: $color-ink;
+    }
+  }
+
+  &__body &__note {
+    margin-top: 0.9rem;
+    font-size: 0.86rem;
+    color: $color-ink-muted;
+  }
+
+  &__live {
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+}
+
+// --- Mosaïque d'images ---------------------------------------
+.cs-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $ed-gap;
+
+  @include until($bp-sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &--chapter {
+    margin-top: clamp(2rem, 5vh, 3rem);
+  }
+}
+
+.cs-fig {
+  position: relative;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(var(--c-ink), 0.06);
+
+  img,
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &--full {
+    grid-column: 1 / -1;
+
+    img,
+    video {
+      height: auto;
+    }
+  }
+
+  &__caption {
+    position: absolute;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    max-width: calc(100% - 1.7rem);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: $color-ink;
+
+    @include until($bp-sm) {
+      position: static;
+      display: block;
+      max-width: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 0.6rem 0.2rem 0;
+      color: $color-ink-muted;
+    }
+  }
+}
+
+// --- Chapitres -----------------------------------------------
+.cs-chapter {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3.5rem, 9vh, 6rem) 0;
+  border-top: 1px solid rgba(var(--c-ink), 0.16);
+
+  &__head {
+    display: grid;
+    gap: 1rem;
+
+    @include from($bp-lg) {
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      align-items: baseline;
+    }
+  }
+
+  &__num {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $color-ink-muted;
+
+    span {
+      color: $color-blue;
+      margin-right: 0.5rem;
+    }
+  }
+
+  &__title {
+    max-width: 22ch;
+    margin: 0;
+    font-family: $font-display;
+    font-weight: 300;
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: $color-ink;
+    text-wrap: balance;
+  }
+
+  &__text {
+    margin-top: clamp(1.5rem, 4vh, 2.25rem);
+    max-width: 62ch;
+
+    @include from($bp-lg) {
+      margin-left: calc(320px + clamp(1.5rem, 3vw, 2.5rem));
+    }
+
+    p {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: rgba(var(--c-ink), 0.8);
+
+      & + p {
+        margin-top: 1rem;
+      }
+    }
+  }
+
+  // Bandes pleine largeur (rythme clair / sombre)
+  &--ink,
+  &--blue {
+    border-top: 0;
+    color: $white;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 calc(50% - 50vw);
+      z-index: -1;
+    }
+
+    .cs-chapter__num {
+      color: rgba(255, 255, 255, 0.72);
+
+      span {
+        color: inherit;
+      }
+    }
+
+    .cs-chapter__title {
+      color: #f3ebd8;
+    }
+
+    .cs-chapter__text p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cs-fig {
+      background: rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  &--ink::before {
+    background: #0e0e0e;
+  }
+
+  &--blue::before {
+    background: #1e3fc8;
+  }
+
+  // Le chapitre qui suit une bande n'a pas besoin de filet.
+  &--ink + .cs-chapter,
+  &--blue + .cs-chapter {
+    border-top: 0;
+  }
+}
+
+// Les bandes pleine largeur ne doivent pas faire défiler la page de côté.
+.case-study-page--editorial {
+  overflow-x: clip;
+}
+
+// --- Palette -------------------------------------------------
+.cs-palette {
+  list-style: none;
+  margin: clamp(2rem, 5vh, 3rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $ed-gap;
+
+  @include until($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cs-swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  min-height: clamp(180px, 26vw, 320px);
+  padding: 1.1rem;
+  border-radius: 12px;
+  background: var(--swatch);
+  color: #0e0e0e;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+
+  &--dark {
+    color: #f3ebd8;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-weight: 300;
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+
+  &__hex {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__role {
+    font-size: 0.82rem;
+    opacity: 0.85;
+  }
+}
+
+// --- Bande de chiffres ---------------------------------------
+.cs-stats {
+  padding: clamp(3rem, 8vh, 5rem) 0;
+  border-top: 1px solid rgba(var(--c-ink), 0.16);
+
+  &__list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2.5rem);
+
+    @include until($bp-md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__item {
+    dt {
+      font-family: $font-display;
+      font-weight: 300;
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      line-height: 1;
+      color: $color-blue;
+    }
+
+    dd {
+      margin: 0.6rem 0 0;
+      max-width: 22ch;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: rgba(var(--c-ink), 0.78);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-fig__toggle {
+    transition: none;
+  }
+}

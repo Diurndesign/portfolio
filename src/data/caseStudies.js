@@ -28,6 +28,234 @@
 
 export const caseStudies = [
   {
+    slug: "duova",
+    layout: "editorial",
+    seo: {
+      title: "Duova : nom, identité, interface et code d'un logiciel | Diurn Studio",
+      description:
+        "Duova, l'espace client des studios créatifs : le nom, le logo, la palette, l'interface, les films et le code, conçus et développés par Diurn Studio à Nice.",
+      ogImage: "https://www.diurnstudio.fr/img/og/realisation-duova.jpg",
+      canonical: "https://www.diurnstudio.fr/realisations/duova",
+    },
+    breadcrumb: "Duova",
+    cat: "Projet du studio · Marque et logiciel",
+    kicker: "Projet du studio · 2026",
+    h1: "Duova : une marque et un logiciel, du nom jusqu'au code",
+    intro:
+      "Duova est l'espace client des studios et agences créatives : un lien par client, où il valide les pistes, signe le devis et suit chaque étape du projet. C'est un projet de Diurn Studio. J'en ai tout conçu&nbsp;: le nom, l'identité, l'interface, les films et le code.",
+    hero: {
+      src: "/img/realisations/duova/logo.webp",
+      alt: "Le logo Duova, deux strates crème et le nom en minuscules, sur le bleu roi",
+      width: 1800,
+      height: 1125,
+      video: "/img/realisations/duova/film-avion.mp4",
+      poster: "/img/realisations/duova/film-avion-poster.webp",
+      videoAlt:
+        "Film d'animation : le logo Duova devient un ordinateur puis un dossier, les feuilles se plient en avion de papier qui revient se poser en logo sur le bleu roi",
+    },
+    facts: [
+      { label: "Projet", value: "Duova, projet du studio" },
+      { label: "Secteur", value: "Logiciel pour studios créatifs" },
+      { label: "Prestations", value: "Nom · Identité · Interface · Développement · Films" },
+      { label: "Période", value: "Septembre à novembre 2026" },
+    ],
+    live: { url: "https://duova.fr", label: "Voir duova.fr" },
+    sections: [
+      {
+        type: "brief",
+        label: "Le projet en bref",
+        panels: [
+          {
+            title: "Informations",
+            paragraphs: [
+              "Un projet de création vit partout à la fois&nbsp;: les mails, les WeTransfer, les PDF annotés, les messages. Le client ne sait plus quoi valider, le studio ne sait plus ce qui a été dit.",
+              "Duova rassemble tout dans un seul lien. Le studio propose, le client valide, pièce par pièce, et chacun voit où en est le projet.",
+              "Il fallait une marque calme et nette, qui inspire confiance à un client qui n'est pas du métier, et un outil qui se prend en main sans mode d'emploi.",
+            ],
+          },
+          {
+            title: "Ce que j'ai fait",
+            list: ["Nom", "Positionnement", "Identité visuelle", "Direction artistique", "Design d'interface", "Développement", "Films d'animation", "Rédaction"],
+            note: "Tout, du nom au code, par Jérémy Bendenoun, fondateur de Diurn Studio.",
+          },
+          {
+            title: "En chiffres",
+            figures: [
+              { value: "11 jours", label: "entre la première ligne de code et la mise en ligne" },
+              { value: "4 logos", label: "dessinés avant de trouver le bon" },
+              { value: "8 sections", label: "dans chaque projet, de l'Univers au devis" },
+              { value: "0 compte", label: "à créer pour le client : un lien suffit" },
+            ],
+          },
+        ],
+        link: { url: "https://duova.fr", label: "Voir duova.fr" },
+        images: [
+          { src: "/img/realisations/duova/logo.webp", alt: "Le logo Duova en crème sur le bleu roi", width: 1800, height: 1125, full: true },
+          { src: "/img/realisations/duova/dash.webp", alt: "Le tableau de bord de Duova sur ordinateur : la semaine, l'avancement des projets et ce qui attend le studio", width: 1800, height: 1181, full: true },
+          { src: "/img/realisations/duova/phones2.webp", alt: "La discussion du projet, les fichiers à valider et le tableau de bord du studio sur téléphone", width: 1800, height: 1238, full: true },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "constat",
+        num: "01",
+        label: "Le constat",
+        heading: "Un projet client vit dans dix endroits à la fois.",
+        paragraphs: [
+          "Un studio envoie une piste de logo par mail, la version corrigée par WeTransfer, le devis en PDF, et le client répond par message. Trois semaines plus tard, personne ne sait quelle version a été validée.",
+          "Les outils existants sont pensés pour les équipes, pas pour le client&nbsp;: il faut créer un compte, apprendre une interface, chercher le bon bouton. Pour un commerçant ou une cheffe, c'est déjà trop.",
+          "Le cahier des charges tenait en une phrase&nbsp;: un lien par client, et tout ce qui le concerne au même endroit.",
+        ],
+        images: [
+          { src: "/img/realisations/duova/constat.webp", alt: "Illustration : des mails, des fichiers « final_v7 » et des questions éparpillés", width: 1600, height: 900, full: true, caption: "Le point de départ, tel que le raconte le film de présentation." },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "nom",
+        num: "02",
+        label: "Le nom",
+        heading: "Duo, nova&nbsp;: le studio, son client, et ce qui naît entre les deux.",
+        paragraphs: [
+          "Le projet s'appelait d'abord Hub. Un mot générique, impossible à protéger et déjà pris par de grandes marques du logiciel.",
+          "Duova assemble deux mots&nbsp;: <em>duo</em>, le studio et son client, et <em>nova</em>, ce qui naît de leur travail. Le nom est court, se prononce de la même façon en français et en anglais, et n'existait ni comme marque active ni comme adresse.",
+          "Avant de le retenir, j'ai vérifié la base des marques de l'INPI et la disponibilité de l'adresse duova.fr.",
+        ],
+        images: [
+          { src: "/img/realisations/duova/nom.webp", alt: "Planche du nom : duo plus nova donne duova", width: 1800, height: 1013, full: true },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "symbole",
+        num: "03",
+        label: "Le symbole",
+        heading: "Un D en deux strates&nbsp;: deux plans, une seule lettre.",
+        paragraphs: [
+          "Le symbole écrit le D de Duova en deux strates&nbsp;: l'agence et son client, distincts mais réunis dans une même lettre. La strate du haut glisse vers l'avant, comme un projet qui avance.",
+          "La construction est simple et se redessine à la main&nbsp;: un cercle de rayon r, un espace de r/5 entre les strates, un décalage de r/6. Le symbole vit en une seule couleur, ce qui le garde lisible de l'icône d'application à l'onglet du navigateur.",
+          "Il a fallu quatre logos en deux semaines. Les deux premiers reposaient sur deux cercles qui se chevauchent, une image trop courante, déjà utilisée par d'autres marques. Le D en deux a ouvert la bonne piste&nbsp;; les deux strates l'ont simplifiée.",
+        ],
+        images: [
+          { src: "/img/realisations/duova/construction.webp", alt: "Construction du symbole Duova : un cercle de rayon r, un espace de r sur 5 et un décalage de r sur 6", width: 1800, height: 1125, full: true },
+          { src: "/img/realisations/duova/evolution.webp", alt: "Les quatre logos successifs de Duova, du 24 septembre au 8 octobre 2026", width: 1800, height: 855, full: true, caption: "Du 24 septembre au 8 octobre 2026 : le duo, le duo en aplats, le D en deux, puis les deux strates." },
+          { src: "/img/realisations/duova/icones.webp", alt: "L'icône Duova sur fond encre, bleu roi et crème, jusqu'à la taille d'un onglet", width: 1800, height: 1125, full: true },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "couleurs",
+        num: "04",
+        label: "Couleurs et typographie",
+        heading: "Trois couleurs, une seule famille de caractères.",
+        paragraphs: [
+          "L'encre, le crème et le bleu roi suffisent&nbsp;: l'encre pour la structure, le crème pour respirer, le bleu roi pour la seule action qui compte sur chaque écran. Le gris pierre ne sert qu'au décor, jamais à un texte, parce qu'il serait trop pâle pour être lu.",
+          "La typographie est Archivo, en trois graisses&nbsp;: 600 pour les titres, 500 pour l'interface, 400 pour le texte. Une version condensée porte la promesse de la page d'accueil, et nulle part ailleurs.",
+          "Dans l'application, chaque domaine a sa couleur&nbsp;: le bleu pour l'agenda, le vert pour l'avancement, l'orange pour ce qui attend une réponse, le violet pour les finances. On sait où l'on est avant d'avoir lu.",
+        ],
+        palette: [
+          { name: "Encre", hex: "#0E0E0E", role: "Structure, textes", dark: true },
+          { name: "Crème", hex: "#F3EBD8", role: "Fond, respiration" },
+          { name: "Bleu roi", hex: "#1E3FC8", role: "L'action principale", dark: true },
+          { name: "Pierre", hex: "#9A968C", role: "Décor seulement" },
+        ],
+        images: [
+          { src: "/img/realisations/duova/typo.webp", alt: "Spécimen de la typographie Archivo : Aa, trois graisses et la version condensée", width: 1800, height: 1125, full: true },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "interface",
+        num: "05",
+        label: "L'interface",
+        heading: "Une action évidente par écran. La puissance se révèle, elle ne s'impose pas.",
+        paragraphs: [
+          "Chaque écran a un seul bouton principal. Les réglages avancés existent, mais jamais au premier regard. Les mots sont ceux du métier&nbsp;: Univers, Roadmap, Devis, jamais «&nbsp;Module 3&nbsp;» ou «&nbsp;Statut&nbsp;: review&nbsp;».",
+          "Le tableau de bord dit au studio ce qui l'attend aujourd'hui. Chaque projet s'ouvre en tuiles&nbsp;: la prochaine action, l'avancement, les pistes de l'Univers, l'agenda, les fichiers. Une piste de logo se commente à l'endroit précis de l'image, comme sur une épreuve.",
+          "Rien n'a été laissé vide&nbsp;: un écran sans contenu propose toujours l'action suivante.",
+        ],
+        images: [
+          { src: "/img/realisations/duova/dossier.webp", alt: "Un projet ouvert en tuiles : prochaine action, avancement, Univers et agenda", width: 1800, height: 1181, full: true },
+          { src: "/img/realisations/duova/pistes.webp", alt: "Trois pistes de logo dans l'Univers créatif, avec leur état : validée, refusée, chez le client", width: 1800, height: 1215 },
+          { src: "/img/realisations/duova/review.webp", alt: "Un commentaire épinglé sur le logo, avec la réponse du studio", width: 1800, height: 1181 },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "client",
+        num: "06",
+        label: "Côté client",
+        heading: "Rien à installer, aucun compte à créer.",
+        paragraphs: [
+          "Le client reçoit un lien. Sur un nouvel appareil, il confirme un code reçu par e-mail, puis il retrouve tout son projet. En tête, une seule question&nbsp;: ce qui attend sa réponse, une chose à la fois.",
+          "Il n'a que deux réponses à donner&nbsp;: «&nbsp;C'est bon&nbsp;» ou «&nbsp;À revoir&nbsp;». Il signe son devis en ligne, écrit au studio dans la discussion du projet et consulte ses fichiers depuis son téléphone.",
+          "Les écrans ont été testés d'abord sur iPhone, à la largeur d'un petit téléphone, puis sur ordinateur.",
+        ],
+        tone: "blue",
+        images: [
+          { src: "/img/realisations/duova/phones.webp", alt: "Trois écrans vus par le client : ce qui attend sa réponse, une piste de logo à valider et le devis", width: 1800, height: 1238, full: true },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "mouvement",
+        num: "07",
+        label: "Le mouvement",
+        heading: "Deux films, dessinés et animés en code.",
+        paragraphs: [
+          "La page d'accueil raconte Duova en deux films&nbsp;: l'avion de papier, quinze secondes, et le film de présentation, trente-deux secondes, du désordre des projets à l'espace client.",
+          "Les films ne sont pas des vidéos montées&nbsp;: chaque image est calculée dans le navigateur, à partir des formes du logo. Ils restent nets sur tous les écrans et ne pèsent presque rien.",
+          "Le même geste revient partout&nbsp;: au chargement, les deux strates s'assemblent&nbsp;; dans l'onglet du navigateur, l'icône fait son entrée.",
+        ],
+        tone: "ink",
+        images: [
+          { video: "/img/realisations/duova/film-duova.mp4", src: "/img/realisations/duova/film-duova-poster.webp", alt: "Film de présentation de Duova : des projets éparpillés, balayés par les deux strates du logo, puis l'espace client, la visio, les étapes et les échanges", width: 1600, height: 900, full: true },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "code",
+        num: "08",
+        label: "Le code",
+        heading: "Dessiné et codé d'une même main.",
+        paragraphs: [
+          "Duova est une application web qui s'installe comme une application sur iPhone et sur Mac. Elle est hébergée en Europe&nbsp;; les données des studios sont chiffrées et la connexion peut passer par une double authentification.",
+          "Elle compte une visio intégrée, la signature électronique des devis, l'envoi des factures sur le réseau officiel de la facture électronique et des relances automatiques. Le résumé des échanges est fait par une intelligence artificielle installée sur le serveur de Duova, sans envoyer les données ailleurs.",
+          "Parce que la même personne dessine et code, rien ne se perd entre la maquette et l'écran&nbsp;: les marges, les mots et les animations sont ceux qui ont été dessinés.",
+        ],
+        images: [
+          { src: "/img/realisations/duova/landing.webp", alt: "La page d'accueil de duova.fr sur ordinateur et sur téléphone", width: 1800, height: 1181, full: true },
+        ],
+      },
+      {
+        type: "stats",
+        label: "Duova en chiffres",
+        items: [
+          { value: "11", label: "jours de la première ligne de code à la mise en ligne" },
+          { value: "4", label: "logos dessinés avant le bon" },
+          { value: "8", label: "sections dans chaque projet" },
+          { value: "1", label: "seule personne, du nom au code" },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "resultat",
+        num: "09",
+        label: "Le résultat",
+        heading: "En ligne, en bêta ouverte, et au service des clients du studio.",
+        paragraphs: [
+          "Duova est en ligne sur <a href=\"https://duova.fr\" target=\"_blank\" rel=\"noopener\">duova.fr</a> depuis le 26 septembre 2026, en bêta ouverte et gratuite pendant le lancement. N'importe quel studio peut y créer son espace.",
+          "Chaque nouveau client de Diurn Studio aura son espace Duova&nbsp;: les pistes à valider, le devis à signer, les étapes du projet, au même endroit.",
+          "C'est aussi ce que Duova montre de la méthode du studio&nbsp;: un nom réfléchi, un symbole construit, une palette tenue, et un produit pensé jusqu'au dernier écran.",
+        ],
+      },
+    ],
+    cta: {
+      heading: "Votre marque mérite d'être pensée jusqu'au bout ?",
+      text: "Le nom, le logo, les couleurs et le site : je les conçois ensemble, comme pour Duova. Parlons de votre projet lors d'un court appel.",
+    },
+  },
+  {
     slug: "beauty-corner",
     seo: {
       title: "Site d'un institut de beauté à Nice : The Beauty Corner",
