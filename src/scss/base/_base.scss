@@ -36,6 +36,13 @@ body {
   }
 }
 
+// Hello Paris Serif soude certaines paires de lettres par des ligatures
+// (« lo », « li », « qu », « que ») : « interlocuteur » devenait difficile à
+// lire. Les lettres restent séparées partout.
+body {
+  font-variant-ligatures: no-common-ligatures;
+}
+
 // Sigles dans la police d'affichage (modules/caps.js) : minuscules, donc
 // petites capitales nettes au lieu des capitales ornées
 .caps {
