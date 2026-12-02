@@ -376,7 +376,7 @@ ${finEmail(d)}
 <td width="96" valign="top" style="padding:20px 16px 0 0"><img src="${LOGO}" width="80" height="51" alt="Diurn Studio" style="display:block;border:0;width:80px;height:51px;color:#010d94;font-size:14px;font-weight:600"></td>
 <td valign="top" style="padding:20px 0 0;font-size:14px;line-height:1.6;color:#17193a">
 <strong>Jérémy Bendenoun</strong><br>
-<span style="color:#6b6d86">Designer et développeur web à Nice</span><br>
+<span style="color:#6b6d86">Diurn Studio · Studio de design à Nice</span><br>
 <a href="tel:+33650949615" style="color:#010d94;font-weight:600;text-decoration:none;white-space:nowrap">06&nbsp;50&nbsp;94&nbsp;96&nbsp;15</a><br>
 <a href="https://www.diurnstudio.fr/" style="color:#010d94;text-decoration:none">diurnstudio.fr</a>
 </td></tr></table>

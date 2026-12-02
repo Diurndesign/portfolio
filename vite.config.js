@@ -6,6 +6,7 @@ import { readFileSync } from "fs";
 import { generateCaseStudies } from "./src/case-study/generate.js";
 import { generateBlog } from "./src/blog/generate.js";
 import { sitemap } from "./src/sitemap/sitemap.js";
+import { breadcrumbs } from "./src/structure/structure.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 
@@ -131,7 +132,7 @@ function optimizeHtml() {
 export default defineConfig(() => ({
   // Le site est servi à la racine du domaine (Vercel).
   base: "/",
-  plugins: [react(), htmlPartials(), optimizeHtml(), sitemap({ root, fingerprints })],
+  plugins: [react(), htmlPartials(), breadcrumbs(), optimizeHtml(), sitemap({ root, fingerprints })],
   css: {
     preprocessorOptions: {
       scss: {
@@ -157,6 +158,8 @@ export default defineConfig(() => ({
         refonteSiteCharte: resolve(root, "refonte-site-et-charte-graphique.html"),
         diagnosticGratuit: resolve(root, "diagnostic-site-gratuit.html"),
         guides: resolve(root, "guides.html"),
+        services: resolve(root, "services.html"),
+        mentionsLegales: resolve(root, "mentions-legales.html"),
         refonteNice: resolve(root, "refonte-site-internet-nice.html"),
         onePageNice: resolve(root, "site-one-page-nice.html"),
         ecommerceNice: resolve(root, "creation-site-e-commerce-nice.html"),

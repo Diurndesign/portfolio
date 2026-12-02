@@ -958,3 +958,59 @@ $article-max: 1180px;
 main .gtr-figure .gtr-figure-caption {
   color: rgba(var(--c-ink), 0.78);
 }
+
+// --- Fil d'Ariane (généré au build, src/structure/structure.js) ---
+.crumbs {
+  margin-bottom: 1.1rem;
+  font-size: 0.78rem;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    color: rgba(var(--c-fg), var(--a-muted, 0.7));
+
+    & + li::before {
+      content: "›";
+      margin: 0 0.55rem;
+      opacity: 0.6;
+    }
+  }
+
+  a {
+    color: rgb(var(--c-fg));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(var(--c-fg), 0.4);
+    // cible tactile confortable sans changer la mise en page
+    padding: 0.35rem 0;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  [aria-current] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 32ch;
+  }
+}
+
+// Pages claires (études de cas, réalisations)
+.case-study > .crumbs {
+  --c-fg: var(--c-ink);
+  margin-bottom: clamp(1.25rem, 3vh, 2rem);
+}
