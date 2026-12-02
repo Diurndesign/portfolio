@@ -317,6 +317,14 @@
       width: 100vw;
       margin-left: calc(50% - 50vw);
     }
+
+    // Ordinateur : la mosaïque s'arrête à la largeur du contenu (1 180 px),
+    // alignée sur le titre. En pleine largeur, les tuiles dépassaient la
+    // définition des images et les pixels se voyaient.
+    @include from($bp-lg) {
+      width: 100%;
+      margin-left: 0;
+    }
   }
 
   // --- Tons des tuiles : voile, texte et pastille ---

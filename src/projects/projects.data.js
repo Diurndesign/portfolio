@@ -40,8 +40,8 @@ export const projects = [
     img: {
       src: "/img/projets-mosaique/duova-bleu-hd.webp",
       alt: "Symbole Duova, deux strates en bleu clair sur le bleu roi",
-      width: 1600,
-      height: 1000,
+      width: 2400,
+      height: 1200,
     },
     detail: {
       cat: "Projet du studio",
@@ -143,8 +143,8 @@ export const projects = [
     img: {
       src: "/img/projets-mosaique/az-5-creme-hd.webp",
       alt: "Emblème du Pressing Azur Eco",
-      width: 1600,
-      height: 2000,
+      width: 2400,
+      height: 1200,
     },
     detail: {
       stack: ["Logo", "Mascotte", "Recherche typo", "Étiquette"],
