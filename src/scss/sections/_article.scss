@@ -534,9 +534,16 @@ $article-max: 1180px;
   --c-fg: 255, 255, 255;
   --a-soft: 0.86;
 
+  // Couleurs posées ici : l'encadré sert aussi hors d'un article (page
+  // Services), où le texte héritait de l'encre sombre et disparaissait.
   p {
     font-size: 1rem;
     line-height: 1.65;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  a {
+    color: #fff;
   }
 
   &__label {
