@@ -146,7 +146,7 @@ const tail = `
 
 const absolute = (u) => (/^https?:\/\//.test(u) ? u : u ? SITE + (u.startsWith("/") ? u : "/" + u) : "");
 
-const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.webp" alt="" width="40" height="40" /><span>Par <strong>Jérémy Bendenoun</strong>, Diurn Studio, designer et développeur web à Nice</span></p>`;
+const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.webp" alt="" width="40" height="40" /><span>Par <strong>Jérémy Bendenoun</strong>, fondateur de Diurn Studio, studio de design à Nice</span></p>`;
 
 // Les guides du site (pages écrites à la main), repris sous chaque article
 // et sur la page du blog : un lecteur arrivé par un article trouve la suite.
@@ -192,8 +192,8 @@ export function renderArticle(a) {
     datePublished: isoDay(a.date),
     dateModified: isoDay(a.updated || a.date),
     mainEntityOfPage: canonical,
-    author: { "@type": "Person", name: "Jérémy Bendenoun" },
-    publisher: { "@type": "Organization", name: "Diurn Studio", url: SITE },
+    author: { "@type": "Person", name: "Jérémy Bendenoun", jobTitle: "Fondateur, designer et développeur front-end", url: `${SITE}/#a-propos` },
+    publisher: { "@id": `${SITE}/#diurnstudio`, "@type": "Organization", name: "Diurn Studio", url: `${SITE}/` },
     ...(image ? { image } : {}),
   };
   const cover = a.image
@@ -206,7 +206,8 @@ export function renderArticle(a) {
       <article>
         <header class="article-hero">
           <div class="article-wrap">
-            <p class="article-hero__meta"><a href="/">Accueil</a><span aria-hidden="true">·</span><a href="/blog">Blog</a><span aria-hidden="true">·</span><span>Publié le <time datetime="${isoDay(a.date)}">${frDate(a.date)}</time></span></p>
+            <!--#crumbs-->
+            <p class="article-hero__meta"><span>Publié le <time datetime="${isoDay(a.date)}">${frDate(a.date)}</time></span></p>
             <h1 class="article-hero__title">${esc(a.title)}</h1>
 ${a.description ? `            <p class="article-hero__lede">${esc(a.description)}</p>\n` : ""}            ${byline}
           </div>
@@ -267,7 +268,7 @@ ${a.image ? `                    <span class="article-card__media"><img src="${e
       <article>
         <header class="article-hero">
           <div class="article-wrap">
-            <p class="article-hero__meta"><a href="/">Accueil</a><span aria-hidden="true">·</span><span>Blog</span></p>
+            <!--#crumbs-->
             <h1 class="article-hero__title">Le blog de Diurn Studio</h1>
             <p class="article-hero__lede">${esc(description)}</p>
           </div>

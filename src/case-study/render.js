@@ -505,11 +505,9 @@ ${renderFaqJsonLd(entry)}
 
     <!-- ===================== ÉTUDE DE CAS ===================== -->
     <!-- data-nav-light : page claire → la nav passe en encre (comme la section Projets) -->
-    <main class="landing case-study-page${editorial ? " case-study-page--editorial" : ""}" data-nav-light>
+    <main class="landing case-study-page${editorial ? " case-study-page--editorial" : ""}" id="main" data-nav-light>
       <article class="landing__article case-study${editorial ? " case-study--editorial" : ""}">
-        <a class="case-study__back" href="/realisations">
-          <span class="case-study__back-arrow" aria-hidden="true">←</span> Toutes les réalisations
-        </a>
+        <!--#crumbs-->
 
         <header class="landing__head">
 ${entry.kicker ? `          <p class="cs-kicker">${entry.kicker}</p>
@@ -651,11 +649,9 @@ ${JSON.stringify(itemListJsonLd, null, 2)}
     <!--#include partials/nav.html-->
 
     <!-- ===================== RÉALISATIONS (index des études de cas) ===================== -->
-    <main class="landing case-study-page" data-nav-light>
+    <main class="landing case-study-page" id="main" data-nav-light>
       <article class="landing__article case-study">
-        <a class="case-study__back" href="/">
-          <span class="case-study__back-arrow" aria-hidden="true">←</span> Accueil
-        </a>
+        <!--#crumbs-->
 
         <header class="landing__head">
           <h1 class="landing__title">Réalisations : sites internet, logos et identités de marque</h1>
