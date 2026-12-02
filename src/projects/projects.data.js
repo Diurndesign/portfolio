@@ -30,6 +30,41 @@ export const filters = [
 
 export const projects = [
   {
+    id: "duova",
+    kind: "modal",
+    cardHref: "/realisations/duova",
+    title: "Duova",
+    cat: "Projet du studio · Marque et logiciel",
+    tags: ["web", "identite"],
+    tone: "bleu",
+    img: {
+      src: "/img/projets-mosaique/duova-bleu-hd.webp",
+      alt: "Symbole Duova, deux strates en bleu clair sur le bleu roi",
+      width: 1600,
+      height: 1000,
+    },
+    detail: {
+      cat: "Projet du studio",
+      stack: ["Nom", "Identité", "Interface", "Développement", "Films d'animation"],
+      sections: [
+        { heading: "Contexte", text: "Un projet de création vit partout à la fois : les mails, les WeTransfer, les PDF annotés, les messages. Le client ne sait plus quoi valider, le studio ne sait plus ce qui a été dit." },
+        { heading: "Objectifs", text: "Un espace client où tout se retrouve au même endroit, avec une marque calme et nette qui inspire confiance à un client qui n'est pas du métier." },
+        { heading: "Ce que j'ai réalisé", text: "Tout, du nom au code : le nom (duo + nova), le symbole en deux strates, la palette, la typographie, l'interface, le développement et les deux films de présentation." },
+        { heading: "Résultat", text: "Duova est en ligne sur duova.fr depuis le 26 septembre 2026, en bêta ouverte. Chaque nouveau client de Diurn Studio y aura son espace projet." },
+      ],
+      links: [{ href: "https://duova.fr", label: "Voir duova.fr" }],
+      gallery: {
+        screens: false,
+        images: [
+          { src: "/img/realisations/duova/logo.webp", alt: "Le logo Duova en crème sur le bleu roi", width: 1800, height: 1125 },
+          { src: "/img/realisations/duova/dash.webp", alt: "Le tableau de bord de Duova sur ordinateur", width: 1800, height: 1181 },
+          { src: "/img/realisations/duova/phones.webp", alt: "Trois écrans de Duova vus par le client sur téléphone", width: 1800, height: 1238 },
+          { src: "/img/realisations/duova/construction.webp", alt: "Construction du symbole Duova", width: 1800, height: 1125 },
+        ],
+      },
+    },
+  },
+  {
     id: "beautycorner",
     kind: "modal",
     cardHref: "/realisations/beauty-corner",
@@ -80,7 +115,7 @@ export const projects = [
     detail: {
       stack: ["Logo", "Site web", "Carte gaufrée", "Shooting photo"],
       sections: [
-        { heading: "Contexte", text: "Gdunan est la marque d'un architecte d'intérieur niçois (appartements, commerces, rénovations) qui met en avant la matière et le geste. Le projet couvre toute son image, du logo au site internet." },
+        { heading: "Contexte", text: "Gdunan était la marque d'un architecte d'intérieur niçois (appartements, commerces, rénovations) qui mettait en avant la matière et le geste. Le projet couvre toute son image, du logo au site internet." },
         { heading: "Objectifs", text: "Une identité épurée et cohérente sur tous les supports, du web au print, qui met la matière au premier plan." },
         { heading: "Ce que j'ai réalisé", text: "Un monogramme « GD » épuré, la conception et la direction artistique du site internet, une carte de visite gaufrée à froid, sans encre, et un shooting photo dédié à son travail." },
         { heading: "Résultat", text: "Une identité utilisée du site à la papeterie, avec des photos sombres et texturées centrées sur la matière." },

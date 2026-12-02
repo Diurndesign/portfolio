@@ -375,6 +375,24 @@ function renderSections(entry) {
   return out.join("\n\n");
 }
 
+// « Pour aller plus loin » : le service qui correspond au projet et un guide,
+// pour qu'une étude de cas mène toujours à l'étape suivante.
+function renderRelated(entry) {
+  if (!entry.related || !entry.related.length) return "";
+  const items = entry.related
+    .map(
+      (r) => `            <li><a class="cs-related__link" href="${r.href}"><span class="cs-related__kicker">${r.kicker}</span><span class="cs-related__title">${r.title}</span><span class="cs-related__arrow" aria-hidden="true">→</span></a></li>`
+    )
+    .join("\n");
+  return `        <section class="landing__section cs-related" aria-labelledby="pour-aller-plus-loin">
+          <h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+          <ul class="cs-related__list" role="list">
+${items}
+          </ul>
+        </section>
+`;
+}
+
 function renderOthers(entry, allEntries) {
   // Les deux études suivantes dans la liste (en boucle) : chaque page renvoie
   // vers des études différentes, au lieu de toutes pointer vers les premières.
@@ -504,7 +522,7 @@ ${renderHero(entry)}
 ${renderFacts(entry)}
 
 ${sections}
-
+${renderRelated(entry)}
         <section class="landing__section landing__cta case-study__final">
           <h2>${entry.cta.heading}</h2>
           <p>${entry.cta.text}</p>
