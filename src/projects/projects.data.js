@@ -267,6 +267,40 @@ export const projects = [
     },
   },
   {
+    id: "atelier",
+    kind: "modal",
+    cardHref: "/realisations/atelier",
+    title: "Atelier",
+    cat: "Projet du studio · Outil pour designers",
+    tags: ["web"],
+    tone: "bleu",
+    img: {
+      src: "/img/projets-mosaique/atelier-outils-bleu-hd.webp",
+      alt: "Atelier, la boîte à outils du graphiste, sur ordinateur et sur téléphone : le cercle chromatique et l'atelier du jour",
+      width: 2400,
+      height: 1200,
+    },
+    detail: {
+      cat: "Projet du studio",
+      stack: ["Conception", "Contenus", "Interface", "Développement"],
+      sections: [
+        { heading: "Contexte", text: "Mes élèves ouvrent vingt onglets pour une seule question : une police, un contraste, un format, une règle de droit d'auteur." },
+        { heading: "Objectifs", text: "Un seul site qui réunit la culture visuelle, les bases du design, la méthode et les outils du quotidien, utile pendant la formation et après." },
+        { heading: "Ce que j'ai réalisé", text: "La conception, les contenus, l'interface et le code : l'atelier du jour, le cercle chromatique, la typographie, la méthode du logo, six outils de calcul, une recherche et des comptes avec favoris." },
+        { heading: "Résultat", text: "Atelier est en ligne et ouvert à tous, en première version. L'interface sera retravaillée dans la suivante." },
+      ],
+      links: [{ href: "https://diurndesign.github.io/atelier/", label: "Ouvrir Atelier" }],
+      gallery: {
+        screens: false,
+        images: [
+          { src: "/img/realisations/atelier/hero.webp", alt: "Atelier sur ordinateur et sur téléphone", width: 1800, height: 1125 },
+          { src: "/img/realisations/atelier/couleurs.webp", alt: "Le cercle chromatique d'Atelier", width: 1800, height: 997 },
+          { src: "/img/realisations/atelier/telephones.webp", alt: "Trois écrans d'Atelier sur téléphone", width: 1800, height: 1238 },
+        ],
+      },
+    },
+  },
+  {
     id: "sophiebluel",
     kind: "modal",
     group: "labo",

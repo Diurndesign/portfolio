@@ -29,6 +29,7 @@ Diurn Studio est dirigé par Jérémy Bendenoun, designer et développeur web ba
 
 - [Toutes les réalisations](https://www.diurnstudio.fr/realisations) : études de cas détaillées (point de départ, travail réalisé, résultat).
 - [Duova](https://www.diurnstudio.fr/realisations/duova) : projet du studio, l'espace client des studios créatifs (duova.fr) ; nom, identité, interface, développement et films, par Diurn Studio. Chaque client du studio y a son espace projet.
+- [Atelier](https://www.diurnstudio.fr/realisations/atelier) : projet du studio, la boîte à outils des graphistes et designers (culture visuelle, couleurs, typographie, logos, méthode, outils de calcul) ; conception, contenus, interface et code par Diurn Studio. Première version en ligne.
 - [The Beauty Corner](https://www.diurnstudio.fr/realisations/beauty-corner) : site internet sur mesure d'un institut de beauté à Nice, livré en deux semaines.
 - [Gdunan](https://www.diurnstudio.fr/realisations/gdunan) : identité d'un architecte d'intérieur, du monogramme au site internet.
 - [Ewa FLR](https://www.diurnstudio.fr/realisations/ewa-flr) : identité de marque d'une cheffe.
