@@ -533,7 +533,7 @@ export const caseStudies = [
         type: "chapter",
         num: "01",
         label: "Le monogramme",
-        heading: "Un monogramme « GD » épuré.",
+        heading: "Un monogramme « gd » épuré.",
         paragraphs: [
           "Deux lettres réduites à l'essentiel, assez simples pour être lisibles en petit sur un écran de téléphone et assez fortes pour tenir seules sur un support imprimé.",
         ],
