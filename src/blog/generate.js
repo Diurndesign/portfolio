@@ -165,6 +165,15 @@ const NEXT_STEPS = [
   { href: "/combien-coute-site-internet-nice", kicker: "Le prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Les tarifs, et ce qui les fait varier." },
 ];
 
+// Articles sur la marque : on renvoie vers l'identité plutôt que vers le site.
+const NEXT_STEPS_IDENTITE = [
+  { href: "/identite-de-marque", kicker: "Le service", title: "Création d'identité de marque", desc: "Du positionnement au logo et à la charte, dès 1&nbsp;500&nbsp;€." },
+  { href: "/realisations", kicker: "Les réalisations", title: "Identités et sites réalisés", desc: "Gdunan, Ewa FLR, Elo Ab, Duova et les autres projets du studio." },
+  { href: "/refonte-charte-graphique", kicker: "La refonte", title: "Refonte de charte graphique", desc: "Faire évoluer une identité sans perdre ce que vos clients reconnaissent." },
+];
+
+const nextStepsFor = (a) => (/identit|logo|charte|marque/i.test(a.category) ? NEXT_STEPS_IDENTITE : NEXT_STEPS);
+
 function linkCards(items) {
   return items
     .map(
@@ -215,13 +224,13 @@ ${a.description ? `            <p class="article-hero__lede">${esc(a.description
 
         <div class="article-body" data-nav-light>
           <div class="article-wrap">
-${cover}            <div class="article-content">
+${cover}${/class="article-layout"/.test(a.body) ? a.body : `            <div class="article-content">
 ${a.body}
-            </div>
+            </div>`}
             <section class="article-related" aria-labelledby="suite-titre">
               <h2 class="article-related__title" id="suite-titre">Pour aller plus loin</h2>
               <ul class="article-related__grid" role="list">
-${linkCards(NEXT_STEPS)}
+${linkCards(nextStepsFor(a))}
               </ul>
             </section>
           </div>

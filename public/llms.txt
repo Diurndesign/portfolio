@@ -42,6 +42,11 @@ Diurn Studio est dirigé par Jérémy Bendenoun, designer et développeur web ba
 - [Coder son site ou utiliser Wix ou Squarespace ?](https://www.diurnstudio.fr/site-sur-mesure-ou-wix-squarespace) : propriété, SEO, performances et coût sur la durée.
 - [Faire son site avec l'IA ou un développeur ?](https://www.diurnstudio.fr/site-avec-ia-ou-developpeur) : limites du vibe coding, rôle du professionnel.
 - [Refaire son site et sa charte graphique en même temps ?](https://www.diurnstudio.fr/refonte-site-et-charte-graphique) : quand tout reprendre, quand garder l'identité ou le site.
+
+## Blog
+
+- [Votre identité tiendra-t-elle 10 ans ?](https://www.diurnstudio.fr/blog/votre-identite-tiendra-t-elle-10-ans) : 7 questions pour savoir si un logo et une charte vieilliront bien.
+- [Création de site web sur mesure : que change-t-elle à Nice ?](https://www.diurnstudio.fr/blog/creation-de-site-web-sur-mesure-que-change-t-elle-a-nice) : design, code léger et référencement local.
 - [Tous les guides](https://www.diurnstudio.fr/guides)
 
 ## Fondateur
