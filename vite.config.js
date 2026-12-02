@@ -146,12 +146,9 @@ export default defineConfig(() => ({
       input: {
         main: resolve(root, "index.html"),
         creationNice: resolve(root, "creation-site-internet-nice.html"),
-        creationCannes: resolve(root, "creation-site-internet-cannes.html"),
-        creationAntibes: resolve(root, "creation-site-internet-antibes.html"),
         creationMonaco: resolve(root, "creation-site-internet-monaco.html"),
         graphisteNice: resolve(root, "graphiste-nice.html"),
         studioDesignNice: resolve(root, "studio-design-nice.html"),
-        webdesignerNice: resolve(root, "webdesigner-nice.html"),
         coutSiteNice: resolve(root, "combien-coute-site-internet-nice.html"),
         codeVsPlateforme: resolve(root, "site-sur-mesure-ou-wix-squarespace.html"),
         siteIaOuDev: resolve(root, "site-avec-ia-ou-developpeur.html"),
@@ -166,7 +163,6 @@ export default defineConfig(() => ({
         logoNice: resolve(root, "creation-logo-nice.html"),
         refonteCharte: resolve(root, "refonte-charte-graphique.html"),
         identiteMarque: resolve(root, "identite-de-marque.html"),
-        wixOuSquarespace: resolve(root, "wix-ou-squarespace.html"),
         notFound: resolve(root, "404.html"),
         // Pages d'études de cas générées depuis src/data/caseStudies.js
         ...caseStudyInput,

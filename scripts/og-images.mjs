@@ -54,22 +54,6 @@ const pages = [
     sub: "Dès 1&nbsp;500&nbsp;€ · un seul interlocuteur",
   },
   {
-    file: "creation-site-internet-cannes",
-    theme: "blue",
-    eyebrow: "43,55° N · 7,02° E",
-    kicker: "Création de site internet",
-    title: "Cannes",
-    sub: "Hôtellerie · luxe · événementiel · Croisette",
-  },
-  {
-    file: "creation-site-internet-antibes",
-    theme: "blue",
-    eyebrow: "43,58° N · 7,12° E",
-    kicker: "Création de site internet",
-    title: "Antibes",
-    sub: "Juan-les-Pins · Port Vauban · Sophia Antipolis",
-  },
-  {
     file: "creation-site-internet-monaco",
     theme: "blue",
     eyebrow: "43,74° N · 7,42° E",
@@ -92,14 +76,6 @@ const pages = [
     kicker: "Studio de design à",
     title: "Nice",
     sub: "De la stratégie à la mise en ligne · un seul interlocuteur",
-  },
-  {
-    file: "webdesigner-nice",
-    theme: "blue",
-    eyebrow: "Design · code · SEO",
-    kicker: "Webdesigner à",
-    title: "Nice",
-    sub: "Votre site dessiné et codé sur mesure · un seul interlocuteur",
   },
   {
     file: "diagnostic-site-gratuit",
@@ -184,15 +160,6 @@ const pages = [
     title: "identité de marque",
     titleSize: 120,
     sub: "Logo, couleurs, typographies, et le site qui les porte",
-  },
-  {
-    file: "wix-ou-squarespace",
-    theme: "blue",
-    eyebrow: "Comparatif",
-    kicker: "Lequel choisir&nbsp;?",
-    title: "Wix ou Squarespace",
-    titleSize: 120,
-    sub: "Prix, design, SEO, boutique, liberté de partir",
   },
 ];
 

@@ -368,11 +368,12 @@ $article-max: 1180px;
     grid-template-columns: 1fr;
   }
 
+  // bloc (et non flex) : un élément mêlant gras, texte et lien reste
+  // une seule phrase au lieu de se couper en colonnes
   li {
-    display: flex;
-    gap: 0.8rem;
-    align-items: flex-start;
-    padding: 1rem 1.1rem;
+    position: relative;
+    display: block;
+    padding: 1rem 1.1rem 1rem 3.4rem;
     border-radius: 10px;
     background: rgba(var(--c-fg), 0.05);
     font-size: 0.95rem;
@@ -381,7 +382,9 @@ $article-max: 1180px;
 
     &::before {
       content: "✓";
-      flex-shrink: 0;
+      position: absolute;
+      left: 1.1rem;
+      top: 1rem;
       display: grid;
       place-items: center;
       width: 1.5rem;

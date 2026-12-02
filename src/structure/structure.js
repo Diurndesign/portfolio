@@ -33,19 +33,15 @@ export const NODES = {
   "/studio-design-nice": ["Studio de design", "/services"],
 
   // Services : sites internet
-  "/creation-site-internet-nice": ["Création de site à Nice", "/services"],
-  "/creation-site-internet-cannes": ["Création de site à Cannes", "/services"],
-  "/creation-site-internet-antibes": ["Création de site à Antibes", "/services"],
-  "/creation-site-internet-monaco": ["Création de site à Monaco", "/services"],
+  "/creation-site-internet-nice": ["Création de site internet", "/services"],
+  "/creation-site-internet-monaco": ["Site internet à Monaco", "/services"],
   "/refonte-site-internet-nice": ["Refonte de site", "/services"],
   "/site-one-page-nice": ["Site one page", "/services"],
   "/creation-site-e-commerce-nice": ["Site e-commerce", "/services"],
-  "/webdesigner-nice": ["Webdesigner à Nice", "/services"],
 
   // Guides
   "/combien-coute-site-internet-nice": ["Prix d'un site internet", "/guides"],
-  "/site-sur-mesure-ou-wix-squarespace": ["Coder ou utiliser une plateforme", "/guides"],
-  "/wix-ou-squarespace": ["Wix ou Squarespace", "/guides"],
+  "/site-sur-mesure-ou-wix-squarespace": ["Wix, Squarespace ou site codé", "/guides"],
   "/site-avec-ia-ou-developpeur": ["Faire son site avec l'IA", "/guides"],
   "/refonte-site-et-charte-graphique": ["Refaire son site et sa charte", "/guides"],
 };

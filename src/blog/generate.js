@@ -153,7 +153,6 @@ const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.
 const GUIDES = [
   { href: "/combien-coute-site-internet-nice", kicker: "Prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Ce qui fait vraiment varier le tarif, et comment obtenir un devis clair." },
   { href: "/site-sur-mesure-ou-wix-squarespace", kicker: "Comparatif", title: "Coder son site ou utiliser Wix ou Squarespace&nbsp;?", desc: "Propriété, référencement, performances et coût sur la durée." },
-  { href: "/wix-ou-squarespace", kicker: "Comparatif", title: "Wix ou Squarespace&nbsp;: lequel choisir&nbsp;?", desc: "Les deux plateformes comparées sans jargon." },
   { href: "/site-avec-ia-ou-developpeur", kicker: "IA", title: "Faire son site avec l'IA ou un développeur&nbsp;?", desc: "Ce que l'IA sait faire, ses limites cachées, et quand faire appel à un professionnel." },
   { href: "/refonte-site-et-charte-graphique", kicker: "Refonte", title: "Refaire son site et sa charte graphique en même temps&nbsp;?", desc: "Quand tout revoir, et quand s'en tenir à un seul chantier." },
 ];
