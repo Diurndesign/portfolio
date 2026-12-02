@@ -67,7 +67,7 @@ ${JSON.stringify(data, null, 2)}
 function renderFigures(images) {
   return images
     .map((im) => {
-      const cls = `cs-fig${im.full ? " cs-fig--full" : ""}${im.tall ? " cs-fig--tall" : ""}`;
+      const cls = `cs-fig${im.full ? " cs-fig--full" : ""}${im.narrow ? " cs-fig--narrow" : ""}`;
       const caption = im.caption ? `\n              <figcaption class="cs-fig__caption">${im.caption}</figcaption>` : "";
       if (im.video) {
         return `            <figure class="${cls} cs-fig--video">

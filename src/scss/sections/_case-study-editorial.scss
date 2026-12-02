@@ -297,6 +297,22 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
     }
   }
 
+  // Image seule, pas assez large pour toute la ligne : posée dans la
+  // colonne du texte, sans être agrandie au-delà de sa taille.
+  &--narrow {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 680px;
+
+    img {
+      height: auto;
+    }
+
+    @include from($bp-lg) {
+      margin-left: calc(320px + clamp(1.5rem, 3vw, 2.5rem));
+    }
+  }
+
   &__caption {
     position: absolute;
     left: 0.85rem;
