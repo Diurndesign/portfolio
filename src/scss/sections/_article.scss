@@ -159,7 +159,8 @@ $article-max: 1180px;
   margin-top: 0.7rem;
   font-size: 0.8rem;
   line-height: 1.5;
-  color: $color-text-muted;
+  // $color-text-muted (#6b6b70) n'atteint que 4,25:1 sur le crème
+  color: rgba(var(--c-ink), 0.78);
 }
 
 // --- L'essentiel (3 points à retenir) ------------------------
@@ -950,4 +951,10 @@ $article-max: 1180px;
 .article-card:hover .article-card__more span,
 .article-card:focus-visible .article-card__more span {
   translate: 4px 0;
+}
+
+// Légendes des images insérées par Got the Ref : leur style intégré
+// (#6b6b70) n'atteint que 4,25:1 sur le crème.
+main .gtr-figure .gtr-figure-caption {
+  color: rgba(var(--c-ink), 0.78);
 }

@@ -25,6 +25,16 @@
 //                 "quote"   → { heading, quote, author }
 //                 "faq"     → { heading, label, items: [{ q, a }] }
 //   cta         : { heading, text } (bloc d'appel final).
+//
+// Mise en page éditoriale (layout: "editorial", toutes les études de cas) :
+//   kicker      : petite ligne au-dessus du titre.
+//   hero.video  : film en tête à la place de l'image (+ poster, videoAlt).
+//   sections[]  : "brief"   → { panels: [{ title, paragraphs | list + note | figures }],
+//                               link?, images[] } (panneau collant + mosaïque)
+//                 "chapter" → { num, label, heading, paragraphs[], images?, palette?,
+//                               tone?: "ink" | "blue" } (chapitre numéroté)
+//                 "stats"   → { items: [{ value, label }] } (faits vérifiables seulement)
+//   images      : { src, alt, width, height, full? | narrow?, video?, caption? }
 
 export const caseStudies = [
   {
@@ -32,8 +42,7 @@ export const caseStudies = [
     layout: "editorial",
     seo: {
       title: "Duova : nom, identité, interface et code d'un logiciel | Diurn Studio",
-      description:
-        "Duova, l'espace client des studios créatifs : le nom, le logo, la palette, l'interface, les films et le code, conçus et développés par Diurn Studio à Nice.",
+      description: "Duova, l'espace client des studios créatifs : le nom, le logo, la palette, l'interface, les films et le code, conçus et développés par Diurn Studio à Nice.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-duova.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/duova",
     },
@@ -41,8 +50,7 @@ export const caseStudies = [
     cat: "Projet du studio · Marque et logiciel",
     kicker: "Projet du studio · 2026",
     h1: "Duova : une marque et un logiciel, du nom jusqu'au code",
-    intro:
-      "Duova est l'espace client des studios et agences créatives : un lien par client, où il valide les pistes, signe le devis et suit chaque étape du projet. C'est un projet de Diurn Studio. J'en ai tout conçu&nbsp;: le nom, l'identité, l'interface, les films et le code.",
+    intro: "Duova est l'espace client des studios et agences créatives : un lien par client, où il valide les pistes, signe le devis et suit chaque étape du projet. C'est un projet de Diurn Studio. J'en ai tout conçu&nbsp;: le nom, l'identité, l'interface, les films et le code.",
     hero: {
       src: "/img/realisations/duova/logo.webp",
       alt: "Le logo Duova, deux strates crème et le nom en minuscules, sur le bleu roi",
@@ -50,8 +58,7 @@ export const caseStudies = [
       height: 1125,
       video: "/img/realisations/duova/film-avion.mp4",
       poster: "/img/realisations/duova/film-avion-poster.webp",
-      videoAlt:
-        "Film d'animation : le logo Duova devient un ordinateur puis un dossier, les feuilles se plient en avion de papier qui revient se poser en logo sur le bleu roi",
+      videoAlt: "Film d'animation : le logo Duova devient un ordinateur puis un dossier, les feuilles se plient en avion de papier qui revient se poser en logo sur le bleu roi",
     },
     facts: [
       { label: "Projet", value: "Duova, projet du studio" },
@@ -75,7 +82,16 @@ export const caseStudies = [
           },
           {
             title: "Ce que j'ai fait",
-            list: ["Nom", "Positionnement", "Identité visuelle", "Direction artistique", "Design d'interface", "Développement", "Films d'animation", "Rédaction"],
+            list: [
+              "Nom",
+              "Positionnement",
+              "Identité visuelle",
+              "Direction artistique",
+              "Design d'interface",
+              "Développement",
+              "Films d'animation",
+              "Rédaction",
+            ],
             note: "Tout, du nom au code, par Jérémy Bendenoun, fondateur de Diurn Studio.",
           },
           {
@@ -91,8 +107,20 @@ export const caseStudies = [
         link: { url: "https://duova.fr", label: "Voir duova.fr" },
         images: [
           { src: "/img/realisations/duova/logo.webp", alt: "Le logo Duova en crème sur le bleu roi", width: 1800, height: 1125, full: true },
-          { src: "/img/realisations/duova/dash.webp", alt: "Le tableau de bord de Duova sur ordinateur : la semaine, l'avancement des projets et ce qui attend le studio", width: 1800, height: 1181, full: true },
-          { src: "/img/realisations/duova/phones2.webp", alt: "La discussion du projet, les fichiers à valider et le tableau de bord du studio sur téléphone", width: 1800, height: 1238, full: true },
+          {
+            src: "/img/realisations/duova/dash.webp",
+            alt: "Le tableau de bord de Duova sur ordinateur : la semaine, l'avancement des projets et ce qui attend le studio",
+            width: 1800,
+            height: 1181,
+            full: true,
+          },
+          {
+            src: "/img/realisations/duova/phones2.webp",
+            alt: "La discussion du projet, les fichiers à valider et le tableau de bord du studio sur téléphone",
+            width: 1800,
+            height: 1238,
+            full: true,
+          },
         ],
       },
       {
@@ -107,7 +135,14 @@ export const caseStudies = [
           "Le cahier des charges tenait en une phrase&nbsp;: un lien par client, et tout ce qui le concerne au même endroit.",
         ],
         images: [
-          { src: "/img/realisations/duova/constat.webp", alt: "Illustration : des mails, des fichiers « final_v7 » et des questions éparpillés", width: 1600, height: 900, full: true, caption: "Le point de départ, tel que le raconte le film de présentation." },
+          {
+            src: "/img/realisations/duova/constat.webp",
+            alt: "Illustration : des mails, des fichiers « final_v7 » et des questions éparpillés",
+            width: 1600,
+            height: 900,
+            full: true,
+            caption: "Le point de départ, tel que le raconte le film de présentation.",
+          },
         ],
       },
       {
@@ -137,9 +172,28 @@ export const caseStudies = [
           "Il a fallu quatre logos en deux semaines. Les deux premiers reposaient sur deux cercles qui se chevauchent, une image trop courante, déjà utilisée par d'autres marques. Le D en deux a ouvert la bonne piste&nbsp;; les deux strates l'ont simplifiée.",
         ],
         images: [
-          { src: "/img/realisations/duova/construction.webp", alt: "Construction du symbole Duova : un cercle de rayon r, un espace de r sur 5 et un décalage de r sur 6", width: 1800, height: 1125, full: true },
-          { src: "/img/realisations/duova/evolution.webp", alt: "Les quatre logos successifs de Duova, du 24 septembre au 8 octobre 2026", width: 1800, height: 855, full: true, caption: "Du 24 septembre au 8 octobre 2026 : le duo, le duo en aplats, le D en deux, puis les deux strates." },
-          { src: "/img/realisations/duova/icones.webp", alt: "L'icône Duova sur fond encre, bleu roi et crème, jusqu'à la taille d'un onglet", width: 1800, height: 1125, full: true },
+          {
+            src: "/img/realisations/duova/construction.webp",
+            alt: "Construction du symbole Duova : un cercle de rayon r, un espace de r sur 5 et un décalage de r sur 6",
+            width: 1800,
+            height: 1125,
+            full: true,
+          },
+          {
+            src: "/img/realisations/duova/evolution.webp",
+            alt: "Les quatre logos successifs de Duova, du 24 septembre au 8 octobre 2026",
+            width: 1800,
+            height: 855,
+            full: true,
+            caption: "Du 24 septembre au 8 octobre 2026 : le duo, le duo en aplats, le D en deux, puis les deux strates.",
+          },
+          {
+            src: "/img/realisations/duova/icones.webp",
+            alt: "L'icône Duova sur fond encre, bleu roi et crème, jusqu'à la taille d'un onglet",
+            width: 1800,
+            height: 1125,
+            full: true,
+          },
         ],
       },
       {
@@ -160,7 +214,13 @@ export const caseStudies = [
           { name: "Pierre", hex: "#9A968C", role: "Décor seulement" },
         ],
         images: [
-          { src: "/img/realisations/duova/typo.webp", alt: "Spécimen de la typographie Archivo : Aa, trois graisses et la version condensée", width: 1800, height: 1125, full: true },
+          {
+            src: "/img/realisations/duova/typo.webp",
+            alt: "Spécimen de la typographie Archivo : Aa, trois graisses et la version condensée",
+            width: 1800,
+            height: 1125,
+            full: true,
+          },
         ],
       },
       {
@@ -175,9 +235,25 @@ export const caseStudies = [
           "Rien n'a été laissé vide&nbsp;: un écran sans contenu propose toujours l'action suivante.",
         ],
         images: [
-          { src: "/img/realisations/duova/dossier.webp", alt: "Un projet ouvert en tuiles : prochaine action, avancement, Univers et agenda", width: 1800, height: 1181, full: true },
-          { src: "/img/realisations/duova/pistes.webp", alt: "Trois pistes de logo dans l'Univers créatif, avec leur état : validée, refusée, chez le client", width: 1800, height: 1215 },
-          { src: "/img/realisations/duova/review.webp", alt: "Un commentaire épinglé sur le logo, avec la réponse du studio", width: 1800, height: 1181 },
+          {
+            src: "/img/realisations/duova/dossier.webp",
+            alt: "Un projet ouvert en tuiles : prochaine action, avancement, Univers et agenda",
+            width: 1800,
+            height: 1181,
+            full: true,
+          },
+          {
+            src: "/img/realisations/duova/pistes.webp",
+            alt: "Trois pistes de logo dans l'Univers créatif, avec leur état : validée, refusée, chez le client",
+            width: 1800,
+            height: 1215,
+          },
+          {
+            src: "/img/realisations/duova/review.webp",
+            alt: "Un commentaire épinglé sur le logo, avec la réponse du studio",
+            width: 1800,
+            height: 1181,
+          },
         ],
       },
       {
@@ -193,7 +269,13 @@ export const caseStudies = [
         ],
         tone: "blue",
         images: [
-          { src: "/img/realisations/duova/phones.webp", alt: "Trois écrans vus par le client : ce qui attend sa réponse, une piste de logo à valider et le devis", width: 1800, height: 1238, full: true },
+          {
+            src: "/img/realisations/duova/phones.webp",
+            alt: "Trois écrans vus par le client : ce qui attend sa réponse, une piste de logo à valider et le devis",
+            width: 1800,
+            height: 1238,
+            full: true,
+          },
         ],
       },
       {
@@ -209,7 +291,14 @@ export const caseStudies = [
         ],
         tone: "ink",
         images: [
-          { video: "/img/realisations/duova/film-duova.mp4", src: "/img/realisations/duova/film-duova-poster.webp", alt: "Film de présentation de Duova : des projets éparpillés, balayés par les deux strates du logo, puis l'espace client, la visio, les étapes et les échanges", width: 1600, height: 900, full: true },
+          {
+            video: "/img/realisations/duova/film-duova.mp4",
+            src: "/img/realisations/duova/film-duova-poster.webp",
+            alt: "Film de présentation de Duova : des projets éparpillés, balayés par les deux strates du logo, puis l'espace client, la visio, les étapes et les échanges",
+            width: 1600,
+            height: 900,
+            full: true,
+          },
         ],
       },
       {
@@ -224,7 +313,13 @@ export const caseStudies = [
           "Parce que la même personne dessine et code, rien ne se perd entre la maquette et l'écran&nbsp;: les marges, les mots et les animations sont ceux qui ont été dessinés.",
         ],
         images: [
-          { src: "/img/realisations/duova/landing.webp", alt: "La page d'accueil de duova.fr sur ordinateur et sur téléphone", width: 1800, height: 1181, full: true },
+          {
+            src: "/img/realisations/duova/landing.webp",
+            alt: "La page d'accueil de duova.fr sur ordinateur et sur téléphone",
+            width: 1800,
+            height: 1181,
+            full: true,
+          },
         ],
       },
       {
@@ -259,16 +354,14 @@ export const caseStudies = [
     slug: "beauty-corner",
     seo: {
       title: "Site d'un institut de beauté à Nice : The Beauty Corner",
-      description:
-        "Le site de The Beauty Corner, institut de beauté à Nice : livré en 2 semaines, avec avant/après, réservation Planity et avis Google.",
+      description: "Le site de The Beauty Corner, institut de beauté à Nice : livré en 2 semaines, avec avant/après, réservation Planity et avis Google.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-beauty-corner.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/beauty-corner",
     },
     breadcrumb: "The Beauty Corner",
     cat: "Site internet",
     h1: "The Beauty Corner : le site d'un institut de beauté à Nice",
-    intro:
-      "Alexandra tient The Beauty Corner, un institut de beauté à Nice. J'ai conçu et codé son site internet : un site à son image, qu'elle met à jour seule et qui l'aide à être trouvée sur Google.",
+    intro: "Alexandra tient The Beauty Corner, un institut de beauté à Nice. J'ai conçu et codé son site internet : un site à son image, qu'elle met à jour seule et qui l'aide à être trouvée sur Google.",
     hero: {
       src: "/img/projets/bcorner-mockup.webp",
       alt: "Le site The Beauty Corner by Alex présenté sur ordinateur et mobile",
@@ -284,43 +377,91 @@ export const caseStudies = [
     live: { url: "https://thebeautycornerbyalex.fr", label: "Voir le site en ligne" },
     sections: [
       {
-        type: "text",
-        heading: "Le point de départ",
-        paragraphs: [
-          "Alexandra est esthéticienne depuis 20 ans et spécialiste de la dermopigmentation des sourcils. Ses clientes la découvraient sur Instagram et réservaient sur Planity, mais il lui manquait un site à elle.",
-          "Avant de réserver une dermopigmentation des sourcils, une cliente veut être rassurée : voir des résultats, lire des avis, savoir comment se passe le rendez-vous. Le site internet de l'institut devait répondre à ces questions, et aider les personnes qui cherchent un institut de beauté à Nice à trouver The Beauty Corner.",
-        ],
-      },
-      {
-        type: "cards",
-        heading: "Ce que j'ai fait",
-        intro: "Un site codé sur mesure à partir de son logo, sans template, pensé pour qu'elle reste autonome.",
-        cards: [
+        type: "brief",
+        label: "Le projet en bref",
+        panels: [
           {
-            title: "Des avant/après interactifs.",
-            text: "Dermopigmentation, rehaussement de cils, ongles, soin de la peau, détatouage : la cliente choisit une prestation et fait glisser le curseur sur la photo pour révéler le résultat. Une nouvelle cliente voit le résultat de ses propres yeux, sans avoir à lire une description.",
+            title: "Informations",
+            paragraphs: [
+              "Alexandra est esthéticienne depuis 20 ans et spécialiste de la dermopigmentation des sourcils. Ses clientes la découvraient sur Instagram et réservaient sur Planity, mais il lui manquait un site à elle.",
+              "Avant de réserver une dermopigmentation des sourcils, une cliente veut être rassurée : voir des résultats, lire des avis, savoir comment se passe le rendez-vous. Le site internet de l'institut devait répondre à ces questions, et aider les personnes qui cherchent un institut de beauté à Nice à trouver The Beauty Corner.",
+            ],
           },
           {
-            title: "La réservation reliée à Planity.",
-            text: "Alexandra garde son outil de réservation habituel. Le site y envoie directement, sans étape en plus pour la cliente.",
+            title: "Ce que j'ai fait",
+            list: ["Design web", "Développement", "Espace admin", "SEO local"],
+            note: "Conçu par Jérémy Bendenoun, fondateur de Diurn Studio.",
           },
           {
-            title: "Ses avis Google mis en avant.",
-            text: "Les avis de ses clientes sont affichés sur le site, là où une nouvelle cliente hésite encore.",
-          },
-          {
-            title: "Un espace d'administration sur Supabase.",
-            text: "Elle ajoute et change ses photos elle-même, sans passer par un développeur.",
+            title: "En chiffres",
+            figures: [
+              { value: "2 semaines", label: "entre le début du projet et la mise en ligne" },
+              { value: "5 étoiles", label: "l'avis Google laissé par Alexandra" },
+              { value: "1 espace", label: "d'administration pour changer ses photos seule" },
+            ],
           },
         ],
-      },
-      {
-        type: "gallery",
+        link: { url: "https://thebeautycornerbyalex.fr", label: "Voir le site en ligne" },
         images: [
-          { src: "/img/projets/bcorner-accueil.webp", alt: "Page d'accueil du site The Beauty Corner by Alex, institut de beauté à Nice, avec la note Google et le bouton de réservation", width: 1552, height: 703, full: true },
-          { src: "/img/projets/bcorner-avant-apres.webp", alt: "Comparateur avant/après du site The Beauty Corner : onglets par prestation et curseur à faire glisser sur une dermopigmentation des sourcils", width: 974, height: 784, full: true },
-          { src: "/img/projets/bcorner-2.webp", alt: "Section des prestations du site The Beauty Corner, soirée beauté entre amies", width: 1543, height: 753, full: true },
+          {
+            src: "/img/projets/bcorner-accueil.webp",
+            alt: "Page d'accueil du site The Beauty Corner by Alex, institut de beauté à Nice, avec la note Google et le bouton de réservation",
+            width: 1552,
+            height: 703,
+            full: true,
+          },
+          {
+            src: "/img/projets/bcorner-2.webp",
+            alt: "Section des prestations du site The Beauty Corner, soirée beauté entre amies",
+            width: 1543,
+            height: 753,
+            full: true,
+          },
         ],
+      },
+      {
+        type: "chapter",
+        num: "01",
+        label: "Le comparateur",
+        heading: "Des avant/après interactifs.",
+        paragraphs: [
+          "Dermopigmentation, rehaussement de cils, ongles, soin de la peau, détatouage : la cliente choisit une prestation et fait glisser le curseur sur la photo pour révéler le résultat. Une nouvelle cliente voit le résultat de ses propres yeux, sans avoir à lire une description.",
+        ],
+        images: [
+          {
+            src: "/img/projets/bcorner-avant-apres.webp",
+            alt: "Comparateur avant/après du site The Beauty Corner : onglets par prestation et curseur à faire glisser sur une dermopigmentation des sourcils",
+            width: 974,
+            height: 784,
+            full: true,
+            narrow: true,
+          },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "02",
+        label: "La réservation",
+        heading: "La réservation reliée à Planity.",
+        paragraphs: [
+          "Alexandra garde son outil de réservation habituel. Le site y envoie directement, sans étape en plus pour la cliente.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "03",
+        label: "Les avis",
+        heading: "Ses avis Google mis en avant.",
+        paragraphs: [
+          "Les avis de ses clientes sont affichés sur le site, là où une nouvelle cliente hésite encore.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "04",
+        label: "L'administration",
+        heading: "Un espace d'administration sur Supabase.",
+        paragraphs: ["Elle ajoute et change ses photos elle-même, sans passer par un développeur."],
       },
       {
         type: "quote",
@@ -329,8 +470,10 @@ export const caseStudies = [
         author: "Alexandra, The Beauty Corner by Alex · avis Google 5 étoiles",
       },
       {
-        type: "text",
-        heading: "Le résultat",
+        type: "chapter",
+        num: "05",
+        label: "Le résultat",
+        heading: "Livré en deux semaines, et entre ses mains.",
         paragraphs: [
           "Le site a été livré en deux semaines. Le site, l'hébergement et le nom de domaine sont au nom d'Alexandra : elle en est propriétaire, et elle change ses photos seule depuis son espace d'administration.",
           "Une nouvelle cliente trouve au même endroit tout ce qui la décide : les prestations, les résultats en avant/après, les avis et le bouton pour réserver sur Planity.",
@@ -341,27 +484,22 @@ export const caseStudies = [
       heading: "Vous tenez un institut ou un commerce à Nice ?",
       text: "Je crée des sites qui rassurent vos futures clientes, se relient à vos outils de réservation et vous aident à être trouvé sur Google. Parlons de votre projet lors d'un court appel.",
     },
+    layout: "editorial",
+    kicker: "Étude de cas · Site internet",
   },
   {
     slug: "gdunan",
     seo: {
       title: "Identité visuelle d'architecte d'intérieur à Nice : Gdunan | Diurn Studio",
-      description:
-        "L'identité complète de Gdunan, architecte d'intérieur à Nice : monogramme GD, site internet, carte de visite gaufrée et shooting photo.",
+      description: "L'identité complète de Gdunan, architecte d'intérieur à Nice : monogramme GD, site internet, carte de visite gaufrée et shooting photo.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-gdunan.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/gdunan",
     },
     breadcrumb: "Gdunan",
     cat: "Identité · Site web",
     h1: "Gdunan : l'identité d'un architecte d'intérieur, du monogramme au site internet",
-    intro:
-      "Gdunan est la marque d'un architecte d'intérieur installé à Nice, qui travaille sur des appartements, des commerces et des rénovations, en mettant en avant la matière et le geste. J'ai conçu toute son image : le logo, le site internet, la carte de visite et les photos.",
-    hero: {
-      src: "/img/projets/gd-2.webp",
-      alt: "Site internet Gdunan présenté sur un ordinateur portable",
-      width: 1000,
-      height: 1000,
-    },
+    intro: "Gdunan était la marque d'un architecte d'intérieur installé à Nice, qui travaillait sur des appartements, des commerces et des rénovations, en mettant en avant la matière et le geste. J'ai conçu toute son image : le logo, le site internet, la carte de visite et les photos.",
+    hero: { src: "/img/projets/gd-2.webp", alt: "Site internet Gdunan présenté sur un ordinateur portable", width: 1000, height: 1000 },
     facts: [
       { label: "Client", value: "Gdunan" },
       { label: "Secteur", value: "Architecture d'intérieur" },
@@ -370,51 +508,76 @@ export const caseStudies = [
     ],
     sections: [
       {
-        type: "text",
-        heading: "Le point de départ",
-        paragraphs: [
-          "Gdunan met en avant la matière et le travail de la main. Il lui fallait une image haut de gamme, la même à l'écran et sur le papier.",
-          "L'objectif : une identité épurée, qui laisse la place à la matière au lieu de la couvrir d'effets.",
-        ],
-      },
-      {
-        type: "cards",
-        heading: "Ce que j'ai fait",
-        intro: "Tout le projet a été mené par la même personne, du premier croquis du logo à la livraison du site.",
-        cards: [
+        type: "brief",
+        label: "Le projet en bref",
+        panels: [
           {
-            title: "Un monogramme « GD » épuré.",
-            text: "Deux lettres réduites à l'essentiel, assez simples pour être lisibles en petit sur un écran de téléphone et assez fortes pour tenir seules sur un support imprimé.",
+            title: "Informations",
+            paragraphs: [
+              "Gdunan mettait en avant la matière et le travail de la main. Il lui fallait une image haut de gamme, la même à l'écran et sur le papier.",
+              "L'objectif : une identité épurée, qui laisse la place à la matière au lieu de la couvrir d'effets.",
+            ],
           },
           {
-            title: "Un site internet dessiné et codé.",
-            text: "J'ai mené la conception et la direction artistique du site, puis son développement. Il a été pensé aussi soigneusement pour le mobile que pour l'ordinateur.",
-          },
-          {
-            title: "Une carte de visite gaufrée à froid.",
-            text: "Le monogramme est imprimé en relief, sans encre : on le voit à la lumière et on le sent sous les doigts. On remarque le relief avant même de lire la carte.",
-          },
-          {
-            title: "Un shooting photo dédié.",
-            text: "Des images sombres et texturées, prises au plus près du travail de la matière, utilisées sur le site et dans la communication de la marque.",
+            title: "Ce que j'ai fait",
+            list: ["Logo", "Site internet", "Carte gaufrée", "Shooting photo"],
+            note: "Conçu par Jérémy Bendenoun, fondateur de Diurn Studio.",
           },
         ],
-      },
-      {
-        type: "gallery",
         images: [
           { src: "/img/projets/gd-1.webp", alt: "Composition de marque Gdunan avec le monogramme GD", width: 1000, height: 1250 },
           { src: "/img/projets/gd-5.webp", alt: "Macro du travail de la matière, shooting photo Gdunan", width: 1000, height: 1250 },
-          { src: "/img/projets/gd-3.webp", alt: "Site internet Gdunan affiché sur mobile", width: 1000, height: 563, full: true },
-          { src: "/img/projets/gd-4.webp", alt: "Carte de visite gaufrée à froid avec le monogramme GD", width: 1000, height: 1000 },
-          { src: "/img/projets/gd-2.webp", alt: "Site internet Gdunan sur ordinateur portable", width: 1000, height: 1000 },
         ],
       },
       {
-        type: "text",
-        heading: "Le résultat",
+        type: "chapter",
+        num: "01",
+        label: "Le monogramme",
+        heading: "Un monogramme « gd » épuré.",
         paragraphs: [
-          "Une identité utilisée du site à la papeterie, avec le monogramme comme point commun. Les photos, sombres et texturées, montrent la matière de près.",
+          "Deux lettres réduites à l'essentiel, assez simples pour être lisibles en petit sur un écran de téléphone et assez fortes pour tenir seules sur un support imprimé.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "02",
+        label: "Le site internet",
+        heading: "Un site internet dessiné et codé.",
+        paragraphs: [
+          "J'ai mené la conception et la direction artistique du site, puis son développement. Il avait été pensé aussi soigneusement pour le mobile que pour l'ordinateur.",
+        ],
+        images: [
+          { src: "/img/projets/gd-3.webp", alt: "Site internet Gdunan affiché sur mobile", width: 1000, height: 563, full: true },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "03",
+        label: "La papeterie",
+        heading: "Une carte de visite gaufrée à froid.",
+        paragraphs: [
+          "Le monogramme est imprimé en relief, sans encre : on le voit à la lumière et on le sent sous les doigts. On remarque le relief avant même de lire la carte.",
+        ],
+        images: [
+          { src: "/img/projets/gd-4.webp", alt: "Carte de visite gaufrée à froid avec le monogramme GD", width: 1000, height: 1000, narrow: true },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "04",
+        label: "Les photos",
+        heading: "Un shooting photo dédié.",
+        paragraphs: [
+          "Des images sombres et texturées, prises au plus près du travail de la matière, utilisées sur le site et dans la communication de la marque.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "05",
+        label: "Le résultat",
+        heading: "Une seule image, de l'écran au papier.",
+        paragraphs: [
+          "Une identité utilisée du site à la papeterie, avec le monogramme comme point commun. Les photos, sombres et texturées, montraient la matière de près.",
           "C'est l'intérêt de confier l'identité et le site à la même personne : rien ne se perd entre le graphiste et le développeur, parce qu'il n'y en a qu'un.",
         ],
       },
@@ -423,27 +586,22 @@ export const caseStudies = [
       heading: "Votre marque mérite la même cohérence ?",
       text: "Logo, site internet et supports imprimés : je les conçois ensemble, pour qu'ils se ressemblent. Parlons de votre projet lors d'un court appel.",
     },
+    layout: "editorial",
+    kicker: "Étude de cas · Identité et site web",
   },
   {
     slug: "ewa-flr",
     seo: {
       title: "Identité de marque pour une cheffe : Ewa FLR | Diurn Studio",
-      description:
-        "L'identité de marque d'Ewa FLR, cheffe : logotype vertical, une seule couleur, le bleu béton, et une charte déclinée jusqu'au tablier.",
+      description: "L'identité de marque d'Ewa FLR, cheffe : logotype vertical, une seule couleur, le bleu béton, et une charte déclinée jusqu'au tablier.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-ewa-flr.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/ewa-flr",
     },
     breadcrumb: "Ewa FLR",
     cat: "Identité de marque",
     h1: "Ewa FLR : l'identité de marque d'une cheffe",
-    intro:
-      "Ewa FLR est cheffe. J'ai créé son identité de marque : un univers minimal et végétal, un logotype tout en finesse et une seule couleur, le bleu béton.",
-    hero: {
-      src: "/img/projets/ewa-5.webp",
-      alt: "Univers de marque Ewa FLR : tote bag, menu et légumes de saison",
-      width: 1000,
-      height: 666,
-    },
+    intro: "Ewa FLR est cheffe. J'ai créé son identité de marque : un univers minimal et végétal, un logotype tout en finesse et une seule couleur, le bleu béton.",
+    hero: { src: "/img/projets/ewa-5.webp", alt: "Univers de marque Ewa FLR : tote bag, menu et légumes de saison", width: 1000, height: 666 },
     facts: [
       { label: "Client", value: "Ewa FLR" },
       { label: "Secteur", value: "Cheffe, cuisine" },
@@ -452,47 +610,86 @@ export const caseStudies = [
     ],
     sections: [
       {
-        type: "text",
-        heading: "Le point de départ",
-        paragraphs: [
-          "Une cheffe se fait connaître par sa cuisine. Son image doit l'accompagner sans lui voler la vedette : sur un menu, un tablier ou une carte de visite, elle doit rester discrète et reconnaissable.",
-          "Ewa voulait une image de marque sobre et éditoriale, au service de ce qu'elle met dans l'assiette.",
-        ],
-      },
-      {
-        type: "cards",
-        heading: "Ce que j'ai fait",
-        cards: [
+        type: "brief",
+        label: "Le projet en bref",
+        panels: [
           {
-            title: "Un logotype vertical tout en finesse.",
-            text: "Dessiné en Modenica Light, il se lit de haut en bas, comme une signature posée sur le côté d'un menu ou d'un tablier.",
+            title: "Informations",
+            paragraphs: [
+              "Une cheffe se fait connaître par sa cuisine. Son image doit l'accompagner sans lui voler la vedette : sur un menu, un tablier ou une carte de visite, elle doit rester discrète et reconnaissable.",
+              "Ewa voulait une image de marque sobre et éditoriale, au service de ce qu'elle met dans l'assiette.",
+            ],
           },
           {
-            title: "Une seule couleur : le bleu béton.",
-            text: "Un bleu grisé et minéral, qui se marie aux couleurs des produits frais au lieu de rivaliser avec elles. Une couleur unique rend aussi la marque simple à décliner.",
+            title: "Ce que j'ai fait",
+            list: ["Logo", "Charte graphique", "Papeterie", "Direction artistique"],
+            note: "Conçu par Jérémy Bendenoun, fondateur de Diurn Studio.",
           },
           {
-            title: "Un univers minimal et végétal.",
-            text: "Beaucoup d'espace, peu d'éléments, et les légumes de saison en guise de décor : les produits restent au premier plan.",
-          },
-          {
-            title: "Une charte déclinée sur tous les supports.",
-            text: "Cartes de visite recto-verso, menu, tablier et tote bag : chaque support reprend les mêmes règles, de la carte de visite jusqu'au service.",
+            title: "En chiffres",
+            figures: [
+              { value: "1 couleur", label: "le bleu béton, pour tous les supports" },
+              { value: "4 supports", label: "cartes de visite, menu, tablier et tote bag" },
+            ],
           },
         ],
-      },
-      {
-        type: "gallery",
         images: [
           { src: "/img/projets/ewa-1.webp", alt: "La cheffe Ewa avec une cagette de légumes", width: 1000, height: 1250 },
-          { src: "/img/projets/ewa-4.webp", alt: "Planche d'identité Ewa FLR : couleur, mise en situation et typographie", width: 1000, height: 1414 },
-          { src: "/img/projets/ewa-2.webp", alt: "Cartes de visite recto-verso Ewa FLR", width: 1000, height: 750, full: true },
+          {
+            src: "/img/projets/ewa-4.webp",
+            alt: "Planche d'identité Ewa FLR : couleur, mise en situation et typographie",
+            width: 1000,
+            height: 1414,
+          },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "01",
+        label: "Le logotype",
+        heading: "Un logotype vertical tout en finesse.",
+        paragraphs: [
+          "Dessiné en Modenica Light, il se lit de haut en bas, comme une signature posée sur le côté d'un menu ou d'un tablier.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "02",
+        label: "La couleur",
+        heading: "Une seule couleur : le bleu béton.",
+        paragraphs: [
+          "Un bleu grisé et minéral, qui se marie aux couleurs des produits frais au lieu de rivaliser avec elles. Une couleur unique rend aussi la marque simple à décliner.",
+        ],
+        images: [
           { src: "/img/projets/ewa-3.webp", alt: "Tablier bleu béton brodé du logo Ewa FLR", width: 1000, height: 667, full: true },
         ],
       },
       {
-        type: "text",
-        heading: "Le résultat",
+        type: "chapter",
+        num: "03",
+        label: "L'univers",
+        heading: "Un univers minimal et végétal.",
+        paragraphs: [
+          "Beaucoup d'espace, peu d'éléments, et les légumes de saison en guise de décor : les produits restent au premier plan.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "04",
+        label: "Les supports",
+        heading: "Une charte déclinée sur tous les supports.",
+        paragraphs: [
+          "Cartes de visite recto-verso, menu, tablier et tote bag : chaque support reprend les mêmes règles, de la carte de visite jusqu'au service.",
+        ],
+        images: [
+          { src: "/img/projets/ewa-2.webp", alt: "Cartes de visite recto-verso Ewa FLR", width: 1000, height: 750, full: true },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "05",
+        label: "Le résultat",
+        heading: "Une charte que la cheffe applique seule.",
         paragraphs: [
           "Une charte complète et facile à appliquer : une typographie, une couleur, des règles claires. Ewa peut faire imprimer un nouveau menu ou un nouveau support sans repartir de zéro.",
           "Le jour où Ewa voudra un site, cette identité pourra s'y appliquer telle quelle.",
@@ -503,27 +700,22 @@ export const caseStudies = [
       heading: "Restaurant, traiteur ou chef à domicile ?",
       text: "Je crée des identités qui tiennent sur un menu comme sur un écran de téléphone, et le site qui va avec. Parlons de votre projet lors d'un court appel.",
     },
+    layout: "editorial",
+    kicker: "Étude de cas · Identité de marque",
   },
   {
     slug: "elo-ab",
     seo: {
       title: "Logo d'une couturière : Elo Ab | Diurn Studio",
-      description:
-        "La refonte de l'identité d'Elo Ab, couturière : un logo tout en rondeurs, l'aiguille et le fil dans les lettres, jusqu'au ruban griffé.",
+      description: "La refonte de l'identité d'Elo Ab, couturière : un logo tout en rondeurs, l'aiguille et le fil dans les lettres, jusqu'au ruban griffé.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-elo-ab.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/elo-ab",
     },
     breadcrumb: "Elo Ab",
     cat: "Refonte · Couture",
     h1: "Elo Ab : la refonte du logo d'une couturière",
-    intro:
-      "Elo Ab est couturière. J'ai refondu son identité autour d'un logotype tout en rondeurs où l'aiguille et le fil sont dessinés dans les lettres.",
-    hero: {
-      src: "/img/projets/elo-2.webp",
-      alt: "Logo Elo posé sur du marbre avec un ruban gansé griffé",
-      width: 1000,
-      height: 770,
-    },
+    intro: "Elo Ab est couturière. J'ai refondu son identité autour d'un logotype tout en rondeurs où l'aiguille et le fil sont dessinés dans les lettres.",
+    hero: { src: "/img/projets/elo-2.webp", alt: "Logo Elo posé sur du marbre avec un ruban gansé griffé", width: 1000, height: 770 },
     facts: [
       { label: "Client", value: "Elo Ab" },
       { label: "Secteur", value: "Couture" },
@@ -532,75 +724,105 @@ export const caseStudies = [
     ],
     sections: [
       {
-        type: "text",
-        heading: "Le point de départ",
-        paragraphs: [
-          "Elo avait déjà une identité, mais on ne voyait pas qu'elle était couturière. Son logo devait le montrer d'un coup d'œil.",
-          "L'objectif : une image à la fois artisanale et raffinée, qui parle directement de couture.",
-        ],
-      },
-      {
-        type: "cards",
-        heading: "Ce que j'ai fait",
-        cards: [
+        type: "brief",
+        label: "Le projet en bref",
+        panels: [
           {
-            title: "Un logotype tout en rondeurs.",
-            text: "Des lettres souples et arrondies, qui évoquent le tissu et le geste de la main plutôt que la rigueur d'un caractère standard.",
+            title: "Informations",
+            paragraphs: [
+              "Elo avait déjà une identité, mais on ne voyait pas qu'elle était couturière. Son logo devait le montrer d'un coup d'œil.",
+              "L'objectif : une image à la fois artisanale et raffinée, qui parle directement de couture.",
+            ],
           },
           {
-            title: "L'aiguille et le fil dans les lettres.",
-            text: "Les outils du métier sont intégrés au dessin des lettres : on comprend que c'est de la couture sans avoir besoin d'une illustration à côté.",
+            title: "Ce que j'ai fait",
+            list: ["Refonte de logo", "Direction artistique"],
+            note: "Conçu par Jérémy Bendenoun, fondateur de Diurn Studio.",
           },
           {
-            title: "Une palette douce de crème et de noir.",
-            text: "Deux couleurs seulement, qui donnent un ton élégant et restent faciles à imprimer sur une étiquette, un sac ou une carte.",
-          },
-          {
-            title: "Un ruban gansé griffé « Elo ».",
-            text: "Le logo passe du papier au textile : un ruban à coudre sur les créations, comme la griffe d'une maison de couture.",
+            title: "En chiffres",
+            figures: [
+              { value: "2 couleurs", label: "le crème et le noir, faciles à imprimer partout" },
+            ],
           },
         ],
-      },
-      {
-        type: "gallery",
         images: [
-          { src: "/img/projets/elo-1.webp", alt: "Logotype Elo Ab avec l'aiguille et le fil intégrés aux lettres", width: 1000, height: 770, full: true },
-          { src: "/img/projets/elo-3.webp", alt: "Composition florale avec le logo Elo Ab", width: 1000, height: 1254 },
+          {
+            src: "/img/projets/elo-1.webp",
+            alt: "Logotype Elo Ab avec l'aiguille et le fil intégrés aux lettres",
+            width: 1000,
+            height: 770,
+            full: true,
+          },
         ],
       },
       {
-        type: "text",
-        heading: "Le résultat",
+        type: "chapter",
+        num: "01",
+        label: "Le logotype",
+        heading: "Un logotype tout en rondeurs.",
+        paragraphs: [
+          "Des lettres souples et arrondies, qui évoquent le tissu et le geste de la main plutôt que la rigueur d'un caractère standard.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "02",
+        label: "L'aiguille et le fil",
+        heading: "L'aiguille et le fil dans les lettres.",
+        paragraphs: [
+          "Les outils du métier sont intégrés au dessin des lettres : on comprend que c'est de la couture sans avoir besoin d'une illustration à côté.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "03",
+        label: "La palette",
+        heading: "Une palette douce de crème et de noir.",
+        paragraphs: [
+          "Deux couleurs seulement, qui donnent un ton élégant et restent faciles à imprimer sur une étiquette, un sac ou une carte.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "04",
+        label: "Le ruban",
+        heading: "Un ruban gansé griffé « Elo ».",
+        paragraphs: [
+          "Le logo passe du papier au textile : un ruban à coudre sur les créations, comme la griffe d'une maison de couture.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "05",
+        label: "Le résultat",
+        heading: "Le métier se lit dans les lettres.",
         paragraphs: [
           "Une marque qui s'applique aussi bien aux compositions florales qu'aux tissus. Le logo fonctionne aussi bien sur un écran que cousu sur un vêtement.",
           "Une refonte ne repart pas de rien : on garde ce qui fait l'identité de la personne et on le rend plus lisible.",
         ],
+        images: [{ src: "/img/projets/elo-3.webp", alt: "Composition florale avec le logo Elo Ab", width: 1000, height: 1254, narrow: true }],
       },
     ],
     cta: {
       heading: "Votre logo ne raconte pas votre métier ?",
       text: "Création ou refonte, je dessine des identités qui disent tout de suite ce que vous faites, et je les décline sur vos supports et votre site. Parlons-en lors d'un court appel.",
     },
+    layout: "editorial",
+    kicker: "Étude de cas · Refonte de logo",
   },
-  // ----------------------------------------------------------------
-  // Les études Beauty Corner (en tête de liste), Pressing Azur Eco et
-  // Tournoi de Judo de Monaco ont été rédigées à partir des fiches
-  // existantes (src/projects/projects.data.js) et des pages de service.
-  // ----------------------------------------------------------------
   {
     slug: "pressing-azur-eco",
     seo: {
       title: "Logo d'un pressing à Nice : Pressing Azur Eco",
-      description:
-        "Le logo de Pressing Azur Eco, pressing à Nice : une mascotte rétro façon « rubber hose » des années 30, un alphabet sur mesure, une palette sauge.",
+      description: "Le logo de Pressing Azur Eco, pressing à Nice : une mascotte rétro façon « rubber hose » des années 30, un alphabet sur mesure, une palette sauge.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-pressing-azur-eco.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/pressing-azur-eco",
     },
     breadcrumb: "Pressing Azur Eco",
     cat: "Logo · Mascotte",
     h1: "Pressing Azur Eco : un logo-mascotte rétro pour un pressing à Nice",
-    intro:
-      "Pour Pressing Azur Eco, un pressing à Nice, j'ai créé un logo porté par une mascotte rétro, dans le style « rubber hose » des dessins animés des années 30, avec un alphabet dessiné sur mesure.",
+    intro: "Pour Pressing Azur Eco, un pressing à Nice, j'ai créé un logo porté par une mascotte rétro, dans le style « rubber hose » des dessins animés des années 30, avec un alphabet dessiné sur mesure.",
     hero: {
       src: "/img/projets/az-1.webp",
       alt: "La mascotte du Pressing Azur Eco, personnage-boîte avec chapeau et nœud papillon",
@@ -615,47 +837,86 @@ export const caseStudies = [
     ],
     sections: [
       {
-        type: "text",
-        heading: "Le point de départ",
-        paragraphs: [
-          "Un pressing de quartier à Nice est un commerce de proximité : on y revient souvent, et on choisit celui dont on se souvient. Pour ce type de commerce, le logo fait une grande partie du travail, car c'est lui que le client revoit sur chaque étiquette.",
-          "L'objectif : donner au pressing un personnage joyeux, facile à retenir, et une typographie à lui.",
-        ],
-      },
-      {
-        type: "cards",
-        heading: "Ce que j'ai fait",
-        cards: [
+        type: "brief",
+        label: "Le projet en bref",
+        panels: [
           {
-            title: "Une mascotte « rubber hose ».",
-            text: "Un personnage-boîte avec chapeau et nœud papillon, aux bras et jambes en tuyau souple, inspiré des dessins animés des années 30. Il donne au pressing un visage et un caractère.",
+            title: "Informations",
+            paragraphs: [
+              "Un pressing de quartier à Nice est un commerce de proximité : on y revient souvent, et on choisit celui dont on se souvient. Pour ce type de commerce, le logo fait une grande partie du travail, car c'est lui que le client revoit sur chaque étiquette.",
+              "L'objectif : donner au pressing un personnage joyeux, facile à retenir, et une typographie à lui.",
+            ],
           },
           {
-            title: "Un alphabet display sur mesure.",
-            text: "Une recherche typographique pour dessiner des lettres qui vont avec la mascotte, au lieu de poser une police du commerce à côté d'elle.",
+            title: "Ce que j'ai fait",
+            list: ["Logo", "Mascotte", "Recherche typographique"],
+            note: "Conçu par Jérémy Bendenoun, fondateur de Diurn Studio.",
           },
           {
-            title: "Une palette sauge, bleu nuit et crème.",
-            text: "Des couleurs douces et un peu vintage, qui évoquent le propre et le soin du linge sans tomber dans le bleu clinique habituel.",
-          },
-          {
-            title: "Des mises en situation.",
-            text: "Le logo a été testé sur ses supports, notamment l'étiquette, pour vérifier qu'il reste lisible et reconnaissable en petit.",
+            title: "En chiffres",
+            figures: [
+              { value: "3 couleurs", label: "sauge, bleu nuit et crème" },
+            ],
           },
         ],
-      },
-      {
-        type: "gallery",
         images: [
           { src: "/img/projets/az-2.webp", alt: "Logo complet Pressing Azur Eco", width: 500, height: 500 },
           { src: "/img/projets/az-5.webp", alt: "Emblème Azur Eco", width: 500, height: 500 },
-          { src: "/img/projets/az-3.webp", alt: "Planche Azur Eco : recherche typographique, couleurs et déclinaisons", width: 1000, height: 1250 },
-          { src: "/img/projets/az-4.webp", alt: "Mise en situation du logo Azur Eco sur une étiquette", width: 1000, height: 1250 },
         ],
       },
       {
-        type: "text",
-        heading: "Le résultat",
+        type: "chapter",
+        num: "01",
+        label: "La mascotte",
+        heading: "Une mascotte « rubber hose ».",
+        paragraphs: [
+          "Un personnage-boîte avec chapeau et nœud papillon, aux bras et jambes en tuyau souple, inspiré des dessins animés des années 30. Il donne au pressing un visage et un caractère.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "02",
+        label: "L'alphabet",
+        heading: "Un alphabet display sur mesure.",
+        paragraphs: [
+          "Une recherche typographique pour dessiner des lettres qui vont avec la mascotte, au lieu de poser une police du commerce à côté d'elle.",
+        ],
+        images: [
+          {
+            src: "/img/projets/az-3.webp",
+            alt: "Planche Azur Eco : recherche typographique, couleurs et déclinaisons",
+            width: 1000,
+            height: 1250,
+            narrow: true,
+          },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "03",
+        label: "La palette",
+        heading: "Une palette sauge, bleu nuit et crème.",
+        paragraphs: [
+          "Des couleurs douces et un peu vintage, qui évoquent le propre et le soin du linge sans tomber dans le bleu clinique habituel.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "04",
+        label: "Les essais",
+        heading: "Des mises en situation.",
+        paragraphs: [
+          "Le logo a été testé sur ses supports, notamment l'étiquette, pour vérifier qu'il reste lisible et reconnaissable en petit.",
+        ],
+        images: [
+          { src: "/img/projets/az-4.webp", alt: "Mise en situation du logo Azur Eco sur une étiquette", width: 1000, height: 1250, narrow: true },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "05",
+        label: "Le résultat",
+        heading: "Un visage qu'on reconnaît d'un coup d'œil.",
         paragraphs: [
           "Une mascotte malicieuse pour le pressing, dans une palette sauge, bleu nuit et crème.",
           "Une mascotte donne un visage à l'enseigne. C'est ce que je cherche en <a href=\"/creation-logo-nice\">création de logo</a> pour un commerce : une image qu'on reconnaît d'un coup d'œil et qui se décline ensuite sur tous les supports, de l'étiquette au site internet, le jour où le commerce en a besoin.",
@@ -666,27 +927,22 @@ export const caseStudies = [
       heading: "Votre commerce mérite une image qu'on retient ?",
       text: "Logo, mascotte ou identité complète : je dessine des marques qui ont du caractère et je les décline sur vos supports et votre site. Parlons-en lors d'un court appel.",
     },
+    layout: "editorial",
+    kicker: "Étude de cas · Logo et mascotte",
   },
   {
     slug: "tournoi-judo-monaco",
     seo: {
       title: "Affiche du Tournoi de Judo de Monaco | Diurn Studio",
-      description:
-        "L'identité du 24e Tournoi International de Judo de Monaco (2017) : l'affiche, de l'abribus au Stade Louis II, et le magazine officiel.",
+      description: "L'identité du 24e Tournoi International de Judo de Monaco (2017) : l'affiche, de l'abribus au Stade Louis II, et le magazine officiel.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-tournoi-judo-monaco.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/tournoi-judo-monaco",
     },
     breadcrumb: "Tournoi International de Judo de Monaco",
     cat: "Affiche & édition",
     h1: "Tournoi International de Judo de Monaco : l'affiche et le magazine officiel",
-    intro:
-      "Pour la 24e édition du Tournoi International de Judo de Monaco (Trophée Gérard Bertrand, 2017), j'ai conçu l'affiche puis le magazine officiel de l'événement.",
-    hero: {
-      src: "/img/projets/tijm-4.webp",
-      alt: "Combat de judo en noir et blanc, Tournoi International de Judo de Monaco",
-      width: 1000,
-      height: 666,
-    },
+    intro: "Pour la 24e édition du Tournoi International de Judo de Monaco (Trophée Gérard Bertrand, 2017), j'ai conçu l'affiche puis le magazine officiel de l'événement.",
+    hero: { src: "/img/projets/tijm-4.webp", alt: "Combat de judo en noir et blanc, Tournoi International de Judo de Monaco", width: 1000, height: 666 },
     facts: [
       { label: "Événement", value: "24<sup>e</sup> Tournoi International de Judo de Monaco" },
       { label: "Année", value: "2017" },
@@ -695,45 +951,84 @@ export const caseStudies = [
     ],
     sections: [
       {
-        type: "text",
-        heading: "Le point de départ",
-        paragraphs: [
-          "Un tournoi international se voit aussi dans la rue. L'affiche devait tenir aussi bien sur un panneau urbain de la Principauté que dans le hall du Stade Louis II, et le magazine officiel devait accompagner l'événement.",
-        ],
-      },
-      {
-        type: "cards",
-        heading: "Ce que j'ai fait",
-        cards: [
+        type: "brief",
+        label: "Le projet en bref",
+        panels: [
           {
-            title: "Une affiche lisible de loin.",
-            text: "Une prise de judo en noir et blanc sur le rouge et blanc de Monaco, puis trois informations bien détachées : le nom du tournoi, la date du dimanche 10 décembre 2017 et la salle omnisports du Stade Louis II.",
+            title: "Informations",
+            paragraphs: [
+              "Un tournoi international se voit aussi dans la rue. L'affiche devait tenir aussi bien sur un panneau urbain de la Principauté que dans le hall du Stade Louis II, et le magazine officiel devait accompagner l'événement.",
+            ],
           },
           {
-            title: "Le magazine officiel.",
-            text: "La conception et la mise en page complètes : doubles pages, hiérarchie typographique et intégration des photographies de combat.",
+            title: "Ce que j'ai fait",
+            list: ["Affiche", "Mise en page", "Magazine", "Direction artistique"],
+            note: "Conçu par Jérémy Bendenoun, fondateur de Diurn Studio.",
           },
           {
-            title: "Une identité de l'affiche au magazine.",
-            text: "Les mêmes règles graphiques d'un support à l'autre, pour que le public reconnaisse l'événement partout où il le croise.",
-          },
-          {
-            title: "Un suivi jusqu'au bon à tirer.",
-            text: "Le projet a été mené jusqu'à la validation finale avant impression, pour que le résultat imprimé soit fidèle à la maquette.",
+            title: "En chiffres",
+            figures: [
+              { value: "24<sup>e</sup>", label: "édition du Tournoi International de Judo de Monaco" },
+              { value: "2 supports", label: "l'affiche et le magazine officiel, menés jusqu'au bon à tirer" },
+            ],
           },
         ],
-      },
-      {
-        type: "gallery",
         images: [
           { src: "/img/projets/tijm-affiche.webp", alt: "Affiche à plat du 24e Tournoi International de Judo de Monaco", width: 1000, height: 1415 },
           { src: "/img/projets/tijm-1.webp", alt: "Affiche du tournoi sur un panneau urbain à Monaco", width: 864, height: 1222 },
-          { src: "/img/projets/tijm-3.webp", alt: "Double page du magazine officiel du tournoi", width: 1000, height: 1000, full: true },
         ],
       },
       {
-        type: "text",
-        heading: "Le résultat",
+        type: "chapter",
+        num: "01",
+        label: "L'affiche",
+        heading: "Une affiche lisible de loin.",
+        paragraphs: [
+          "Une prise de judo en noir et blanc sur le rouge et blanc de Monaco, puis trois informations bien détachées : le nom du tournoi, la date du dimanche 10 décembre 2017 et la salle omnisports du Stade Louis II.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "02",
+        label: "Le magazine",
+        heading: "Le magazine officiel.",
+        paragraphs: [
+          "La conception et la mise en page complètes : doubles pages, hiérarchie typographique et intégration des photographies de combat.",
+        ],
+        images: [
+          {
+            src: "/img/projets/tijm-3.webp",
+            alt: "Double page du magazine officiel du tournoi",
+            width: 1000,
+            height: 1000,
+            full: true,
+            narrow: true,
+          },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "03",
+        label: "L'identité",
+        heading: "Une identité de l'affiche au magazine.",
+        paragraphs: [
+          "Les mêmes règles graphiques d'un support à l'autre, pour que le public reconnaisse l'événement partout où il le croise.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "04",
+        label: "L'impression",
+        heading: "Un suivi jusqu'au bon à tirer.",
+        paragraphs: [
+          "Le projet a été mené jusqu'à la validation finale avant impression, pour que le résultat imprimé soit fidèle à la maquette.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "05",
+        label: "Le résultat",
+        heading: "Une même identité, de l'affiche au magazine.",
         paragraphs: [
           "Une identité cohérente de l'affiche au magazine, menée jusqu'au bon à tirer.",
           "Un événement impose une date qui ne bouge pas et des supports très différents à tenir ensemble. C'est la même méthode que j'applique en <a href=\"/creation-site-internet-monaco\">création de site internet à Monaco</a> et sur la Côte d'Azur, quand un site doit être en ligne pour un lancement.",
@@ -744,5 +1039,7 @@ export const caseStudies = [
       heading: "Vous organisez un événement ?",
       text: "Affiche, programme, magazine ou site de l'événement : je conçois des supports cohérents et je les suis jusqu'à l'impression ou la mise en ligne. Parlons-en lors d'un court appel.",
     },
+    layout: "editorial",
+    kicker: "Étude de cas · Affiche et édition · 2017",
   },
 ];
