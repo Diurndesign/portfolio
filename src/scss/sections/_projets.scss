@@ -96,60 +96,18 @@
   }
 }
 
-// --- Section Labo : projets personnels et de formation -------
-// Après les projets clients, replié par défaut (<details>) : les projets
-// d'école et les projets perso restent accessibles, sans se mêler aux
-// réalisations pour des clients.
+// --- Projets personnels et de formation ---------------------
+// Sous les projets clients, séparés par un filet et un petit titre en
+// petites capitales, sans les mêler aux réalisations pour des clients.
 .projets__labo {
-  margin-top: clamp(2rem, 5vh, 3.5rem);
+  margin-top: clamp(3rem, 7vh, 4.5rem);
+  padding-top: clamp(1.5rem, 3vh, 2rem);
   border-top: 1px solid rgba(var(--c-ink), 0.18);
-
-  &[open] .projets__labo-toggle {
-    margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
-  }
-
-  &[open] .projets__labo-toggle::after {
-    content: "−";
-  }
-}
-
-.projets__labo-toggle {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  padding: 1.25rem 0 0;
-  cursor: pointer;
-  list-style: none;
-
-  &::-webkit-details-marker {
-    display: none;
-  }
-
-  &::after {
-    content: "+";
-    margin-left: auto;
-    font-size: 1.4rem;
-    line-height: 1;
-    color: $color-ink;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $color-ink;
-    outline-offset: 4px;
-  }
-}
-
-.projets__labo-title {
-  font-family: $font-display;
-  font-weight: 500;
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  line-height: 1.1;
-  color: $color-ink;
 }
 
 // Sous-titre au style des filtres (petites capitales)
 .projets__labo-sub {
+  margin: 0 0 clamp(1.5rem, 3vh, 2rem);
   font-family: $font-body;
   font-size: 0.72rem;
   font-weight: 600;
@@ -413,7 +371,6 @@
     @media (max-width: 1199px) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
     @include until($bp-lg) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -422,6 +379,13 @@
       gap: 2.25rem;
     }
 
+  }
+
+  // Projets personnels et de formation : trois par ligne sur ordinateur
+  .projets__labo .projets__grid {
+    @include from($bp-lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .card__btn {

@@ -7,9 +7,8 @@
 // data-project), de sorte que le CSS et l'ouverture des modals (délégation
 // d'événements dans modal.js) fonctionnent sans y toucher.
 //
-// Deux listes : les projets clients d'abord, puis la section « Labo »
-// (projets personnels et de formation, group: "labo" dans les données),
-// repliée par défaut. Les filtres s'appliquent aux deux ; la section Labo
+// Deux listes : les projets clients d'abord, puis les projets personnels
+// et de formation (group: "labo" dans les données), trois par ligne. Les filtres s'appliquent aux deux ; la section Labo
 // disparaît si aucun de ses projets ne correspond au filtre choisi.
 // Sous chaque image : le nom du projet et sa phrase (champ « line »).
 // Un projet avec « video » joue un film muet en boucle dans sa tuile.
@@ -143,10 +142,9 @@ export default function Projects() {
   const [active, setActive] = useState("all");
   const laboRef = useRef(null);
 
-  // Arrivée par /#labo : le Labo s'ouvre et la page s'y place
+  // Arrivée par /#labo : la page se place sur les projets personnels
   useEffect(() => {
     if (window.location.hash !== "#labo" || !laboRef.current) return;
-    laboRef.current.open = true;
     laboRef.current.scrollIntoView();
   }, []);
 
@@ -193,17 +191,13 @@ export default function Projects() {
           l'animation d'apparition en cascade des cartes. */}
       <Grid key={"clients-" + active} items={clients} />
 
-      {/* Labo : replié par défaut pour garder l'accueil centré sur les
-          projets clients. Il s'ouvre au clic, ou tout seul quand on arrive
-          par le lien /#labo (page Réalisations). */}
+      {/* Projets personnels et de formation : sous les projets clients,
+          trois par ligne. L'ancre /#labo (page Réalisations) y mène. */}
       {labo.length > 0 && (
-        <details className="projets__labo" id="labo" ref={laboRef}>
-          <summary className="projets__labo-toggle">
-            <span className="projets__labo-title" id="labo-title">Labo</span>
-            <span className="projets__labo-sub">Projets personnels et de formation</span>
-          </summary>
+        <section className="projets__labo" id="labo" aria-labelledby="labo-title" ref={laboRef}>
+          <h3 className="projets__labo-sub" id="labo-title">Projets personnels et de formation</h3>
           <Grid key={"labo-" + active} items={labo} offset={0} />
-        </details>
+        </section>
       )}
     </>
   );
