@@ -904,3 +904,14 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
 .case-study--editorial > .cs-related {
   max-width: none;
 }
+
+// « Ce qui m'a inspiré » : l'œuvre ou l'artiste derrière un projet
+.cs-inspired {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}

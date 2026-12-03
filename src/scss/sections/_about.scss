@@ -36,6 +36,47 @@
   max-width: $content-max;
   margin: 0 auto;
 
+  // --- Manifeste : ce que je crois, avant le portrait ------
+  &__manifesto {
+    display: grid;
+    grid-template-columns: var(--about-cols);
+    column-gap: var(--about-gap);
+    row-gap: clamp(1.5rem, 3vh, 2.25rem);
+    margin-bottom: clamp(4rem, 11vh, 8rem);
+
+    @include until($bp-lg) {
+      grid-template-columns: 1fr;
+      margin-bottom: 3.5rem;
+    }
+
+    &-text,
+    &-sub {
+      grid-column: 2 / -1;
+      margin: 0;
+
+      @include until($bp-lg) {
+        grid-column: 1;
+      }
+    }
+
+    &-text {
+      max-width: 22ch;
+      font-family: $font-display;
+      font-weight: 400;
+      font-size: clamp(2rem, 4.2vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: $color-white;
+    }
+
+    &-sub {
+      max-width: 46ch;
+      font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+      line-height: 1.7;
+      color: $color-text-soft;
+    }
+  }
+
   // --- Haut : titre en escalier, photo ---------------------
   // Mise en page éditoriale : un grand titre dont les dernières lignes
   // se décalent, la photo en vis-à-vis à droite. Les colonnes sont
