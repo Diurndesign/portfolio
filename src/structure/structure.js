@@ -7,9 +7,9 @@
 //
 //   Accueil
 //   ├── Réalisations ─ études de cas
-//   ├── Services ─ identité de marque, sites internet
-//   ├── Guides et blog ─ guides, Blog ─ articles
-//   ├── Tester votre site
+//   ├── Services ─ identité de marque, sites internet, prix
+//   ├── Journal ─ articles
+//   ├── Tester votre site (hors menu et hors Google, pour la prospection)
 //   └── Mentions légales
 
 import { caseStudies } from "../data/caseStudies.js";
@@ -20,30 +20,21 @@ export const SITE = "https://www.diurnstudio.fr";
 export const NODES = {
   "/realisations": ["Réalisations", "/"],
   "/services": ["Services", "/"],
-  "/guides": ["Guides et blog", "/"],
-  "/blog": ["Blog", "/guides"],
+  "/blog": ["Journal", "/"],
   "/diagnostic-site-gratuit": ["Tester votre site", "/"],
   "/mentions-legales": ["Mentions légales", "/"],
 
   // Services : identité de marque
   "/identite-de-marque": ["Identité de marque", "/services"],
-  "/creation-logo-nice": ["Création de logo", "/services"],
-  "/refonte-charte-graphique": ["Refonte de charte graphique", "/services"],
-  "/graphiste-nice": ["Graphiste à Nice", "/services"],
+  "/refonte-charte-graphique": ["Refonte d'identité", "/services"],
   "/studio-design-nice": ["Studio de design", "/services"],
 
   // Services : sites internet
   "/creation-site-internet-nice": ["Création de site internet", "/services"],
-  "/creation-site-internet-monaco": ["Site internet à Monaco", "/services"],
   "/refonte-site-internet-nice": ["Refonte de site", "/services"],
-  "/site-one-page-nice": ["Site one page", "/services"],
-  "/creation-site-e-commerce-nice": ["Site e-commerce", "/services"],
 
-  // Guides
-  "/combien-coute-site-internet-nice": ["Prix d'un site internet", "/guides"],
-  "/site-sur-mesure-ou-wix-squarespace": ["Wix, Squarespace ou site codé", "/guides"],
-  "/site-avec-ia-ou-developpeur": ["Faire son site avec l'IA", "/guides"],
-  "/refonte-site-et-charte-graphique": ["Refaire son site et sa charte", "/guides"],
+  // Repère de prix (lu comme un guide)
+  "/combien-coute-site-internet-nice": ["Prix d'un site internet", "/services"],
 };
 
 for (const c of caseStudies) {

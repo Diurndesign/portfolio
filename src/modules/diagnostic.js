@@ -86,7 +86,7 @@ function offre(d) {
       <p class="diag-cta__text"><strong>Votre site tient la route.</strong> S'il ne vous ressemble plus, c'est peut-être l'image qu'il faut retravailler&nbsp;: c'est le cœur de mon métier.</p>
       <div class="diag-cta__actions">
         ${bouton("Parlons de votre image")}
-        <a class="diag-cta__btn" href="/graphiste-nice" data-cta>Voir l'identité de marque</a>
+        <a class="diag-cta__btn" href="/identite-de-marque" data-cta>Voir l'identité de marque</a>
       </div>
     </div>`;
 

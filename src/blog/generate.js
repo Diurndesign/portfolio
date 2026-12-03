@@ -1,7 +1,7 @@
 // ============================================================
 //  Blog — génération au build
 // ============================================================
-// La liste /blog reste en noindex (hors sitemap) tant qu'aucun article n'est publié.
+// La liste /blog (« Journal ») reste en noindex (hors sitemap) tant qu'aucun article n'est publié.
 // Lit les articles de content/blog/<slug>.html (en-tête YAML simple entre
 // deux lignes « --- », puis le corps en HTML) et écrit une page statique par
 // article (blog/<slug>.html) plus la liste (blog/index.html), dans le design
@@ -152,9 +152,7 @@ const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.
 // et sur la page du blog : un lecteur arrivé par un article trouve la suite.
 const GUIDES = [
   { href: "/combien-coute-site-internet-nice", kicker: "Prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Ce qui fait vraiment varier le tarif, et comment obtenir un devis clair." },
-  { href: "/site-sur-mesure-ou-wix-squarespace", kicker: "Comparatif", title: "Coder son site ou utiliser Wix ou Squarespace&nbsp;?", desc: "Propriété, référencement, performances et coût sur la durée." },
-  { href: "/site-avec-ia-ou-developpeur", kicker: "IA", title: "Faire son site avec l'IA ou un développeur&nbsp;?", desc: "Ce que l'IA sait faire, ses limites cachées, et quand faire appel à un professionnel." },
-  { href: "/refonte-site-et-charte-graphique", kicker: "Refonte", title: "Refaire son site et sa charte graphique en même temps&nbsp;?", desc: "Quand tout revoir, et quand s'en tenir à un seul chantier." },
+  { href: "/identite-de-marque", kicker: "Le service", title: "Création d'identité de marque", desc: "Du positionnement au logo et à la charte, puis le site qui la porte." },
 ];
 
 // Sous chaque article : le service, les réalisations et le prix, pour que
@@ -245,12 +243,12 @@ ${linkCards(nextStepsFor(a))}
 
 export function renderIndex(articles) {
   const canonical = `${SITE}/blog`;
-  const title = "Blog | Diurn Studio";
-  const description = "Les articles de Diurn Studio : sites web sur mesure, design graphique et branding.";
+  const title = "Journal | Diurn Studio";
+  const description = "Le journal de Diurn Studio, studio de design à Nice : identité de marque, design de la Côte d'Azur et coulisses du studio.";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Blog Diurn Studio",
+    name: "Journal de Diurn Studio",
     url: canonical,
     hasPart: articles.map((a) => ({ "@type": "BlogPosting", headline: a.title, url: `${SITE}/blog/${a.slug}` })),
   };
@@ -277,7 +275,7 @@ ${a.image ? `                    <span class="article-card__media"><img src="${e
         <header class="article-hero">
           <div class="article-wrap">
             <!--#crumbs-->
-            <h1 class="article-hero__title">Le blog de Diurn Studio</h1>
+            <h1 class="article-hero__title">Le journal de Diurn Studio</h1>
             <p class="article-hero__lede">${esc(description)}</p>
           </div>
           <div class="article-hero__fade" aria-hidden="true"></div>
@@ -290,7 +288,7 @@ ${a.image ? `                    <span class="article-card__media"><img src="${e
 ${list}
             </section>
             <section class="article-related article-related--guides" aria-labelledby="blog-guides-titre">
-              <h2 class="article-related__title" id="blog-guides-titre">Les guides</h2>
+              <h2 class="article-related__title" id="blog-guides-titre">À lire aussi</h2>
               <ul class="article-related__grid" role="list">
 ${linkCards(GUIDES)}
               </ul>
