@@ -350,194 +350,11 @@ export const caseStudies = [
     related: [
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
       { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
-      { kicker: "Le guide", title: "Site avec l'IA ou un développeur ?", href: "/site-avec-ia-ou-developpeur" },
+      { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
     ],
     cta: {
       heading: "Votre marque mérite d'être pensée jusqu'au bout ?",
       text: "Le nom, le logo, les couleurs et le site : je les conçois ensemble, comme pour Duova. Parlons de votre projet lors d'un court appel.",
-    },
-  },
-  {
-    slug: "atelier",
-    layout: "editorial",
-    seo: {
-      title: "Atelier : la boîte à outils du graphiste, conçue et codée | Diurn Studio",
-      description: "Atelier, le couteau suisse des graphistes et designers : culture visuelle, couleurs, typographie, logos, méthode et outils du quotidien, conçu et codé par Diurn Studio à Nice.",
-      ogImage: "https://www.diurnstudio.fr/img/og/realisation-atelier.jpg",
-      canonical: "https://www.diurnstudio.fr/realisations/atelier",
-    },
-    breadcrumb: "Atelier",
-    cat: "Projet du studio · Outil pour designers",
-    kicker: "Projet du studio · 2026",
-    h1: "Atelier : le couteau suisse du designer",
-    intro: "En cours, mes élèves ouvrent vingt onglets pour une seule question&nbsp;: quelle police, quel contraste, quel format. Atelier réunit ces réponses au même endroit&nbsp;: des références, les bases de la couleur et de la typographie, la méthode d'un logo, les règles du métier et des outils de calcul. Je l'ai conçu et codé pour eux&nbsp;; c'est une première version, en ligne et ouverte à tous.",
-    hero: {
-      src: "/img/realisations/atelier/hero.webp",
-      alt: "Atelier sur ordinateur et sur téléphone : l'atelier du jour et les grandes rubriques",
-      width: 1800,
-      height: 1125,
-    },
-    facts: [
-      { label: "Projet", value: "Atelier, projet du studio" },
-      { label: "Pour qui", value: "Graphistes, designers et étudiants" },
-      { label: "Prestations", value: "Conception · Contenus · Interface · Développement" },
-      { label: "Version", value: "V1, novembre 2026" },
-    ],
-    live: { url: "https://diurndesign.github.io/atelier/", label: "Ouvrir Atelier" },
-    sections: [
-      {
-        type: "brief",
-        label: "Le projet en bref",
-        panels: [
-          {
-            title: "Informations",
-            paragraphs: [
-              "En cours, mes élèves ouvrent vingt onglets pour une seule question&nbsp;: quelle police associer, quel contraste est lisible, quel format pour une story, qu'a-t-on le droit de faire avec une image générée.",
-              "Atelier réunit ces réponses dans un seul site, rangé comme un atelier&nbsp;: la culture, les bases du design, l'interface, les logiciels et le métier.",
-              "L'outil devait servir pendant la formation et après&nbsp;: un repère qu'on garde dans ses favoris une fois en poste.",
-            ],
-          },
-          {
-            title: "Ce que j'ai fait",
-            list: [
-              "Conception",
-              "Architecture des contenus",
-              "Rédaction",
-              "Design d'interface",
-              "Développement",
-              "Comptes et favoris",
-            ],
-            note: "Conçu, écrit et codé par Jérémy Bendenoun, fondateur de Diurn Studio.",
-          },
-          {
-            title: "En chiffres",
-            figures: [
-              { value: "431", label: "artistes, graphistes et designers référencés" },
-              { value: "10", label: "créateurs présentés chaque jour" },
-              { value: "6", label: "outils de calcul et de conversion" },
-              { value: "1", label: "recherche pour tout retrouver" },
-            ],
-          },
-        ],
-        link: { url: "https://diurndesign.github.io/atelier/", label: "Ouvrir Atelier" },
-        images: [
-          {
-            src: "/img/realisations/atelier/telephones.webp",
-            alt: "Trois écrans d'Atelier sur téléphone : l'atelier du jour, le cercle chromatique et les outils du quotidien",
-            width: 1800,
-            height: 1238,
-            full: true,
-          },
-        ],
-      },
-      {
-        type: "chapter",
-        id: "jour",
-        num: "01",
-        label: "L'atelier du jour",
-        heading: "Chaque jour, dix créateurs pour élargir le regard.",
-        paragraphs: [
-          "La page d'accueil change tous les jours&nbsp;: un artiste du web, un graphiste, un artiste contemporain et un designer, puis six autres créateurs, un mot de vocabulaire et un exercice.",
-          "Chaque fiche tient en quelques lignes&nbsp;: les dates, le pays, l'œuvre à voir et la leçon à retenir. Les images viennent de Wikimedia Commons, sous licence libre, avec leurs auteurs crédités.",
-          "On peut revenir aux jours précédents et garder ses créateurs préférés dans son espace.",
-        ],
-      },
-      {
-        type: "chapter",
-        id: "bases",
-        num: "02",
-        label: "Les bases",
-        heading: "La théorie, sous forme d'outils qu'on manipule.",
-        paragraphs: [
-          "Plutôt qu'un cours à lire, chaque notion se manipule. Le cercle chromatique propose les harmonies (complémentaire, triade, analogue…), donne les codes de chaque couleur et enregistre les palettes.",
-          "La typographie se lit sur une vraie lettre&nbsp;: ligne de base, hauteur d'x, ascendantes et descendantes, puis les familles de caractères, un testeur de polices et les règles de la typographie française.",
-        ],
-        images: [
-          {
-            src: "/img/realisations/atelier/couleurs.webp",
-            alt: "Le cercle chromatique d'Atelier : harmonie complémentaire, curseurs de teinte et codes des couleurs",
-            width: 1800,
-            height: 997,
-            full: true,
-          },
-          {
-            src: "/img/realisations/atelier/typo.webp",
-            alt: "La page Typographie d'Atelier : anatomie de la lettre et familles de caractères",
-            width: 1800,
-            height: 997,
-            full: true,
-          },
-        ],
-      },
-      {
-        type: "chapter",
-        id: "metier",
-        num: "03",
-        label: "Le métier",
-        heading: "Ce qu'on apprend d'habitude sur le tas.",
-        paragraphs: [
-          "Atelier explique comment on crée un logo, en huit étapes, avec le livrable de chacune&nbsp;: comprendre la marque, regarder les concurrents, chercher, dessiner beaucoup, choisir trois pistes, construire, puis livrer.",
-          "Une rubrique couvre le reste du métier&nbsp;: les bons formats pour le web et les réseaux, la méthode de projet, les certifications, et l'intelligence artificielle avec les règles du droit d'auteur, des licences de polices et d'images.",
-        ],
-        images: [
-          {
-            src: "/img/realisations/atelier/logos.webp",
-            alt: "La page Logos d'Atelier : les huit étapes pour créer un logo, avec le livrable de chacune",
-            width: 1800,
-            height: 997,
-            full: true,
-          },
-        ],
-      },
-      {
-        type: "chapter",
-        id: "outils",
-        num: "04",
-        label: "Les outils",
-        heading: "Les petits calculs du quotidien, au même endroit.",
-        paragraphs: [
-          "Six outils couvrent les gestes répétés d'un graphiste&nbsp;: convertir une couleur (HEX, RVB, TSL, CMJN), tirer une palette d'une image, calculer une impression, convertir des unités, redimensionner sans déformer et générer un dégradé.",
-          "La palette se calcule sur l'appareil&nbsp;: l'image n'est envoyée nulle part.",
-          "Une recherche relie tout le site. Elle s'ouvre avec Ctrl K et trouve aussi bien un outil qu'un mot du lexique ou une ressource.",
-        ],
-        images: [
-          {
-            src: "/img/realisations/atelier/outils.webp",
-            alt: "Les outils du quotidien d'Atelier : convertisseur de couleur et palette tirée d'une image",
-            width: 1800,
-            height: 997,
-            full: true,
-          },
-          {
-            src: "/img/realisations/atelier/recherche.webp",
-            alt: "La recherche d'Atelier : le mot contraste renvoie à des outils, au lexique et à des ressources",
-            width: 1800,
-            height: 997,
-            full: true,
-          },
-        ],
-      },
-      {
-        type: "chapter",
-        id: "v1",
-        num: "05",
-        label: "La suite",
-        heading: "Une première version, et la suite déjà dessinée.",
-        paragraphs: [
-          "Atelier est en ligne et le contenu est là&nbsp;; l'interface sera retravaillée dans une deuxième version, pour qu'elle soit aussi claire que ce qu'elle explique.",
-          "Les comptes sont partagés avec les jeux de code que j'ai créés pour apprendre le HTML, le CSS et le JavaScript&nbsp;: un seul compte pour les deux.",
-          "Atelier montre une autre facette du studio&nbsp;: concevoir un outil, pas seulement une marque ou un site, et le coder soi-même.",
-        ],
-      },
-    ],
-    related: [
-      { kicker: "Projet du studio", title: "Duova, du nom au code", href: "/realisations/duova" },
-      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
-      { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
-    ],
-    cta: {
-      heading: "Un outil ou un site à concevoir ?",
-      text: "Je dessine l'interface et je la code moi-même, comme pour Atelier. Parlons de votre projet lors d'un court appel.",
     },
   },
   {
@@ -682,7 +499,7 @@ export const caseStudies = [
     related: [
       { kicker: "Le service", title: "Création de site internet à Nice", href: "/creation-site-internet-nice" },
       { kicker: "Le guide", title: "Prix d'un site internet à Nice", href: "/combien-coute-site-internet-nice" },
-      { kicker: "Le comparatif", title: "Wix, Squarespace ou site codé ?", href: "/site-sur-mesure-ou-wix-squarespace" },
+      { kicker: "La refonte", title: "Refonte de site internet", href: "/refonte-site-internet-nice" },
     ],
     cta: {
       heading: "Vous tenez un institut ou un commerce à Nice ?",
@@ -790,7 +607,7 @@ export const caseStudies = [
     related: [
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
       { kicker: "Le service", title: "Création de site internet à Nice", href: "/creation-site-internet-nice" },
-      { kicker: "Le guide", title: "Refaire son site et sa charte ensemble ?", href: "/refonte-site-et-charte-graphique" },
+      { kicker: "Le service", title: "Refonte d'identité", href: "/refonte-charte-graphique" },
     ],
     cta: {
       heading: "Votre marque mérite la même cohérence ?",
@@ -908,7 +725,7 @@ export const caseStudies = [
     ],
     related: [
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le service", title: "Création de logo à Nice", href: "/creation-logo-nice" },
+      { kicker: "Le service", title: "La marque et le site", href: "/services#marque-et-site" },
       { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
     ],
     cta: {
@@ -1021,8 +838,8 @@ export const caseStudies = [
     ],
     related: [
       { kicker: "Le service", title: "Refonte de charte graphique", href: "/refonte-charte-graphique" },
-      { kicker: "Le guide", title: "Refaire son site et sa charte ensemble ?", href: "/refonte-site-et-charte-graphique" },
-      { kicker: "Le service", title: "Création de logo à Nice", href: "/creation-logo-nice" },
+      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
+      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
     ],
     cta: {
       heading: "Votre logo ne raconte pas votre métier ?",
@@ -1146,14 +963,14 @@ export const caseStudies = [
         heading: "Un visage qu'on reconnaît d'un coup d'<span class=\"oe\">œ</span>il.",
         paragraphs: [
           "Une mascotte malicieuse pour le pressing, dans une palette sauge, bleu nuit et crème.",
-          "Une mascotte donne un visage à l'enseigne. C'est ce que je cherche en <a href=\"/creation-logo-nice\">création de logo</a> pour un commerce : une image qu'on reconnaît d'un coup d'œil et qui se décline ensuite sur tous les supports, de l'étiquette au site internet, le jour où le commerce en a besoin.",
+          "Une mascotte donne un visage à l'enseigne. C'est ce que je cherche en <a href=\"/identite-de-marque\">création d'identité</a> pour un commerce : une image qu'on reconnaît d'un coup d'œil et qui se décline ensuite sur tous les supports, de l'étiquette au site internet, le jour où le commerce en a besoin.",
         ],
       },
     ],
     related: [
-      { kicker: "Le service", title: "Création de logo à Nice", href: "/creation-logo-nice" },
-      { kicker: "Le service", title: "Graphiste à Nice", href: "/graphiste-nice" },
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
+      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+      { kicker: "Le service", title: "La marque et le site", href: "/services#marque-et-site" },
     ],
     cta: {
       heading: "Votre commerce mérite une image qu'on retient ?",
@@ -1263,13 +1080,13 @@ export const caseStudies = [
         heading: "Une même identité, de l'affiche au magazine.",
         paragraphs: [
           "Une identité cohérente de l'affiche au magazine, menée jusqu'au bon à tirer.",
-          "Un événement impose une date qui ne bouge pas et des supports très différents à tenir ensemble. C'est la même méthode que j'applique en <a href=\"/creation-site-internet-monaco\">création de site internet à Monaco</a> et sur la Côte d'Azur, quand un site doit être en ligne pour un lancement.",
+          "Un événement impose une date qui ne bouge pas et des supports très différents à tenir ensemble. C'est la même méthode que j'applique en <a href=\"/creation-site-internet-nice\">création de site internet</a>, à Monaco comme sur toute la Côte d'Azur, quand un site doit être en ligne pour un lancement.",
         ],
       },
     ],
     related: [
-      { kicker: "Le service", title: "Graphiste à Nice", href: "/graphiste-nice" },
-      { kicker: "Le service", title: "Création de site internet à Monaco", href: "/creation-site-internet-monaco" },
+      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
+      { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
       { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
     ],
     cta: {

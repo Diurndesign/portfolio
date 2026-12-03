@@ -125,22 +125,9 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Création de site internet sur mesure",
-              "serviceType": "Développement web",
-              "areaServed": { "@type": "AdministrativeArea", "name": "Côte d'Azur" }
-            },
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "priceCurrency": "EUR",
-              "minPrice": "1500"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Identité de marque et design graphique",
+              "name": "Identité de marque",
               "serviceType": "Design graphique",
+              "url": "https://www.diurnstudio.fr/identite-de-marque",
               "areaServed": { "@type": "AdministrativeArea", "name": "Côte d'Azur" }
             },
             "priceSpecification": {
@@ -153,9 +140,25 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Référencement local (SEO)",
-              "serviceType": "SEO",
+              "name": "La marque et le site",
+              "serviceType": "Identité de marque et création de site internet",
+              "url": "https://www.diurnstudio.fr/services#marque-et-site",
               "areaServed": { "@type": "AdministrativeArea", "name": "Côte d'Azur" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Un site pour une marque existante",
+              "serviceType": "Création de site internet",
+              "url": "https://www.diurnstudio.fr/creation-site-internet-nice",
+              "areaServed": { "@type": "AdministrativeArea", "name": "Côte d'Azur" }
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "priceCurrency": "EUR",
+              "minPrice": "1500"
             }
           }
         ]
@@ -167,7 +170,7 @@
         "@type": "FAQPage",
         "@id": "https://www.diurnstudio.fr/#faq",
         "mainEntity": [
-          { "@type": "Question", "name": "Faites-vous un devis ? Combien coûte un projet ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, chaque projet fait l'objet d'un devis gratuit et sans engagement. Pour vous donner des repères : un site d'une page démarre à 1 500 €, un site vitrine à 1 800 €, et une identité visuelle essentielle (logo, couleurs, typographies, mini-charte) à 1 500 €. Design, développement et référencement local sont inclus. Toutes les fourchettes sont détaillées sur la page prix d'un site internet à Nice." } },
+          { "@type": "Question", "name": "Faites-vous un devis ? Combien coûte un projet ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, chaque projet fait l'objet d'un devis gratuit et sans engagement. Pour vous donner des repères : une identité de marque démarre à 1 500 €, un site pour une marque existante aussi, et l'offre qui réunit la marque et le site se fait sur devis. Design, développement et référencement local sont inclus. Ce qui fait varier un budget est expliqué sur la page <a href="/combien-coute-site-internet-nice">prix d'un site internet à Nice</a>." } },
           { "@type": "Question", "name": "Créez-vous des sites pour les architectes ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Le site d'un cabinet d'architecture doit d'abord montrer vos réalisations : de grandes photos, une fiche par projet (lieu, année, surface, mission, photographe) et un classement par type de projet. Je le conçois sobre et rapide, pour que vos images restent nettes sans ralentir la page, et vous ajoutez vous-même vos nouveaux projets depuis votre interface d'administration." } },
           { "@type": "Question", "name": "Faut-il déjà avoir un logo ou une identité pour lancer un site ?", "acceptedAnswer": { "@type": "Answer", "text": "Non, ce n'est pas un prérequis. Je peux créer votre identité (logo, couleurs, typographies) puis construire le site autour, ou partir de votre charte si vous en avez déjà une." } },
           { "@type": "Question", "name": "Combien de temps faut-il pour créer un site ?", "acceptedAnswer": { "@type": "Answer", "text": "Comptez 2 semaines pour un site one-page, 3 à 5 semaines pour un site vitrine, et 5 à 8 semaines pour un site avec identité de marque, selon l'ampleur du projet et la rapidité des retours. Dès le premier échange, vous recevez un rétroplanning clair." } },
@@ -194,7 +197,7 @@
       <ul class="nav__side nav__side--left" id="nav-menu">
         <li><a href="/realisations" class="nav__link">Projets</a></li>
         <li><a href="/services" class="nav__link">Services</a></li>
-        <li><a href="/guides" class="nav__link">Guides et blog</a></li>
+        <li><a href="/blog" class="nav__link">Journal</a></li>
         <li><a href="#a-propos" class="nav__link">À propos</a></li>
         <li><a href="#contact" class="nav__link">Contact</a></li>
       </ul>
@@ -242,7 +245,7 @@
              la colonne de droite. La carte de visite est dans le contact. -->
         <div class="hero__text">
           <h1 class="hero__kicker">
-            Diurn Studio · Création de site internet et identité de marque à&nbsp;Nice
+            Diurn Studio · Identité de marque et site internet à&nbsp;Nice
           </h1>
           <p class="hero__headline">
             La marque et le site, dessinés et codés d'une même main.
@@ -377,65 +380,23 @@
               </a>
             </li>
 
-            <li class="card">
-              <a class="card__btn" href="/realisations/atelier">
+            <li class="card card--bleu">
+              <button class="card__btn" type="button" data-project="sophiebluel" aria-haspopup="dialog">
                 <span class="card__media">
-                  <img src="/img/projets-mosaique/atelier-outils-bleu-43.webp" alt="Atelier, la boîte à outils du graphiste, sur ordinateur et sur téléphone : le cercle chromatique et l'atelier du jour" loading="lazy" width="2400" height="1800" />
+                  <img src="/img/projets-mosaique/atelier-chaux-bleu-hd.webp" alt="Atelier Chaux : galerie de projets d'architecture intérieure, filtrable par type" loading="lazy" width="2400" height="1800" />
                 </span>
                 <span class="card__caption">
-                  <span class="card__title">Atelier</span>
-                  <span class="card__line">En cours, mes élèves ouvrent vingt onglets pour une seule question&nbsp;: une police, un contraste, un format. J'ai conçu et codé Atelier pour réunir les réponses au même endroit, culture visuelle, bases du design et outils du quotidien, un repère à garder une fois en poste.</span>
+                  <span class="card__title">Atelier Chaux</span>
+                  <span class="card__line">Un studio d'architecture intérieure veut montrer ses chantiers sans appeler un développeur à chaque ajout. Pour Atelier Chaux, un studio fictif imaginé par Diurn, j'ai dessiné un site éditorial et codé l'espace privé où il publie et retire ses projets lui-même.</span>
                 </span>
-              </a>
+              </button>
             </li>
 
           </ul>
 
-          <!-- Projets personnels et de formation, sous les projets clients
-               (même section dans la grille React, voir Projects.jsx). -->
-          <section class="projets__labo" id="labo" aria-labelledby="labo-title">
-            <h3 class="projets__labo-sub" id="labo-title">Projets personnels et de formation</h3>
-            <ul class="projets__grid">
-              <li class="card card--bleu">
-                <button class="card__btn" type="button" data-project="sophiebluel" aria-haspopup="dialog">
-                  <span class="card__media">
-                    <img src="/img/projets-mosaique/atelier-chaux-bleu-hd.webp" alt="Atelier Chaux : galerie de projets d'architecture intérieure, filtrable par type" loading="lazy" width="2400" height="1800" />
-                  </span>
-                  <span class="card__caption">
-                    <span class="card__title">Atelier Chaux</span>
-                    <span class="card__line">Un studio d'architecture intérieure veut montrer ses chantiers sans appeler un développeur à chaque ajout. Pour Atelier Chaux, studio imaginé pour l'exercice, j'ai dessiné un site éditorial et codé l'espace privé où il publie et retire ses projets lui-même.</span>
-                  </span>
-                </button>
-              </li>
-
-              <li class="card card--nb">
-                <button class="card__btn" type="button" data-project="ninacarducci" aria-haspopup="dialog">
-                  <span class="card__media">
-                    <img src="/img/projets-mosaique/nina-carducci-nb-hd.webp" alt="Site de Nina Carducci : page d'accueil, illustrée ici avec des photos d'architecture" loading="lazy" width="1867" height="1400" />
-                  </span>
-                  <span class="card__caption">
-                    <span class="card__title">Nina Carducci</span>
-                    <span class="card__line">Le site d'une photographe à Bordeaux était lent et mal référencé. Dans cet exercice de formation, j'ai allégé ses images de 98&nbsp;% sans toucher au design, puis je l'ai rendu plus facile à trouver sur Google et accessible à tous.</span>
-                  </span>
-                </button>
-              </li>
-
-              <li class="card card--creme">
-                <button class="card__btn" type="button" data-project="murmure" aria-haspopup="dialog">
-                  <span class="card__media">
-                    <img src="/img/projets-mosaique/murmure-app-creme-hd.webp" alt="L'application Murmure ouverte sur un téléphone" loading="lazy" width="1934" height="1400" />
-                  </span>
-                  <span class="card__caption">
-                    <span class="card__title">Murmure</span>
-                    <span class="card__line">Les réseaux sociaux mettent la personne au centre, pas le sujet. Murmure fait l'inverse&nbsp;: une question par jour, la même pour tous, des réponses anonymes, sans compte ni «&nbsp;like&nbsp;». Je l'ai conçue et développée seul, de l'interface à la base de données.</span>
-                  </span>
-                </button>
-              </li>
-            </ul>
-          </section>
           </div>
 
-          <!-- Les deux métiers du studio, chacun vers sa page (prix et détail) -->
+          <!-- Les trois offres du studio, chacune vers sa page -->
           <section class="services-band" aria-labelledby="services-band-title">
             <h2 class="section__title services-band__title" id="services-band-title">Services</h2>
             <a class="services-band__item" href="/identite-de-marque">
@@ -443,9 +404,14 @@
               <span class="services-band__text">Je crée votre logo, vos couleurs et vos typographies, puis la charte qui les rassemble, pour que votre marque se reconnaisse partout. Dès 1&nbsp;500&nbsp;€.</span>
               <span class="services-band__more">Découvrir la création d'identité</span>
             </a>
+            <a class="services-band__item" href="/services#marque-et-site">
+              <span class="services-band__name">La marque et le site</span>
+              <span class="services-band__text">L'offre signature du studio&nbsp;: je dessine votre identité, puis je code le site qui la porte. Un seul interlocuteur, du premier échange à la mise en ligne. Sur devis.</span>
+              <span class="services-band__more">Découvrir l'offre signature</span>
+            </a>
             <a class="services-band__item" href="/creation-site-internet-nice">
-              <span class="services-band__name">Site internet</span>
-              <span class="services-band__text">Site vitrine, site d'une page ou boutique en ligne&nbsp;: je le dessine, puis je le code, rapide et pensé pour être trouvé sur Google. Dès 1&nbsp;500&nbsp;€.</span>
+              <span class="services-band__name">Un site pour votre marque</span>
+              <span class="services-band__text">Votre identité existe déjà&nbsp;: je dessine et je code le site qui lui fait honneur, d'une page, vitrine ou en refonte, avec une boutique en option. Dès 1&nbsp;500&nbsp;€.</span>
               <span class="services-band__more">Découvrir la création de site</span>
             </a>
           </section>
@@ -556,7 +522,7 @@
           <div class="landing__faq" aria-label="Questions fréquentes">
             <details class="landing__faq-item" open>
               <summary>Faites-vous un devis&nbsp;? Combien coûte un projet&nbsp;?</summary>
-              <p>Oui, chaque projet fait l'objet d'un devis gratuit et sans engagement. Pour vous donner des repères&nbsp;: un site d'une page démarre à 1&nbsp;500&nbsp;€, un site vitrine à 1&nbsp;800&nbsp;€, et une identité visuelle essentielle (logo, couleurs, typographies, mini-charte) à 1&nbsp;500&nbsp;€. Design, développement et référencement local sont inclus. Toutes les fourchettes sont détaillées sur la page <a href="/combien-coute-site-internet-nice">prix d'un site internet à Nice</a>.</p>
+              <p>Oui, chaque projet fait l'objet d'un devis gratuit et sans engagement. Pour vous donner des repères&nbsp;: une identité de marque démarre à 1&nbsp;500&nbsp;€, un site pour une marque existante aussi, et l'offre qui réunit la marque et le site se fait sur devis. Design, développement et référencement local sont inclus. Ce qui fait varier un budget est expliqué sur la page prix d'un site internet à Nice.</p>
             </details>
             <details class="landing__faq-item">
               <summary>Créez-vous des sites pour les architectes&nbsp;?</summary>

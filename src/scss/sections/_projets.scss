@@ -116,11 +116,12 @@
   color: rgba(var(--c-ink), 0.7);
 }
 
-// --- Services : les deux métiers du studio, chacun vers sa page ---
+// --- Services : les trois offres du studio, chacune vers sa page ---
 .services-band {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  // Le titre au-dessus, les trois offres côte à côte
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 3rem);
   margin-top: clamp(3.5rem, 9vh, 6rem);
   padding-top: clamp(2.5rem, 6vh, 4rem);
   border-top: 1px solid rgba(var(--c-ink), 0.18);
@@ -133,6 +134,7 @@
 }
 
 .services-band__title {
+  grid-column: 1 / -1;
   margin: 0;
 }
 

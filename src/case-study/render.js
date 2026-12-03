@@ -798,7 +798,6 @@ ${cards}
           <div class="guide-grid">
 ${list}
           </div>
-          <p class="landing__work-more"><a href="/#labo">Voir aussi les projets personnels et de formation</a></p>
         </section>
 
         <section class="landing__section landing__cta case-study__final">

@@ -9,10 +9,10 @@
 // Champs d'une carte : id, kind, title, cat, tags, img.
 //   - tags  : catégories de filtre (voir `filters` plus bas).
 //   - group : (optionnel) "labo" pour un projet personnel ou de formation.
-//             Il s'affiche alors dans la section « Labo », après les
-//             projets clients. Sans `group`, c'est un projet client.
+//             Plus utilisé depuis le tri de déc. 2026 : seuls les projets
+//             clients et les projets du studio sont montrés.
 //   - kind "modal" → ouvre la fiche `detail` ci-dessous.
-//   - kind "link"  → renvoie vers une section de la page (ex. Murmure).
+//   - kind "link"  → renvoie vers une autre page (lien externe).
 //   - video : (optionnel) { src, poster, width, height } : film muet en
 //             boucle dans la tuile, à la place de l'image (format 4:3).
 //
@@ -282,47 +282,11 @@ export const projects = [
     },
   },
   {
-    id: "atelier",
-    kind: "modal",
-    cardHref: "/realisations/atelier",
-    title: "Atelier",
-    cat: "Projet du studio · Outil pour designers",
-    line: "En cours, mes élèves ouvrent vingt onglets pour une seule question : une police, un contraste, un format. J'ai conçu et codé Atelier pour réunir les réponses au même endroit, culture visuelle, bases du design et outils du quotidien, un repère à garder une fois en poste.",
-    tags: ["web"],
-    tone: "bleu",
-    img: {
-      src: "/img/projets-mosaique/atelier-outils-bleu-43.webp",
-      alt: "Atelier, la boîte à outils du graphiste, sur ordinateur et sur téléphone : le cercle chromatique et l'atelier du jour",
-      width: 2400,
-      height: 1800,
-    },
-    detail: {
-      cat: "Projet du studio",
-      stack: ["Conception", "Contenus", "Interface", "Développement"],
-      sections: [
-        { heading: "Contexte", text: "Mes élèves ouvrent vingt onglets pour une seule question : une police, un contraste, un format, une règle de droit d'auteur." },
-        { heading: "Objectifs", text: "Un seul site qui réunit la culture visuelle, les bases du design, la méthode et les outils du quotidien, utile pendant la formation et après." },
-        { heading: "Ce que j'ai réalisé", text: "La conception, les contenus, l'interface et le code : l'atelier du jour, le cercle chromatique, la typographie, la méthode du logo, six outils de calcul, une recherche et des comptes avec favoris." },
-        { heading: "Résultat", text: "Atelier est en ligne et ouvert à tous, en première version. L'interface sera retravaillée dans la suivante." },
-      ],
-      links: [{ href: "https://diurndesign.github.io/atelier/", label: "Ouvrir Atelier" }],
-      gallery: {
-        screens: false,
-        images: [
-          { src: "/img/realisations/atelier/hero.webp", alt: "Atelier sur ordinateur et sur téléphone", width: 1800, height: 1125 },
-          { src: "/img/realisations/atelier/couleurs.webp", alt: "Le cercle chromatique d'Atelier", width: 1800, height: 997 },
-          { src: "/img/realisations/atelier/telephones.webp", alt: "Trois écrans d'Atelier sur téléphone", width: 1800, height: 1238 },
-        ],
-      },
-    },
-  },
-  {
     id: "sophiebluel",
     kind: "modal",
-    group: "labo",
     title: "Atelier Chaux",
-    cat: "Concept · Site et back-office",
-    line: "Un studio d'architecture intérieure veut montrer ses chantiers sans appeler un développeur à chaque ajout. Pour Atelier Chaux, studio imaginé pour l'exercice, j'ai dessiné un site éditorial et codé l'espace privé où il publie et retire ses projets lui-même.",
+    cat: "Projet du studio · Site et back-office",
+    line: "Un studio d'architecture intérieure veut montrer ses chantiers sans appeler un développeur à chaque ajout. Pour Atelier Chaux, un studio fictif imaginé par Diurn, j'ai dessiné un site éditorial et codé l'espace privé où il publie et retire ses projets lui-même.",
     tags: ["web"],
     tone: "bleu",
     img: {
@@ -332,11 +296,11 @@ export const projects = [
       height: 1800,
     },
     detail: {
-      cat: "Concept · Site et back-office",
+      cat: "Projet du studio · Site et back-office",
       tagline: "Le site d'un studio d'architecture intérieure, avec un espace privé pour publier ses projets sans développeur.",
       tech: ["html", "css", "javascript", "jwt"],
       sections: [
-        { heading: "Contexte", text: "Atelier Chaux est un studio fictif d'architecture intérieure. Le projet part d'un brief de formation (API fournie, front-end à réaliser), que j'ai ensuite entièrement repensé : identité, contenus, interface et code front." },
+        { heading: "Contexte", text: "Atelier Chaux est un studio fictif d'architecture intérieure, imaginé par Diurn Studio pour montrer ce qu'un site d'architecte peut faire : identité, contenus, interface et code front, pensés ensemble." },
         { heading: "Objectifs", text: "Présenter les réalisations de façon éditoriale, donner envie de prendre contact, et laisser l'atelier gérer seul sa galerie : ajouter un chantier livré, retirer une ancienne référence, sans recharger la page." },
         { heading: "Direction artistique", text: "Une palette minérale (chaux, encre, terre cuite), une seule typographie et une grille décalée qui laisse respirer les images. Une accroche sobre qui dit ce que fait le studio, plutôt qu'un slogan." },
         { heading: "Ce que fait le site", text: "Galerie filtrable par type avec compteurs, fiche projet en plein écran navigable au clavier, connexion par jeton JWT, fenêtre d'administration avec ajout par glisser-déposer, aperçu, contrôle du format réel de l'image, et confirmation avant retrait." },
@@ -345,7 +309,6 @@ export const projects = [
       ],
       links: [
         { href: "https://sophiebluel-ten.vercel.app/", label: "Voir la démo" },
-        { href: "https://github.com/Diurndesign/Sophie_Bluel", label: "Voir le code sur GitHub" },
       ],
       gallery: {
         screens: true,
@@ -356,90 +319,6 @@ export const projects = [
           { src: "/img/projets/atelier-chaux-connexion.webp", alt: "Atelier Chaux : page de connexion de l'espace atelier", width: 1440, height: 900 },
         ],
       },
-    },
-  },
-  {
-    id: "ninacarducci",
-    kind: "modal",
-    group: "labo",
-    title: "Nina Carducci",
-    cat: "Projet de formation · SEO",
-    line: "Le site d'une photographe à Bordeaux était lent et mal référencé. Dans cet exercice de formation, j'ai allégé ses images de 98 % sans toucher au design, puis je l'ai rendu plus facile à trouver sur Google et accessible à tous.",
-    tags: ["web"],
-    tone: "nb",
-    img: {
-      src: "/img/projets-mosaique/nina-carducci-nb-hd.webp",
-      alt: "Site de Nina Carducci : page d'accueil, illustrée ici avec des photos d'architecture",
-      width: 1867,
-      height: 1400,
-    },
-    detail: {
-      cat: "Projet de formation · SEO, performance, accessibilité",
-      tagline: "Le même site de photographe, 98 % plus léger, mieux référencé et accessible à tous, sans toucher au design.",
-      tech: ["html", "css", "javascript", "jquery", "bootstrap", "lighthouse"],
-      sections: [
-        { heading: "Contexte", text: "Nina Carducci, photographe à Bordeaux, a un site lent et mal référencé. Ma mission : optimiser son référencement, ses performances et son accessibilité, sans modifier le design." },
-        { heading: "Objectifs", text: "Obtenir de bons scores aux audits Lighthouse et WAVE, rendre le site éligible aux résultats enrichis de Google et ancrer son référencement local à Bordeaux." },
-        { heading: "Stack technique", text: "HTML, CSS et JavaScript avec jQuery et Bootstrap, audités avec Google Lighthouse, l'extension WAVE et le test des résultats enrichis de Google." },
-        { heading: "Compétences développées", text: "Diagnostiquer un site avec des outils d'audit, compresser et redimensionner les images (AVIF, WebP), prioriser le chargement (préchargement, scripts différés), écrire des données structurées LocalBusiness et corriger l'accessibilité : balises sémantiques, labels, contrastes et textes alternatifs." },
-        { heading: "Résultats et impact", text: "Les images passent de 88 Mo à 1,2 Mo (moins 98 %). Lighthouse donne 97 en performance et 100 en accessibilité, bonnes pratiques et SEO ; WAVE ne relève aucune erreur et le site est éligible aux résultats enrichis de Google." },
-        { heading: "Perspectives d'amélioration", text: "Remplacer jQuery et Bootstrap par du CSS et du JavaScript natifs pour alléger encore le site, et suivre son positionnement dans la Google Search Console." },
-      ],
-      links: [
-        { href: "https://diurndesign.github.io/ninacarducci/", label: "Voir le site optimisé" },
-        { href: "https://github.com/Diurndesign/ninacarducci", label: "Voir le code sur GitHub" },
-      ],
-      gallery: {
-        screens: true,
-        images: [
-          { src: "/img/projets/nina-accueil.webp", alt: "Nina Carducci : page d'accueil et son carrousel, illustrés avec des photos d'architecture", width: 1440, height: 900 },
-          { src: "/img/projets/nina-galerie.webp", alt: "Nina Carducci : galerie filtrable par catégorie, illustrée avec des intérieurs", width: 1440, height: 900 },
-          { src: "/img/projets/nina-mobile.webp", alt: "Nina Carducci : la page d'accueil en version mobile", width: 390, height: 820 },
-        ],
-      },
-    },
-  },
-  {
-    id: "murmure",
-    kind: "modal",
-    group: "labo",
-    title: "Murmure",
-    cat: "Application web · React",
-    line: "Les réseaux sociaux mettent la personne au centre, pas le sujet. Murmure fait l'inverse : une question par jour, la même pour tous, des réponses anonymes, sans compte ni « like ». Je l'ai conçue et développée seul, de l'interface à la base de données.",
-    tags: ["web"],
-    tone: "creme",
-    img: {
-      src: "/img/projets-mosaique/murmure-app-creme-hd.webp",
-      alt: "L'application Murmure ouverte sur un téléphone",
-      width: 1934,
-      height: 1400,
-    },
-    detail: {
-      cat: "Projet personnel · React + Supabase",
-      tagline: "Une question par jour. Des réponses d'inconnus. Rien d'autre.",
-      tech: ["react", "vite", "supabase", "vercel"],
-      sections: [
-        { heading: "Contexte", text: "Un projet personnel né d'un constat : les réseaux sociaux mettent l'individu au centre, au lieu du sujet. Je l'ai conçu et développé seul, du design de l'interface à la base de données et à la mise en ligne." },
-        { heading: "Objectifs", text: "Créer un rituel quotidien court et anonyme : une seule question par jour, la même pour tous, sans compte, sans « like », sans fil infini, et sans collecter de données personnelles." },
-        { heading: "Stack technique", text: "React 18 et Vite pour l'interface, Supabase (base PostgreSQL hébergée en Europe) pour les réponses, Vercel pour le déploiement." },
-        { heading: "Compétences développées", text: "Concevoir un produit de A à Z avec un vrai back-end : modèle de données, limite d'une réponse par jour vérifiée côté navigateur et côté serveur, signalement avec suppression immédiate, question disponible hors ligne. L'IA m'a servi d'accélérateur, chaque ligne relue et comprise." },
-        { heading: "Résultats et impact", text: "Une application en ligne et jouable ci-dessous, avec 400 questions en rotation, un mode sombre automatique, une page de confidentialité et des numéros d'écoute accessibles depuis l'app." },
-        { heading: "Perspectives d'amélioration", text: "La rendre installable (PWA), puis en faire une application mobile native, avec un tableau de bord de modération et un rappel quotidien optionnel." },
-      ],
-      // Démo jouable directement dans la modale (iframe chargée à l'ouverture)
-      // + QR code pour tester sur mobile.
-      demo: {
-        url: "https://murmure-orpin.vercel.app/",
-        title: "Murmure, l'application en direct",
-      },
-      qr: {
-        src: "/img/murmure-qr-noir.png",
-        label: "Scannez pour tester Murmure sur votre mobile.",
-      },
-      links: [
-        { href: "https://murmure-orpin.vercel.app/", label: "Ouvrir en plein écran" },
-        { href: "https://github.com/Diurndesign/Murmure", label: "Voir le code sur GitHub" },
-      ],
     },
   },
 ];

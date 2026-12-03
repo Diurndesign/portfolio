@@ -28,7 +28,7 @@
     },
     {
       "source": "/wix-ou-squarespace",
-      "destination": "/site-sur-mesure-ou-wix-squarespace#wix-ou-squarespace",
+      "destination": "/combien-coute-site-internet-nice",
       "permanent": true
     },
     {
@@ -45,6 +45,61 @@
       "source": "/creation-site-internet-antibes",
       "destination": "/creation-site-internet-nice",
       "permanent": true
+    },
+    {
+      "source": "/creation-logo-nice",
+      "destination": "/identite-de-marque",
+      "permanent": true
+    },
+    {
+      "source": "/graphiste-nice",
+      "destination": "/identite-de-marque",
+      "permanent": true
+    },
+    {
+      "source": "/site-one-page-nice",
+      "destination": "/creation-site-internet-nice",
+      "permanent": true
+    },
+    {
+      "source": "/creation-site-e-commerce-nice",
+      "destination": "/creation-site-internet-nice",
+      "permanent": true
+    },
+    {
+      "source": "/creation-site-internet-monaco",
+      "destination": "/creation-site-internet-nice",
+      "permanent": true
+    },
+    {
+      "source": "/site-sur-mesure-ou-wix-squarespace",
+      "destination": "/combien-coute-site-internet-nice",
+      "permanent": true
+    },
+    {
+      "source": "/site-avec-ia-ou-developpeur",
+      "destination": "/creation-site-internet-nice",
+      "permanent": true
+    },
+    {
+      "source": "/refonte-site-et-charte-graphique",
+      "destination": "/refonte-charte-graphique",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/creation-de-site-web-sur-mesure-que-change-t-elle-a-nice",
+      "destination": "/creation-site-internet-nice",
+      "permanent": true
+    },
+    {
+      "source": "/realisations/atelier",
+      "destination": "/realisations",
+      "permanent": false
     }
   ],
   "headers": [
