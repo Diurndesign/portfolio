@@ -43,6 +43,12 @@ body {
   font-variant-ligatures: no-common-ligatures;
 }
 
+// Hello Paris Serif dessine « œ » avec une approche trop large : un blanc
+// apparaît avant la lettre suivante (« Œ UVRE »). On resserre à la main.
+.oe {
+  margin-right: -0.3em;
+}
+
 // Sigles dans la police d'affichage (modules/caps.js) : minuscules, donc
 // petites capitales nettes au lieu des capitales ornées
 .caps {
