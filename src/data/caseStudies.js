@@ -50,7 +50,7 @@ export const caseStudies = [
     cat: "Projet du studio · Marque et logiciel",
     kicker: "Projet du studio · 2026",
     h1: "Duova : une marque et un logiciel, du nom jusqu'au code",
-    intro: "Duova est l'espace client des studios et agences créatives : un lien par client, où il valide les pistes, signe le devis et suit chaque étape du projet. C'est un projet de Diurn Studio. J'en ai tout conçu&nbsp;: le nom, l'identité, l'interface, les films et le code.",
+    intro: "Un projet de création se perd vite entre les mails, les WeTransfer et les messages&nbsp;: le client ne sait plus quoi valider, le studio ne sait plus ce qui a été dit. Duova rassemble tout dans un seul lien&nbsp;: c'est l'espace client des studios et agences créatives, où le client valide les pistes, signe le devis et suit chaque étape. C'est un projet de Diurn Studio, dont j'ai tout conçu&nbsp;: le nom, l'identité, l'interface, les films et le code.",
     hero: {
       src: "/img/realisations/duova/logo.webp",
       alt: "Le logo Duova, deux strates crème et le nom en minuscules, sur le bleu roi",
@@ -368,7 +368,7 @@ export const caseStudies = [
     cat: "Projet du studio · Outil pour designers",
     kicker: "Projet du studio · 2026",
     h1: "Atelier : le couteau suisse du designer",
-    intro: "Atelier rassemble au même endroit ce qu'un graphiste cherche tous les jours&nbsp;: des références, les bases de la couleur et de la typographie, la méthode d'un logo, les règles du métier et des petits outils de calcul. Je l'ai conçu et codé pour mes élèves. C'est une première version, en ligne et ouverte à tous.",
+    intro: "En cours, mes élèves ouvrent vingt onglets pour une seule question&nbsp;: quelle police, quel contraste, quel format. Atelier réunit ces réponses au même endroit&nbsp;: des références, les bases de la couleur et de la typographie, la méthode d'un logo, les règles du métier et des outils de calcul. Je l'ai conçu et codé pour eux&nbsp;; c'est une première version, en ligne et ouverte à tous.",
     hero: {
       src: "/img/realisations/atelier/hero.webp",
       alt: "Atelier sur ordinateur et sur téléphone : l'atelier du jour et les grandes rubriques",
@@ -549,7 +549,7 @@ export const caseStudies = [
     breadcrumb: "The Beauty Corner",
     cat: "Site internet",
     h1: "The Beauty Corner : le site d'un institut de beauté à Nice",
-    intro: "Alexandra tient The Beauty Corner, un institut de beauté à Nice. J'ai conçu et codé son site internet : un site à son image, qu'elle met à jour seule et qui l'aide à être trouvée sur Google.",
+    intro: "Avant une dermopigmentation des sourcils, une cliente veut être rassurée&nbsp;: voir des résultats, lire des avis. Alexandra, esthéticienne depuis vingt ans, tient The Beauty Corner, un institut de beauté à Nice&nbsp;; ses clientes la découvraient sur Instagram, mais il lui manquait un site à elle. J'ai conçu et codé ce site internet&nbsp;: à son image, qu'elle met à jour seule, et qui l'aide à être trouvée sur Google.",
     hero: {
       src: "/img/projets/bcorner-mockup.webp",
       alt: "Le site The Beauty Corner by Alex présenté sur ordinateur et mobile",
@@ -691,7 +691,7 @@ export const caseStudies = [
     breadcrumb: "Gdunan",
     cat: "Identité · Site web",
     h1: "Gdunan : l'identité d'un architecte d'intérieur, du monogramme au site internet",
-    intro: "Gdunan était la marque d'un architecte d'intérieur installé à Nice, qui travaillait sur des appartements, des commerces et des rénovations, en mettant en avant la matière et le geste. J'ai conçu toute son image : le logo, le site internet, la carte de visite et les photos.",
+    intro: "Gdunan était la marque d'un architecte d'intérieur installé à Nice, qui travaillait sur des appartements, des commerces et des rénovations. Son métier, c'était la matière et le geste&nbsp;: son image devait leur laisser la place, à l'écran comme sur le papier. J'avais conçu toute son identité, du monogramme au site internet, jusqu'à une carte de visite gaufrée et un shooting photo.",
     hero: { src: "/img/projets/gd-2.webp", alt: "Site internet Gdunan présenté sur un ordinateur portable", width: 1000, height: 1000 },
     facts: [
       { label: "Client", value: "Gdunan" },
@@ -798,7 +798,7 @@ export const caseStudies = [
     breadcrumb: "Ewa FLR",
     cat: "Identité de marque",
     h1: "Ewa FLR : l'identité de marque d'une cheffe",
-    intro: "Ewa FLR est cheffe. J'ai créé son identité de marque : un univers minimal et végétal, un logotype tout en finesse et une seule couleur, le bleu béton.",
+    intro: "Une cheffe se fait connaître par sa cuisine&nbsp;: son image doit l'accompagner sans lui voler la vedette. Pour Ewa FLR, j'ai créé une identité de marque minimale et végétale, un logotype vertical tout en finesse et une seule couleur, le bleu béton, qui laisse les produits au premier plan, du menu jusqu'au tablier.",
     hero: { src: "/img/projets/ewa-5.webp", alt: "Univers de marque Ewa FLR : tote bag, menu et légumes de saison", width: 1000, height: 666 },
     facts: [
       { label: "Client", value: "Ewa FLR" },
@@ -917,7 +917,7 @@ export const caseStudies = [
     breadcrumb: "Elo Ab",
     cat: "Refonte · Couture",
     h1: "Elo Ab : la refonte du logo d'une couturière",
-    intro: "Elo Ab est couturière. J'ai refondu son identité autour d'un logotype tout en rondeurs où l'aiguille et le fil sont dessinés dans les lettres.",
+    intro: "Elo Ab est couturière. Elle avait déjà un logo, mais rien n'y disait son métier. J'ai refondu son identité autour de lettres tout en rondeurs où l'aiguille et le fil sont dessinés, jusqu'au ruban griffé cousu sur ses créations&nbsp;: on comprend qu'elle coud avant même de lire son nom.",
     hero: { src: "/img/projets/elo-2.webp", alt: "Logo Elo posé sur du marbre avec un ruban gansé griffé", width: 1000, height: 770 },
     facts: [
       { label: "Client", value: "Elo Ab" },
@@ -1030,7 +1030,7 @@ export const caseStudies = [
     breadcrumb: "Pressing Azur Eco",
     cat: "Logo · Mascotte",
     h1: "Pressing Azur Eco : un logo-mascotte rétro pour un pressing à Nice",
-    intro: "Pour Pressing Azur Eco, un pressing à Nice, j'ai créé un logo porté par une mascotte rétro, dans le style « rubber hose » des dessins animés des années 30, avec un alphabet dessiné sur mesure.",
+    intro: "Un pressing de quartier, on le choisit parce qu'on s'en souvient. Pour Pressing Azur Eco, à Nice, j'ai créé un logo porté par une mascotte rétro, dans le style «&nbsp;rubber hose&nbsp;» des dessins animés des années 30, avec un alphabet dessiné pour elle&nbsp;: un visage qu'on retrouve sur chaque étiquette.",
     hero: {
       src: "/img/projets/az-1.webp",
       alt: "La mascotte du Pressing Azur Eco, personnage-boîte avec chapeau et nœud papillon",
@@ -1154,7 +1154,7 @@ export const caseStudies = [
     breadcrumb: "Tournoi International de Judo de Monaco",
     cat: "Affiche & édition",
     h1: "Tournoi International de Judo de Monaco : l'affiche et le magazine officiel",
-    intro: "Pour la 24e édition du Tournoi International de Judo de Monaco (Trophée Gérard Bertrand, 2017), j'ai conçu l'affiche puis le magazine officiel de l'événement.",
+    intro: "Un tournoi international se voit aussi dans la rue. Pour la 24e édition du Tournoi International de Judo de Monaco (Trophée Gérard Bertrand, 2017), j'ai conçu une affiche lisible de loin, de l'abribus au hall du Stade Louis II, puis le magazine officiel de l'événement, avec les mêmes règles d'un support à l'autre.",
     hero: { src: "/img/projets/tijm-4.webp", alt: "Combat de judo en noir et blanc, Tournoi International de Judo de Monaco", width: 1000, height: 666 },
     facts: [
       { label: "Événement", value: "24<sup>e</sup> Tournoi International de Judo de Monaco" },
