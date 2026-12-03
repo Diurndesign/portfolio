@@ -1,34 +1,10 @@
 // ============================================================
-//  Menu burger (mobile) : ouverture/fermeture du panneau nav
+//  En-tête : page courante dans le menu + hauteur réservée
 // ============================================================
 
-function initNavToggle() {
+function initNav() {
   const nav = document.querySelector(".nav");
   if (!nav) return;
-  const burger = nav.querySelector(".nav__burger");
-  if (!burger) return;
-
-  function setOpen(open) {
-    nav.classList.toggle("is-open", open);
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-    document.body.classList.toggle("no-scroll", open);
-    document.documentElement.classList.toggle("menu-open", open);
-  }
-
-  burger.addEventListener("click", () => {
-    setOpen(!nav.classList.contains("is-open"));
-  });
-
-  // Fermer le menu quand on clique un lien (nav ou réseaux)
-  nav.querySelectorAll(".nav__side a").forEach((a) => {
-    a.addEventListener("click", () => setOpen(false));
-  });
-
-  // Fermer avec la touche Échap
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("is-open")) setOpen(false);
-  });
 
   // Marque la page courante dans le menu (aria-current) à partir de l'URL,
   // plutôt que de le coder en dur page par page : impossible à désynchroniser.
@@ -37,16 +13,32 @@ function initNavToggle() {
   // allumé sur /identite-de-marque, « Journal » sur un article.
   const sectionLink = document.querySelector(".crumbs li:nth-child(2) a");
   const section = sectionLink ? new URL(sectionLink.href).pathname.replace(/\/$/, "") : null;
-  nav.querySelectorAll('.nav__link[href^="/"]').forEach((a) => {
-    const target = new URL(a.href).pathname.replace(/\/$/, "") || "/";
-    if (target === "/" || new URL(a.href).hash) return;
+  nav.querySelectorAll(".nav__link").forEach((a) => {
+    const url = new URL(a.href);
+    const target = url.pathname.replace(/\/$/, "") || "/";
+    // « Projets » (section de l'accueil) reste allumé sur les études de cas
+    if (url.hash === "#projets" && here.startsWith("/realisations")) {
+      a.setAttribute("aria-current", "true");
+      return;
+    }
+    if (target === "/" || url.hash) return;
     if (target === here) a.setAttribute("aria-current", "page");
     else if (target === section) a.setAttribute("aria-current", "true");
   });
+
+  // Hauteur réelle de l'en-tête (--nav-h) : le haut de chaque page et les
+  // ancres (#contact…) s'arrêtent juste dessous, même si le menu passe
+  // sur deux lignes sur un petit téléphone.
+  const top = nav.querySelector(".nav__top");
+  if (top && "ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--nav-h", `${Math.ceil(top.offsetHeight)}px`);
+    }).observe(top);
+  }
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initNavToggle);
+  document.addEventListener("DOMContentLoaded", initNav);
 } else {
-  initNavToggle();
+  initNav();
 }

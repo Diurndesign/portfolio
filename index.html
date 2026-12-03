@@ -186,21 +186,20 @@
     <!-- Lien d'évitement : premier élément au clavier, visible au focus -->
     <a class="skip-link" href="#main">Aller au contenu</a>
     <nav class="nav" aria-label="Navigation principale">
+      <!-- En-tête : le logo centré en haut, le menu horizontal juste dessous -->
+      <div class="nav__top">
+        <a href="/" class="site-logo" aria-label="Diurn Studio, retour à l'accueil">
+          <img src="/img/logo-diurn-144.webp" alt="Logo de Diurn Studio" width="144" height="180" />
+        </a>
 
-      <!-- Sidebar gauche : sections -->
-      <button class="nav__burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav__burger-line"></span>
-        <span class="nav__burger-line"></span>
-        <span class="nav__burger-line"></span>
-      </button>
-
-      <ul class="nav__side nav__side--left" id="nav-menu">
-        <li><a href="#projets" class="nav__link">Projets</a></li>
-        <li><a href="/services" class="nav__link">Services</a></li>
-        <li><a href="/blog" class="nav__link">Journal</a></li>
-        <li><a href="#a-propos" class="nav__link">À propos</a></li>
-        <li><a href="#contact" class="nav__link">Contact</a></li>
-      </ul>
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="#projets" class="nav__link">Projets</a></li>
+          <li><a href="/services" class="nav__link">Services</a></li>
+          <li><a href="/blog" class="nav__link">Journal</a></li>
+          <li><a href="#a-propos" class="nav__link">À propos</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </div>
 
       <!-- Sidebar droite : réseaux -->
       <ul class="nav__side nav__side--right">

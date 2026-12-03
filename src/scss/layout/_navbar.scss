@@ -5,45 +5,114 @@
 @use "../abstracts/mixins" as *;
 
 .nav {
+  // --- En-tête : logo centré, menu horizontal dessous ------
+  // Fixé en haut de l'écran. Transparent en haut de page ; une fois la
+  // page défilée, il prend la couleur de la section qu'il recouvre
+  // (--nav-bg, calculé par modules/scroll-nav.js) pour rester lisible.
+  // Il s'efface quand on descend et revient dès qu'on remonte
+  // (classe html.nav-hidden, posée par modules/scroll-hide.js).
+  &__top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: $nav-pad-top 1rem 0.1rem;
+    background-color: var(--nav-bg, transparent);
+    // le bandeau ne bloque pas les clics, seuls le logo et les liens
+    pointer-events: none;
+    transition: translate 0.35s $ease, background-color 0.25s linear;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: clamp(1.25rem, 3vw, 2.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include until($bp-md) {
+      column-gap: clamp(0.55rem, 2.6vw, 1rem);
+    }
+  }
+
+  // --- Liens du menu ---------------------------------------
+  &__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    // zone de clic d'au moins 44 px de haut (tactile)
+    min-height: 44px;
+    padding: 0 0.1em 0 0.18em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $color-text-soft;
+    white-space: nowrap;
+    transition: color $transition;
+
+    @include until($bp-md) {
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+    }
+
+    // petits téléphones (360 px) : le menu tient encore sur une ligne
+    @media (max-width: 380px) {
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+    }
+
+    // Petit trait animé au survol, sous le mot
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      width: 0;
+      height: 1px;
+      background: currentColor;
+      transform: translateX(-50%);
+      transition: width $transition;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current] {
+      color: rgb(var(--c-fg));
+
+      &::after {
+        width: calc(100% - 0.28em);
+      }
+    }
+  }
+
+  // --- Réseaux : colonne verticale fixe à droite (ordinateur) ---
   &__side {
     position: fixed;
     top: 0;
     bottom: 0;
     z-index: 20;
     width: $sidebar-width;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: clamp(1.5rem, 4vh, 3.5rem);
 
-    // Mobile : masqué par défaut, révélé par le menu burger
+    // Mobile : les réseaux restent dans le pied de page
     @include until($bp-md) {
-      position: static;
-      width: auto;
-      height: auto;
-      justify-content: center;
-      gap: 1.75rem;
-      padding: 0;
       display: none;
-    }
-  }
-
-  &__side--left {
-    left: 0;
-
-    // Écrans peu hauts (portable 13", fenêtre réduite) : les six liens
-    // verticaux doivent tenir dans la hauteur, sinon les premiers sortent
-    // de l'écran (la barre est fixe, ils deviendraient inaccessibles).
-    // On resserre l'espacement, puis la taille des lettres.
-    @media (min-width: $bp-md) and (max-height: 820px) {
-      gap: clamp(0.9rem, 2.6vh, 1.5rem);
-
-      .nav__link {
-        font-size: 0.66rem;
-        letter-spacing: 0.14em;
-      }
     }
   }
 
@@ -51,162 +120,7 @@
     right: 0;
   }
 
-  // --- Bouton burger (mobile uniquement) -------------------
-  &__burger {
-    display: none;
-
-    @include until($bp-md) {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-      position: fixed;
-      // centré sur la hauteur du logo (70px à 0.5rem du haut)
-      top: calc(0.5rem + 13px);
-      right: 0.9rem;
-      z-index: 50;
-      width: 44px;
-      height: 44px;
-      padding: 0 10px;
-      background: none;
-      border: 0;
-      cursor: pointer;
-    }
-  }
-
-  &__burger-line {
-    display: block;
-    width: 100%;
-    height: 2px;
-    border-radius: 2px;
-    background: $color-text-soft;
-    transition: transform $transition, opacity $transition, background $transition;
-  }
-
-  // --- Panneau plein écran quand le menu est ouvert --------
-  @include until($bp-md) {
-    &.is-open {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2.5rem;
-      background: $color-blue;
-    }
-
-    &.is-open &__side {
-      display: flex;
-    }
-
-    &.is-open &__side--left {
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    &.is-open &__side--right {
-      flex-direction: row;
-      gap: 1.5rem;
-    }
-
-    // l'espacement des lettres ajoute un blanc après la dernière lettre :
-    // le même à gauche garde chaque mot centré sur l'axe du menu
-    &.is-open &__link {
-      font-size: 1rem;
-      padding-left: 0.18em;
-    }
-
-    // Traits du burger transformés en croix
-    &.is-open &__burger-line {
-      background: $color-white;
-    }
-    &.is-open &__burger-line:nth-child(1) {
-      transform: translateY(8px) rotate(45deg);
-    }
-    &.is-open &__burger-line:nth-child(2) {
-      opacity: 0;
-    }
-    &.is-open &__burger-line:nth-child(3) {
-      transform: translateY(-8px) rotate(-45deg);
-    }
-  }
-
-  // --- Liens verticaux -------------------------------------
-  &__link {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: $color-text-soft;
-    white-space: nowrap;
-
-    // Texte à la verticale (lecture de bas en haut)
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-
-    position: relative;
-    transition: color $transition;
-
-    // Petit trait animé au survol
-    &::after {
-      content: "";
-      position: absolute;
-      left: -6px;
-      top: 50%;
-      width: 1px;
-      height: 0;
-      background: $color-white;
-      transform: translateY(-50%);
-      transition: height $transition;
-    }
-
-    &:hover,
-    &:focus-visible,
-    &[aria-current] {
-      color: $color-white;
-
-      &::after {
-        height: 100%;
-      }
-    }
-
-    @include until($bp-md) {
-      writing-mode: horizontal-tb;
-      transform: none;
-
-      &::after {
-        left: 50%;
-        top: auto;
-        bottom: -6px;
-        width: 0;
-        height: 1px;
-        transform: translateX(-50%);
-        transition: width $transition;
-      }
-
-      &:hover::after,
-      &:focus-visible::after,
-      &[aria-current]::after {
-        width: 100%;
-        height: 1px;
-      }
-    }
-  }
-
-  // La barre droite lit de haut en bas
-  &__side--right &__link {
-    writing-mode: vertical-rl;
-    transform: none;
-
-    @include until($bp-md) {
-      writing-mode: horizontal-tb;
-    }
-  }
-
-  // --- Icônes réseaux (sidebar droite) ---------------------
+  // --- Icônes réseaux --------------------------------------
   &__social {
     display: flex;
     align-items: center;
@@ -236,6 +150,10 @@
   }
 }
 
+.nav-hidden .nav__top {
+  translate: 0 -110%;
+}
+
 // --- Couleur de chaque élément fixe selon le fond derrière lui ---
 // Classes posées par modules/scroll-nav.js, élément par élément (logo,
 // liens, icônes, burger) : encre sur fond clair, blanc sur fond foncé.
@@ -252,56 +170,33 @@
 }
 
 // ============================================================
-//  Logo fixe (coin haut-gauche) — révélé au scroll
+//  Logo (en-tête, centré au-dessus du menu)
 // ============================================================
 .site-logo {
-  position: fixed;
-  top: clamp(1rem, 2.4vh, 1.6rem);
-  left: clamp(1rem, 2vw, 1.6rem);
-  z-index: 40;
-
-  // Pas de rond de fond : le logo s'incorpore à la page, sa couleur suit
-  // la section survolée (blanc sur fond sombre, encre sur fond clair).
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 84px;
-  height: 84px;
-
-  // masqué tant que le hero est visible
-  opacity: 0;
-  transform: translateY(-14px) scale(0.96);
-  pointer-events: none;
-  transition: opacity 0.55s $ease, transform 0.55s $ease, background $transition;
+  padding: 0.25rem;
 
   img {
     display: block;
-    height: 60px;
+    height: $nav-logo-h;
     width: auto;
-    // blanc sur fond bleu (le logo source est noir) — le filtre est sur
-    // l'image, pas sur le lien, pour ne pas inverser le rond de fond.
+    // logo source noir : blanc sur fond foncé, noir sur fond clair
     filter: invert(1);
-    transition: filter $transition;
+    transition: filter $transition, transform 0.3s $ease;
   }
 
-  &:hover,
-  &:focus-visible {
-    transform: translateY(0) scale(1.04);
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.04);
   }
 
   &:focus-visible {
     outline: 2px solid currentColor;
-    outline-offset: 6px;
+    outline-offset: 4px;
   }
 
-  // état visible (activé au scroll par le JS)
-  &.is-visible {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-  }
-
-  // logo source noir : gardé noir sur fond clair, inversé sur fond foncé
   &.is-on-light img {
     filter: none;
   }
@@ -311,43 +206,15 @@
   }
 
   @include until($bp-md) {
-    top: 0.5rem;
-    left: 0.5rem;
-    width: 70px;
-    height: 70px;
-
     img {
-      height: 50px;
+      height: $nav-logo-h-mobile;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-logo {
-    transition: opacity 0.2s linear;
-    transform: none;
-
-    &.is-visible {
-      transform: none;
-    }
-  }
-}
-
-// Mobile, pendant la lecture (modules/scroll-hide.js) : logo et burger
-// remontent hors de l'écran pour ne pas couvrir le texte
-@include until($bp-md) {
-  .site-logo {
-    transition: translate 0.35s $ease, opacity 0.35s $ease, transform 0.55s $ease;
-  }
-
-  .nav__burger {
-    transition: translate 0.35s $ease, opacity 0.35s $ease;
-  }
-
-  .is-reading .site-logo,
-  .is-reading .nav__burger {
-    translate: 0 -140%;
-    opacity: 0;
-    pointer-events: none;
+  .nav__top,
+  .site-logo img {
+    transition: none;
   }
 }

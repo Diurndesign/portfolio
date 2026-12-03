@@ -1,10 +1,11 @@
 // ============================================================
-//  Mobile : logo, burger et vague s'effacent pendant la lecture
+//  En-tête et vague s'effacent pendant la lecture
 // ============================================================
-// Sur petit écran, ces éléments fixes passaient par-dessus le texte. Ils
-// se retirent quand on fait défiler vers le bas et reviennent dès qu'on
-// remonte, en haut de page et en fin de page (classe html.is-reading,
-// styles dans layout/_navbar.scss et layout/_dock.scss).
+// L'en-tête (logo + menu) se retire quand on fait défiler vers le bas et
+// revient dès qu'on remonte, en haut de page et en fin de page (classe
+// html.nav-hidden, sur tous les écrans). Sur mobile, la vague du bas fait
+// de même (classe html.is-reading). Styles : layout/_navbar.scss et
+// layout/_dock.scss.
 
 function initScrollHide() {
   const root = document.documentElement;
@@ -17,12 +18,13 @@ function initScrollHide() {
     const y = window.scrollY;
     const delta = y - lastY;
     const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
-    if (!mobile.matches || y < 120 || atEnd || root.classList.contains("menu-open")) {
-      root.classList.remove("is-reading");
+    if (y < 120 || atEnd) {
+      root.classList.remove("is-reading", "nav-hidden");
     } else if (delta > 6) {
-      root.classList.add("is-reading");
+      root.classList.add("nav-hidden");
+      root.classList.toggle("is-reading", mobile.matches);
     } else if (delta < -6) {
-      root.classList.remove("is-reading");
+      root.classList.remove("is-reading", "nav-hidden");
     }
     if (Math.abs(delta) > 6) lastY = y;
   };
@@ -38,7 +40,7 @@ function initScrollHide() {
   );
   // le focus clavier fait toujours réapparaître la navigation
   document.addEventListener("focusin", (e) => {
-    if (e.target.closest(".nav, .dock")) root.classList.remove("is-reading");
+    if (e.target.closest(".nav, .dock")) root.classList.remove("is-reading", "nav-hidden");
   });
 }
 
