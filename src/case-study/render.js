@@ -553,6 +553,20 @@ export function renderCaseStudy(entry, allEntries) {
     ],
   };
 
+  // Le projet lui-même, pour les moteurs de recherche et de réponse
+  const workJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: plainText(entry.h1),
+    headline: plainText(entry.h1),
+    description: seo.description,
+    url: seo.canonical,
+    image: seo.ogImage,
+    inLanguage: "fr-FR",
+    genre: plainText(entry.cat || ""),
+    creator: { "@type": "Organization", name: "Diurn Studio", url: `${SITE}/` },
+  };
+
   const sections = renderSections(entry);
   const editorial = entry.layout === "editorial";
 
@@ -593,6 +607,11 @@ export function renderCaseStudy(entry, allEntries) {
     <!-- Données structurées : fil d'Ariane -->
     <script type="application/ld+json">
 ${JSON.stringify(breadcrumbJsonLd, null, 2)}
+    </script>
+
+    <!-- Données structurées : le projet -->
+    <script type="application/ld+json">
+${JSON.stringify(workJsonLd, null, 2)}
     </script>
 ${renderFaqJsonLd(entry)}
   </head>
