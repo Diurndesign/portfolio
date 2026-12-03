@@ -81,17 +81,25 @@
     }
   }
 
-  // --- Colonne droite : avis clients ------------------------------
+  // --- Colonne droite : carte de visite, puis avis clients ---------
   &__aside {
     display: flex;
     flex-direction: column;
-    gap: clamp(1.5rem, 3.5vh, 2.25rem);
+    gap: clamp(2rem, 5vh, 3rem);
     padding: clamp(2rem, 6vh, 4rem) 0 0 clamp(2rem, 5vw, 4.5rem);
 
-    // Mobile : les avis sont affichés avant la FAQ, la colonne est vide
+    // Mobile : sous le formulaire
     @include until($bp-lg) {
-      display: none;
+      padding: clamp(1.5rem, 4vh, 2.5rem) 0 0;
     }
+  }
+
+  // La carte de visite occupe la largeur de la colonne
+  &__card .hero__card {
+    width: 100%;
+    max-width: 34rem;
+    margin: 0 auto;
+    animation: none;
   }
 
   // --- Formulaire de contact -------------------------------
@@ -207,23 +215,6 @@
   background: rgba(var(--c-fg), 0.05);
   border: 1px solid rgba(var(--c-fg), 0.12);
   border-radius: 14px;
-
-  // Deux emplacements selon l'écran : à côté du formulaire (desktop),
-  // avant la FAQ (mobile) — cf. index.html.
-  &--desktop {
-    @include until($bp-lg) {
-      display: none;
-    }
-  }
-
-  &--mobile {
-    display: none;
-
-    @include until($bp-lg) {
-      display: block;
-      margin-bottom: clamp(2rem, 6vh, 3rem);
-    }
-  }
 
   &__head {
     display: flex;
