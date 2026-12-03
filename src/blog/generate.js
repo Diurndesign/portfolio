@@ -182,7 +182,7 @@ function linkCards(items) {
                     <span class="article-card__kicker">${c.kicker}</span>
                     <h3 class="article-card__title">${c.title}</h3>
                     <p class="article-card__desc">${c.desc}</p>
-                    <p class="article-card__more">Lire <span aria-hidden="true">→</span></p>
+                    <p class="article-card__more">Lire</p>
                   </a>
                 </li>`
     )
@@ -261,7 +261,7 @@ export function renderIndex(articles) {
 ${a.image ? `                    <span class="article-card__media"><img src="${esc(a.image)}" alt="${esc(a.imageAlt)}" loading="lazy" /></span>\n` : ""}                    <span class="article-card__kicker">${esc(a.category)}</span>
                     <h3 class="article-card__title">${esc(a.title)}</h3>
                     <p class="article-card__desc">${esc(a.description)}</p>
-                    <p class="article-card__more">Lire l'article <span aria-hidden="true">→</span></p>
+                    <p class="article-card__more">Lire l'article</p>
                   </a>
                 </li>`
     )

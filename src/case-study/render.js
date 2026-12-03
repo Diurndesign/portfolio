@@ -22,7 +22,7 @@ function renderFacts(entry) {
     .join("\n");
 
   const live = entry.live
-    ? `        <a class="case-study__live" href="${entry.live.url}" target="_blank" rel="noopener">${entry.live.label} <span aria-hidden="true">↗</span></a>`
+    ? `        <a class="case-study__live" href="${entry.live.url}" target="_blank" rel="noopener">${entry.live.label}</a>`
     : "";
 
   return `      <div class="case-study__facts-wrap">
@@ -203,7 +203,7 @@ ${body}
       })
       .join("\n");
     const link = section.link
-      ? `\n              <a class="case-study__live cs-brief__live" href="${section.link.url}" target="_blank" rel="noopener">${section.link.label} <span aria-hidden="true">↗</span></a>`
+      ? `\n              <a class="case-study__live cs-brief__live" href="${section.link.url}" target="_blank" rel="noopener">${section.link.label}</a>`
       : "";
     return `        <section class="cs-brief" aria-label="${section.label || "Le projet en bref"}">
           <aside class="cs-brief__aside">
@@ -381,7 +381,7 @@ function renderRelated(entry) {
   if (!entry.related || !entry.related.length) return "";
   const items = entry.related
     .map(
-      (r) => `            <li><a class="cs-related__link" href="${r.href}"><span class="cs-related__kicker">${r.kicker}</span><span class="cs-related__title">${r.title}</span><span class="cs-related__arrow" aria-hidden="true">→</span></a></li>`
+      (r) => `            <li><a class="cs-related__link" href="${r.href}"><span class="cs-related__kicker">${r.kicker}</span><span class="cs-related__title">${r.title}</span></a></li>`
     )
     .join("\n");
   return `        <section class="landing__section cs-related" aria-labelledby="pour-aller-plus-loin">
@@ -405,7 +405,7 @@ function renderOthers(entry, allEntries) {
   if (!others.length) {
     return `        <section class="landing__section case-study__others">
           <h2>Autres réalisations</h2>
-          <p class="landing__work-more"><a href="/realisations">Voir toutes les réalisations <span aria-hidden="true">→</span></a></p>
+          <p class="landing__work-more"><a href="/realisations">Voir toutes les réalisations</a></p>
         </section>`;
   }
 
@@ -415,7 +415,7 @@ function renderOthers(entry, allEntries) {
               <span class="guide-card__kicker">Étude de cas</span>
               <h3 class="guide-card__title">${o.breadcrumb}</h3>
               <p class="guide-card__desc">${o.intro}</p>
-              <span class="guide-card__more">Voir l'étude de cas <span aria-hidden="true">→</span></span>
+              <span class="guide-card__more">Voir l'étude de cas</span>
             </a>`
     )
     .join("\n");
@@ -425,7 +425,7 @@ function renderOthers(entry, allEntries) {
           <div class="guide-grid">
 ${cards}
           </div>
-          <p class="landing__work-more"><a href="/realisations">Voir toutes les réalisations <span aria-hidden="true">→</span></a></p>
+          <p class="landing__work-more"><a href="/realisations">Voir toutes les réalisations</a></p>
         </section>`;
 }
 
@@ -595,7 +595,7 @@ export function renderCaseStudyIndex(allEntries) {
               <span class="guide-card__kicker">${e.cat || "Étude de cas"}</span>
               <h3 class="guide-card__title">${e.breadcrumb}</h3>
               <p class="guide-card__desc">${e.intro}</p>
-              <span class="guide-card__more">Voir l'étude de cas <span aria-hidden="true">→</span></span>
+              <span class="guide-card__more">Voir l'étude de cas</span>
             </a>`
     )
     .join("\n");
@@ -669,7 +669,7 @@ ${cards}
           <div class="guide-grid">
 ${list}
           </div>
-          <p class="landing__work-more"><a href="/#labo">Voir aussi les projets personnels et de formation <span aria-hidden="true">→</span></a></p>
+          <p class="landing__work-more"><a href="/#labo">Voir aussi les projets personnels et de formation</a></p>
         </section>
 
         <section class="landing__section landing__cta case-study__final">

@@ -663,11 +663,15 @@
     line-height: 1.6;
     color: $color-text-soft;
 
+    // Puce : un court trait (pas de flèche)
     &::before {
-      content: "→";
+      content: "";
       position: absolute;
       left: 0;
-      color: $color-white;
+      top: 0.8em;
+      width: 0.85rem;
+      height: 1px;
+      background: $color-white;
       opacity: 0.6;
     }
   }
