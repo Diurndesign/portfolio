@@ -165,11 +165,13 @@ export const caseStudies = [
         id: "symbole",
         num: "03",
         label: "Le symbole",
-        heading: "Un D en deux strates&nbsp;: deux plans, une seule lettre.",
+        heading: "Deux bulles de message, une seule lettre.",
         paragraphs: [
-          "Le symbole écrit le D de Duova en deux strates&nbsp;: l'agence et son client, distincts mais réunis dans une même lettre. La strate du haut glisse vers l'avant, comme un projet qui avance.",
+          "Le symbole reprend la forme d'une bulle de message. Il écrit le D de Duova, mais aussi le décalage de deux messages dans une conversation sur téléphone&nbsp;: deux bulles, comme le studio qui parle à son client. Quand il s'anime, la strate du haut avance, comme un message qui part.",
+          "Redressé, il dessine aussi une porte entrouverte, celle qu'on pousse pour entrer dans le logiciel.",
           "La construction est simple et se redessine à la main&nbsp;: un cercle de rayon r, un espace de r/5 entre les strates, un décalage de r/6. Le symbole vit en une seule couleur, ce qui le garde lisible de l'icône d'application à l'onglet du navigateur.",
           "Il a fallu quatre logos en deux semaines. Les deux premiers reposaient sur deux cercles qui se chevauchent, une image trop courante, déjà utilisée par d'autres marques. Le D en deux a ouvert la bonne piste&nbsp;; les deux strates l'ont simplifiée.",
+          "Le symbole sert aussi au motion design&nbsp;: il se transforme en chacune des fonctions du logiciel.",
         ],
         images: [
           {
@@ -747,9 +749,10 @@ export const caseStudies = [
         type: "chapter",
         num: "03",
         label: "La papeterie",
-        heading: "Une carte de visite gaufrée à froid.",
+        heading: "Une carte noire, gaufrée à froid.",
         paragraphs: [
           "Le monogramme est imprimé en relief, sans encre : on le voit à la lumière et on le sent sous les doigts. On remarque le relief avant même de lire la carte.",
+          "<span class=\"cs-inspired\">Ce qui m'a inspiré</span>Pierre Soulages et Christian Boltanski. Le noir est là pour qu'on perçoive les formes autrement. La carte noire était faite pour qu'on l'agite&nbsp;: le monogramme apparaissait avec la lumière et son ombre. Comme une présence de l'absence.",
         ],
         images: [
           { src: "/img/projets/gd-4.webp", alt: "Carte de visite gaufrée à froid avec le monogramme GD", width: 1000, height: 1000, narrow: true },
@@ -965,16 +968,16 @@ export const caseStudies = [
         label: "Le logotype",
         heading: "Un logotype tout en rondeurs.",
         paragraphs: [
-          "Des lettres souples et arrondies, qui évoquent le tissu et le geste de la main plutôt que la rigueur d'un caractère standard.",
+          "Une typographie aérienne et fluide, tout en courbes. Elle joue avec des traits très fins et très gras, comme une couture qui serre puis relâche.",
         ],
       },
       {
         type: "chapter",
         num: "02",
-        label: "L'aiguille et le fil",
-        heading: "L'aiguille et le fil dans les lettres.",
+        label: "La construction",
+        heading: "Chaque lettre a un rôle.",
         paragraphs: [
-          "Les outils du métier sont intégrés au dessin des lettres : on comprend que c'est de la couture sans avoir besoin d'une illustration à côté.",
+          "Le O devient une pelote de laine. Le L majuscule appuie l'épaisseur du trait, et le fil qui le traverse forme la boucle d'un l minuscule, ce qui adoucit sa forme.",
         ],
       },
       {
@@ -1079,6 +1082,7 @@ export const caseStudies = [
         heading: "Une mascotte « rubber hose ».",
         paragraphs: [
           "Un personnage-boîte avec chapeau et nœud papillon, aux bras et jambes en tuyau souple, inspiré des dessins animés des années 30. Il donne au pressing un visage et un caractère.",
+          "<span class=\"cs-inspired\">Ce qui m'a inspiré</span>Les mascottes des années 30, et Cuphead. C'est un style qui traverse le temps et se reconnaît tout de suite. Il rend une chose banale plus ludique.",
         ],
       },
       {
@@ -1124,7 +1128,7 @@ export const caseStudies = [
         type: "chapter",
         num: "05",
         label: "Le résultat",
-        heading: "Un visage qu'on reconnaît d'un coup d'œil.",
+        heading: "Un visage qu'on reconnaît d'un coup d'<span class=\"oe\">œ</span>il.",
         paragraphs: [
           "Une mascotte malicieuse pour le pressing, dans une palette sauge, bleu nuit et crème.",
           "Une mascotte donne un visage à l'enseigne. C'est ce que je cherche en <a href=\"/creation-logo-nice\">création de logo</a> pour un commerce : une image qu'on reconnaît d'un coup d'œil et qui se décline ensuite sur tous les supports, de l'étiquette au site internet, le jour où le commerce en a besoin.",
