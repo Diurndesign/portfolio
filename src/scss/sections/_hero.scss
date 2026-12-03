@@ -1176,3 +1176,27 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     padding-top: 0.55rem;
   }
 }
+
+// ============================================================
+//  Espacements resserrés (accueil allégé)
+// ============================================================
+// Sans la carte de visite, le hero n'a plus besoin d'occuper tout l'écran
+// sur mobile, et le fondu vers la section Projets peut être plus court.
+@include until($bp-md) {
+  .hero__inner,
+  .hero__inner--split {
+    min-height: auto;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero__fade {
+    margin-top: 0;
+    height: 110px;
+  }
+}
+
+@include from($bp-md) {
+  .hero__fade {
+    height: clamp(160px, 24vh, 300px);
+  }
+}

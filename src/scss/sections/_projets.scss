@@ -7,7 +7,7 @@
 .section--projets {
   // on annule le centrage flex hérité de .section
   display: block;
-  padding-top: clamp(5rem, 12vh, 9rem);
+  padding-top: clamp(3rem, 8vh, 6rem);
   // padding-bottom à 0 : le dégradé .projets__fade doit toucher directement
   // la section suivante, sans bande crème résiduelle en dessous.
   padding-bottom: 0;
@@ -101,7 +101,7 @@
 // d'école et les projets perso restent accessibles, sans se mêler aux
 // réalisations pour des clients.
 .projets__labo {
-  margin-top: clamp(2.5rem, 6vh, 4rem);
+  margin-top: clamp(2rem, 5vh, 3.5rem);
   border-top: 1px solid rgba(var(--c-ink), 0.18);
 
   &[open] .projets__labo-toggle {
@@ -169,6 +169,8 @@
 
   @include until($bp-md) {
     grid-template-columns: 1fr;
+    margin-top: 2rem;
+    padding-top: 2rem;
   }
 }
 
@@ -259,7 +261,7 @@
   margin-left: calc(50% - 50vw);
   // raccord resserré : moitié de l'ancien vide entre Projets et À propos
   margin-top: clamp(2rem, 5vh, 4rem);
-  height: clamp(160px, 22vh, 280px);
+  height: clamp(140px, 18vh, 240px);
   pointer-events: none;
   background: linear-gradient(
     to bottom,
@@ -276,8 +278,8 @@
   );
 
   @include until($bp-md) {
-    margin-top: 3rem;
-    height: clamp(200px, 34vh, 340px);
+    margin-top: 2rem;
+    height: 120px;
   }
 }
 

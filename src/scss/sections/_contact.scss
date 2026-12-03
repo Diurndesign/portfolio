@@ -8,6 +8,11 @@
   // hérite du centrage flex de .section (contenu centré verticalement)
   padding-top: clamp(5rem, 12vh, 9rem);
   padding-bottom: clamp(5rem, 12vh, 9rem);
+
+  @include until($bp-md) {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
 }
 
 .contact {
