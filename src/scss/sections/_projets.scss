@@ -477,14 +477,42 @@
     text-wrap: pretty;
   }
 
-  // Survol / focus clavier : léger zoom de l'image, nom souligné
+  // Les images bougent seules, lentement, comme les films de Bruno :
+  // un zoom et un glissement doux, en aller-retour. Chaque tuile a son
+  // rythme et sa direction pour que la grille ne bouge pas d'un bloc.
+  .card__media img {
+    transform-origin: var(--drift-origin, 50% 50%);
+    animation: tile-drift var(--drift-dur, 16s) ease-in-out var(--drift-delay, 0s) infinite alternate;
+    will-change: transform;
+  }
+
+  .projets__grid > .card:nth-child(4n + 1) {
+    --drift-dur: 17s;
+    --drift-origin: 30% 40%;
+  }
+  .projets__grid > .card:nth-child(4n + 2) {
+    --drift-dur: 14s;
+    --drift-delay: -5s;
+    --drift-origin: 70% 30%;
+    --drift-x: 1.5%;
+  }
+  .projets__grid > .card:nth-child(4n + 3) {
+    --drift-dur: 19s;
+    --drift-delay: -9s;
+    --drift-origin: 50% 70%;
+    --drift-y: 1.5%;
+  }
+  .projets__grid > .card:nth-child(4n + 4) {
+    --drift-dur: 15s;
+    --drift-delay: -3s;
+    --drift-origin: 40% 60%;
+    --drift-x: 1.5%;
+    --drift-y: 1.5%;
+  }
+
+  // Survol / focus clavier : nom souligné (l'image bouge déjà)
   .card__btn:hover,
   .card__btn:focus-visible {
-    .card__media img,
-    .card__media video {
-      transform: scale(1.03);
-    }
-
     .card__title {
       text-decoration: underline;
       text-decoration-thickness: 1px;
@@ -493,9 +521,19 @@
   }
 }
 
+@keyframes tile-drift {
+  from {
+    transform: scale(1.02) translate(0, 0);
+  }
+  to {
+    transform: scale(1.12) translate(calc(-1 * var(--drift-x, -1.5%)), calc(-1 * var(--drift-y, -1%)));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section--projets .card__media img,
   .section--projets .card__media video {
     transition: none;
+    animation: none;
   }
 }
