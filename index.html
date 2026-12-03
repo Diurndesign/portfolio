@@ -192,7 +192,7 @@
       </button>
 
       <ul class="nav__side nav__side--left" id="nav-menu">
-        <li><a href="/realisations" class="nav__link">Réalisations</a></li>
+        <li><a href="/realisations" class="nav__link">Projets</a></li>
         <li><a href="/services" class="nav__link">Services</a></li>
         <li><a href="/guides" class="nav__link">Guides et blog</a></li>
         <li><a href="#a-propos" class="nav__link">À propos</a></li>
@@ -261,7 +261,7 @@
             >
               Réserver un appel
             </a>
-            <a class="hero__cta hero__cta--ghost hero__cta--works" href="#projets">Voir les réalisations</a>
+            <a class="hero__cta hero__cta--ghost hero__cta--works" href="#projets">Voir les projets</a>
           </div>
         </div>
 
@@ -287,9 +287,7 @@
     <main id="main">
       <section id="projets" class="section section--projets" data-nav-light>
         <div class="projets">
-          <header class="projets__head">
-            <h2 class="section__title">Projets</h2>
-          </header>
+          <h2 class="sr-only">Projets</h2>
 
           <!-- Grille filtrable (React) montée dans #projects-root.
                La grille ci-dessous reste le repli sans JavaScript et le
@@ -393,13 +391,10 @@
 
           </ul>
 
-          <!-- Labo : projets personnels et de formation, repliés par défaut
+          <!-- Projets personnels et de formation, sous les projets clients
                (même section dans la grille React, voir Projects.jsx). -->
-          <details class="projets__labo" id="labo">
-            <summary class="projets__labo-toggle">
-              <span class="projets__labo-title" id="labo-title">Labo</span>
-              <span class="projets__labo-sub">Projets personnels et de formation</span>
-            </summary>
+          <section class="projets__labo" id="labo" aria-labelledby="labo-title">
+            <h3 class="projets__labo-sub" id="labo-title">Projets personnels et de formation</h3>
             <ul class="projets__grid">
               <li class="card card--bleu">
                 <button class="card__btn" type="button" data-project="sophiebluel" aria-haspopup="dialog">
@@ -437,7 +432,7 @@
                 </button>
               </li>
             </ul>
-          </details>
+          </section>
           </div>
 
           <!-- Les deux métiers du studio, chacun vers sa page (prix et détail) -->
