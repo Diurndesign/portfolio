@@ -205,15 +205,16 @@ ${body}
     const link = section.link
       ? `\n              <a class="case-study__live cs-brief__live" href="${section.link.url}" target="_blank" rel="noopener">${section.link.label}</a>`
       : "";
-    return `        <section class="cs-brief" aria-label="${section.label || "Le projet en bref"}">
+    const hasImages = section.images && section.images.length;
+    return `        <section class="cs-brief${hasImages ? "" : " cs-brief--solo"}" aria-label="${section.label || "Le projet en bref"}">
           <aside class="cs-brief__aside">
             <div class="cs-brief__sticky">
 ${panels}${link}
             </div>
-          </aside>
+          </aside>${hasImages ? `
           <div class="cs-mosaic">
 ${renderFigures(section.images)}
-          </div>
+          </div>` : ""}
         </section>`;
   }
 
@@ -351,6 +352,71 @@ const todoComment = (key) => `        <!-- À COMPLÉTER : ${PARTS[key].todo} --
 // Sections de l'étude dans l'ordre des données, plus un commentaire
 // « À COMPLÉTER » pour chaque partie de la trame absente : l'enjeu en tête,
 // le système après « Ce que j'ai fait », le résultat et le témoignage à la fin.
+// ------------------------------------------------------------
+//  Récit défilant (mise en page éditoriale)
+// ------------------------------------------------------------
+// Les chapitres qui se suivent forment un récit : le texte reste à gauche,
+// les images défilent à droite, et le texte change avec elles. Chaque
+// « cadre » réunit un ou plusieurs chapitres et leurs images. Un chapitre
+// sans image prend une image du panneau d'informations (dans l'ordre) ;
+// s'il n'en reste plus, il rejoint le cadre précédent (ou le suivant).
+// Un récit sans aucune image garde la mise en page classique.
+function buildFrames(chapters, pool) {
+  const frames = [];
+  let pending = []; // chapitres sans image, en attente d'un cadre
+  for (const ch of chapters) {
+    let images = ch.images && ch.images.length ? ch.images : null;
+    if (!images && pool.length) images = [pool.shift()];
+    if (images) {
+      frames.push({ chapters: [...pending, ch], images });
+      pending = [];
+    } else if (frames.length) {
+      frames[frames.length - 1].chapters.push(ch);
+    } else {
+      pending.push(ch);
+    }
+  }
+  if (pending.length) frames.push({ chapters: pending, images: [] });
+  return frames;
+}
+
+function renderStoryChapter(section, i) {
+  const body = (section.paragraphs || []).map((t) => `                ${p(t)}`).join("\n");
+  return `              <div class="cs-frame__chapter${i === 0 ? " is-active" : ""}" id="${section.id || ""}">
+                <p class="cs-chapter__num"><span>${section.num}</span> ${section.label}</p>
+                <h2 class="cs-chapter__title">${section.heading}</h2>
+${body}
+              </div>`;
+}
+
+function renderStory(frames) {
+  const html = frames
+    .map((f) => {
+      if (!f.images.length) return f.chapters.map((c) => renderSection(c)).join("\n");
+      const k = f.chapters.length;
+      const tone = f.chapters[0].tone ? ` cs-frame--${f.chapters[0].tone}` : "";
+      const pinned = f.images.length < k ? " cs-frame--pinned" : "";
+      const palettes = f.chapters
+        .filter((c) => c.palette)
+        .map((c) => renderPalette(c.palette))
+        .join("");
+      return `        <section class="cs-frame${tone}${pinned}" style="--chapters: ${k}" data-chapters="${k}">
+          <div class="cs-frame__text">
+${f.chapters.map(renderStoryChapter).join("\n")}
+          </div>
+          <div class="cs-frame__media">
+            <div class="cs-mosaic">
+${renderFigures(f.images)}
+            </div>${palettes}
+          </div>
+        </section>`;
+    })
+    .join("\n");
+  return `      <div class="cs-story">
+${html}
+      </div>`;
+}
+
 function renderSections(entry) {
   const list = (entry.sections || [])
     .filter(hasContent)
@@ -360,8 +426,38 @@ function renderSections(entry) {
 
   if (!present.has("enjeu")) out.push(todoComment("enjeu"));
 
+  // Mise en page éditoriale : les images du panneau d'informations servent
+  // aux chapitres qui n'en ont pas, et les chapitres qui se suivent
+  // deviennent un récit défilant.
+  let pool = [];
+  let plan = null;
+  let briefImages = null;
+  if (entry.layout === "editorial") {
+    const brief = list.find((s) => s.type === "brief");
+    if (brief && brief.images) pool = [...brief.images];
+    const runs = [];
+    let run = [];
+    for (const section of list) {
+      if (section.type === "chapter") run.push(section);
+      else if (run.length) (runs.push(run), (run = []));
+    }
+    if (run.length) runs.push(run);
+    plan = new Map();
+    for (const r of runs) plan.set(r[0], buildFrames(r, pool));
+    // Ce qui reste du panneau d'informations y reste affiché
+    briefImages = pool;
+  }
+
   let systemDone = present.has("systeme");
   for (const section of list) {
+    if (plan && section.type === "chapter") {
+      if (plan.has(section)) out.push(renderStory(plan.get(section)));
+      continue;
+    }
+    if (section.type === "brief" && briefImages) {
+      out.push(renderSection({ ...section, images: briefImages }));
+      continue;
+    }
     out.push(renderSection(section));
     if (!systemDone && section.type === "cards") {
       out.push(todoComment("systeme"));
@@ -509,7 +605,20 @@ ${renderFaqJsonLd(entry)}
       <article class="landing__article case-study${editorial ? " case-study--editorial" : ""}">
         <!--#crumbs-->
 
-        <header class="landing__head">
+${editorial ? `        <section class="cs-intro">
+          <div class="cs-intro__text">
+            <header class="landing__head">
+${entry.kicker ? `              <p class="cs-kicker">${entry.kicker}</p>
+` : ""}              <h1 class="landing__title">${entry.h1}</h1>
+              <p class="landing__lede">${entry.intro}</p>
+            </header>
+${renderFacts(entry)}
+          </div>
+          <div class="cs-intro__media">
+${renderHero(entry)}
+          </div>
+        </section>
+` : `        <header class="landing__head">
 ${entry.kicker ? `          <p class="cs-kicker">${entry.kicker}</p>
 ` : ""}          <h1 class="landing__title">${entry.h1}</h1>
           <p class="landing__lede">${entry.intro}</p>
@@ -518,7 +627,7 @@ ${entry.kicker ? `          <p class="cs-kicker">${entry.kicker}</p>
 ${renderHero(entry)}
 
 ${renderFacts(entry)}
-
+`}
 ${sections}
 ${renderRelated(entry)}
         <section class="landing__section landing__cta case-study__final">
