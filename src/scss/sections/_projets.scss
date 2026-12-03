@@ -387,7 +387,7 @@
 }
 
 // ============================================================
-//  Accueil : grille façon Bruno. Trois colonnes de tuiles égales, l'image
+//  Accueil : grille façon Bruno. Quatre colonnes de tuiles égales, l'image
 //  (ou le film) en haut, puis le nom du projet et sa phrase en dessous.
 //  Les vignettes gardent leur bichromie (bleu roi, crème, noir et blanc).
 //  (les pages villes gardent la grille de cartes classique)
@@ -406,8 +406,13 @@
   }
 
   .projets__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(2rem, 4vw, 3.25rem) clamp(0.75rem, 1.4vw, 1.25rem);
+
+    // Quatre tuiles par ligne sur grand écran, trois sur un petit portable
+    @media (max-width: 1199px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
     @include until($bp-lg) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -471,7 +476,7 @@
 
   .card__line {
     max-width: 56ch;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     line-height: 1.55;
     color: rgba(var(--c-ink), 0.72);
     text-wrap: pretty;
