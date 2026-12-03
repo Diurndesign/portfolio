@@ -199,16 +199,6 @@
           <li><a href="#a-propos" class="nav__link">À propos</a></li>
           <li><a href="#contact" class="nav__link">Contact</a></li>
         </ul>
-
-        <!-- Déformation « liquid glass » des bords de la barre de liens
-             (utilisée par .nav__menu::before, layout/_navbar.scss) -->
-        <svg class="nav__filters" width="0" height="0" aria-hidden="true" focusable="false">
-          <filter id="liquid-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="bruit" />
-            <feGaussianBlur in="bruit" stdDeviation="2.5" result="ondes" />
-            <feDisplacementMap in="SourceGraphic" in2="ondes" scale="26" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </svg>
       </div>
     </nav>
 
@@ -231,31 +221,20 @@
             Je dessine votre marque et je code votre site, du logo jusqu'à
             Google. Un seul interlocuteur, un site rapide qui vous appartient.
           </p>
-          <div class="hero__actions">
-            <a
-              class="hero__cta"
-              href="https://calendly.com/diurnstudio/appel-decouvert"
-              target="_blank"
-              rel="noopener"
-              data-calendly
-            >
-              Réserver un appel
-            </a>
-            <a class="hero__cta hero__cta--ghost hero__cta--works" href="#projets">Voir les projets</a>
-          </div>
         </div>
 
-        <a class="hero__showcase" href="/realisations/gdunan">
-          <picture>
-            <source media="(min-width: 1024px)" srcset="/img/projets/gd-4.webp" width="1000" height="1000" />
-            <img class="hero__showcase-img" src="/img/projets/gd-1.webp" alt="Identité de Gdunan : le monogramme GD" width="1000" height="1250" />
-          </picture>
-          <span class="hero__showcase-text">
-            <span class="hero__showcase-kicker">Projet phare</span>
-            <span class="hero__showcase-title">Gdunan</span>
-            <span class="hero__showcase-desc">Logo, site internet et carte gaufrée</span>
-          </span>
-        </a>
+        <!-- Le logo Diurn Studio en grand, dans la colonne de droite -->
+        <div class="hero__mark">
+          <img
+            src="/img/logo-diurn-grand-blanc-1400.webp"
+            srcset="/img/logo-diurn-grand-blanc-720.webp 720w, /img/logo-diurn-grand-blanc-1400.webp 1400w"
+            sizes="(min-width: 1024px) 42vw, 80vw"
+            alt="Diurn Studio"
+            width="1400"
+            height="890"
+            fetchpriority="high"
+          />
+        </div>
       </div>
 
       <!-- Dégradé de transition : le bleu du hero s'évapore vers le crème
