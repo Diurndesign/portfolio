@@ -42,7 +42,7 @@
 
   &__menu {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     column-gap: clamp(1.25rem, 3vw, 2.75rem);
     margin: 0;
     padding: 0;
@@ -249,7 +249,7 @@
 }
 
 // ============================================================
-//  Logo (en-tête, centré au-dessus du menu)
+//  Logo de l'en-tête : le vautour, au centre de la ligne
 // ============================================================
 .site-logo {
   display: flex;
@@ -287,6 +287,13 @@
   @include until($bp-md) {
     img {
       height: $nav-logo-h-mobile;
+    }
+  }
+
+  // petits téléphones (360 px) : la ligne tient sans retour
+  @media (max-width: 380px) {
+    img {
+      height: 38px;
     }
   }
 }
