@@ -13,6 +13,8 @@
 //             projets clients. Sans `group`, c'est un projet client.
 //   - kind "modal" → ouvre la fiche `detail` ci-dessous.
 //   - kind "link"  → renvoie vers une section de la page (ex. Murmure).
+//   - video : (optionnel) { src, poster, width, height } : film muet en
+//             boucle dans la tuile, à la place de l'image (format 4:3).
 //
 // Champs d'une fiche `detail` (projets "modal") :
 //   - cat     : (optionnel) titre de catégorie dans la fiche, sinon reprend `cat`.
@@ -43,6 +45,12 @@ export const projects = [
       alt: "Symbole Duova, deux strates en bleu clair sur le bleu roi",
       width: 2400,
       height: 1200,
+    },
+    video: {
+      src: "/img/realisations/duova/tuile-duova.mp4",
+      poster: "/img/realisations/duova/tuile-duova-poster.webp",
+      width: 1200,
+      height: 900,
     },
     detail: {
       cat: "Projet du studio",
@@ -283,10 +291,10 @@ export const projects = [
     tags: ["web"],
     tone: "bleu",
     img: {
-      src: "/img/projets-mosaique/atelier-outils-bleu-hd.webp",
+      src: "/img/projets-mosaique/atelier-outils-bleu-43.webp",
       alt: "Atelier, la boîte à outils du graphiste, sur ordinateur et sur téléphone : le cercle chromatique et l'atelier du jour",
       width: 2400,
-      height: 1200,
+      height: 1800,
     },
     detail: {
       cat: "Projet du studio",
