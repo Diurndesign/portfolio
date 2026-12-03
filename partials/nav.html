@@ -1,17 +1,19 @@
     <!-- Lien d'évitement : premier élément au clavier, visible au focus -->
     <a class="skip-link" href="#main">Aller au contenu</a>
     <nav class="nav" aria-label="Navigation principale">
-      <!-- En-tête : le logo centré en haut, le menu horizontal juste dessous -->
+      <!-- En-tête : Projets et À propos à gauche, le logo au centre,
+           Contact à droite (mis en avant) -->
       <div class="nav__top">
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="/#projets" class="nav__link">Projets</a></li>
+          <li><a href="/#a-propos" class="nav__link">À propos</a></li>
+        </ul>
+
         <a href="/" class="site-logo" aria-label="Diurn Studio, retour à l'accueil">
           <img src="/img/logo-diurn-144.webp" alt="Logo de Diurn Studio" width="144" height="180" />
         </a>
 
-        <ul class="nav__menu" id="nav-menu">
-          <li><a href="/#projets" class="nav__link">Projets</a></li>
-          <li><a href="/#a-propos" class="nav__link">À propos</a></li>
-          <li><a href="/#contact" class="nav__link">Contact</a></li>
-        </ul>
+        <a href="/#contact" class="nav__link nav__link--cta">Contact</a>
       </div>
 
       <!-- Barre du bas : remplace l'en-tête dès qu'on fait défiler -->
