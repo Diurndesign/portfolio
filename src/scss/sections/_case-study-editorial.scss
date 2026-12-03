@@ -449,6 +449,266 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   }
 }
 
+// --- Ouverture : le titre et l'histoire à gauche, le projet à droite ---
+// Comme chez Bruno, la page s'ouvre sur le travail : le texte reste à
+// gauche pendant que le film ou l'image principale occupe la droite.
+.cs-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vh, 2.5rem);
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  &__text {
+    @include from($bp-lg) {
+      position: sticky;
+      top: 14vh;
+    }
+
+    .landing__head {
+      margin-bottom: clamp(1.5rem, 4vh, 2.25rem);
+    }
+
+    .landing__title {
+      font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+      line-height: 1.02;
+    }
+
+    .landing__lede {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .case-study__facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__media {
+    .case-study__hero {
+      margin: 0;
+    }
+  }
+}
+
+// --- Récit défilant : le texte à gauche, les images à droite ---------
+// Sur ordinateur, le texte d'un cadre reste en place pendant que ses
+// images défilent ; quand le cadre suivant arrive, son texte prend le
+// relais. Un cadre de plusieurs chapitres garde son image et fait défiler
+// les textes l'un après l'autre (voir src/modules/case-story.js).
+// Sur téléphone, tout se lit dans l'ordre : le texte, puis ses images.
+.cs-brief--solo {
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-brief__sticky {
+    position: static;
+    max-width: 760px;
+  }
+}
+
+.cs-story {
+  position: relative;
+}
+
+.cs-frame {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vh, 2.5rem);
+  padding: clamp(3rem, 8vh, 5rem) 0;
+  border-top: 1px solid rgba(var(--c-ink), 0.16);
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+    padding: clamp(5rem, 12vh, 8rem) 0;
+  }
+
+  &__text {
+    display: grid;
+    gap: clamp(2rem, 5vh, 3rem);
+
+    @include from($bp-lg) {
+      position: sticky;
+      top: 22vh;
+      gap: 0;
+    }
+  }
+
+  &__chapter {
+    p:not(.cs-chapter__num) {
+      max-width: 52ch;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: rgba(var(--c-ink), 0.8);
+
+      & + p {
+        margin-top: 1rem;
+      }
+    }
+
+    .cs-chapter__num {
+      margin-bottom: 1rem;
+    }
+
+    .cs-chapter__title {
+      max-width: 18ch;
+      margin-bottom: clamp(1.25rem, 3vh, 1.75rem);
+      font-size: clamp(1.9rem, 3vw, 2.9rem);
+    }
+
+    // Ordinateur : les chapitres d'un cadre sont superposés, un seul à la
+    // fois ; il glisse en place quand les images arrivent.
+    @include from($bp-lg) {
+      grid-area: 1 / 1;
+      opacity: 0;
+      transform: translateY(1.5rem);
+      transition:
+        opacity 0.6s $ease,
+        transform 0.8s $ease;
+      pointer-events: none;
+
+      &.is-active {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+    }
+  }
+
+  // Avant que le cadre n'arrive à l'écran, son texte attend en bas
+  @include from($bp-lg) {
+    &:not(.is-in) .cs-frame__chapter.is-active {
+      opacity: 0;
+      transform: translateY(2.5rem);
+    }
+  }
+
+  &__media {
+    display: grid;
+    gap: $ed-gap;
+
+    // Une image seule prend toute la colonne, sans dépasser l'écran
+    .cs-fig:only-child {
+      grid-column: 1 / -1;
+    }
+
+    .cs-fig img,
+    .cs-fig video {
+      max-height: 82vh;
+    }
+
+    .cs-fig--narrow {
+      max-width: none;
+      margin-left: 0;
+    }
+
+    .cs-palette {
+      margin-top: 0;
+    }
+  }
+
+  // Images qui entrent dans l'écran : légère montée
+  .cs-fig {
+    @include from($bp-lg) {
+      opacity: 0;
+      transform: translateY(2rem) scale(0.98);
+      transition:
+        opacity 0.7s $ease,
+        transform 0.9s $ease;
+
+      &.is-in {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+
+  // Plus de chapitres que d'images : le cadre s'allonge, l'image reste en
+  // place et les textes défilent un à un à côté d'elle.
+  &--pinned {
+    @include from($bp-lg) {
+      min-height: calc(var(--chapters, 1) * 75vh);
+
+      .cs-frame__media {
+        position: sticky;
+        top: 14vh;
+      }
+    }
+  }
+
+  // Bandes pleine largeur, comme les chapitres
+  &--ink,
+  &--blue {
+    border-top: 0;
+    color: $white;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 calc(50% - 50vw);
+      z-index: -1;
+    }
+
+    .cs-chapter__num {
+      color: rgba(255, 255, 255, 0.72);
+
+      span {
+        color: inherit;
+      }
+    }
+
+    .cs-chapter__title {
+      color: #f3ebd8;
+    }
+
+    .cs-frame__chapter p:not(.cs-chapter__num) {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cs-fig {
+      background: rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  &--ink::before {
+    background: #0e0e0e;
+  }
+
+  &--blue::before {
+    background: #1e3fc8;
+  }
+
+  &--ink + &,
+  &--blue + & {
+    border-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-frame__chapter,
+  .cs-frame .cs-fig {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .cs-frame .cs-fig {
+    opacity: 1 !important;
+  }
+
+  .cs-frame:not(.is-in) .cs-frame__chapter.is-active {
+    opacity: 1;
+  }
+}
+
 // Les bandes pleine largeur ne doivent pas faire défiler la page de côté.
 .case-study-page--editorial {
   overflow-x: clip;
