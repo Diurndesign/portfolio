@@ -129,7 +129,7 @@ function over(top, base) {
   return [0, 1, 2].map((i) => top[i] * a + base[i] * (1 - a)).concat(1);
 }
 
-function backgroundAt(x, y, fades, noPhotos = false) {
+function backgroundAt(x, y, fades) {
   const layers = [];
   const hit = document.elementsFromPoint(x, y).find((el) => !el.closest(UI));
   // Raccords dégradés posés par-dessus les sections (sans pointeur)
@@ -138,8 +138,6 @@ function backgroundAt(x, y, fades, noPhotos = false) {
     if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) layers.push(...layersOf(f, x, y));
   });
   for (let el = hit; el && el !== document.documentElement; el = el.parentElement) {
-    // fond de l'en-tête : couleur de la section, pas celle d'une photo
-    if (noPhotos && el.tagName === "IMG") continue;
     const l = layersOf(el, x, y);
     layers.push(...l);
     if (l.length && l[l.length - 1][3] >= 0.99) break;
@@ -187,23 +185,18 @@ function initScrollNav() {
     queued = false;
     const ink = parseColor(`rgb(${getComputedStyle(document.documentElement).getPropertyValue("--c-ink")})`);
     const open = nav.classList.contains("is-open");
-    // En-tête en verre dépoli : teinté de la couleur de la section qu'il
-    // recouvre (--nav-tint), pour que le menu reste lisible sur tout fond.
-    // Point fixe au milieu du bandeau, même pendant qu'il glisse (masqué
-    // ou en train de réapparaître) : sa position de repos.
-    let headerBg = null;
-    if (header) {
-      headerBg = backgroundAt(window.innerWidth / 2, header.offsetHeight / 2, fades, true);
-      header.style.setProperty("--nav-tint", headerBg.slice(0, 3).map(Math.round).join(", "));
-    }
+    // L'en-tête glisse hors de l'écran quand on descend : on lit le fond à
+    // l'endroit où ses éléments seront une fois revenus (sa position de
+    // repos, collée en haut), pas là où l'animation les a laissés.
+    const lift = header ? header.getBoundingClientRect().top : 0;
     items.forEach((el) => {
       const r = el.getBoundingClientRect();
       if (open || !r.width || !r.height) {
         el.classList.remove("is-on-light", "is-on-dark");
         return;
       }
-      const bg =
-        headerBg && header.contains(el) ? headerBg : backgroundAt(r.left + r.width / 2, r.top + r.height / 2, fades);
+      const dy = header && header.contains(el) ? lift : 0;
+      const bg = backgroundAt(r.left + r.width / 2, r.top - dy + r.height / 2, fades);
       const light = ink && contrast(ink, bg) > contrast(WHITE, bg);
       el.classList.toggle("is-on-light", light);
       el.classList.toggle("is-on-dark", !light);
@@ -223,6 +216,8 @@ function initScrollNav() {
     schedule();
   });
   window.addEventListener("load", schedule);
+  // fin du retour de l'en-tête : dernière lecture du fond, à sa place
+  if (header) header.addEventListener("transitionend", schedule);
   // images chargées plus tard, changement de thème, menu mobile ouvert
   document.addEventListener("load", (e) => e.target.tagName === "IMG" && schedule(), true);
   new MutationObserver(() => {
