@@ -33,7 +33,7 @@ function renderFiche(proj) {
   const links = (d.links || [])
     .map(
       (l) =>
-        `<a class="project__link" href="${l.href}" target="_blank" rel="noopener">${l.label} <span aria-hidden="true">↗</span></a>`
+        `<a class="project__link" href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`
     )
     .join("");
   const g = d.gallery;

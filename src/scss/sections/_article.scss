@@ -991,7 +991,7 @@ main .gtr-figure .gtr-figure-caption {
     color: rgba(var(--c-fg), var(--a-muted, 0.7));
 
     & + li::before {
-      content: "›";
+      content: "/";
       margin: 0 0.55rem;
       opacity: 0.6;
     }
@@ -1023,4 +1023,9 @@ main .gtr-figure .gtr-figure-caption {
 .case-study > .crumbs {
   --c-fg: var(--c-ink);
   margin-bottom: clamp(1.25rem, 3vh, 2rem);
+}
+
+// Encadrés d'appel des articles Got the Ref : pas de flèche après le bouton
+.gtr-cta-arrow {
+  display: none;
 }

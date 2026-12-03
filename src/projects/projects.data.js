@@ -35,7 +35,7 @@ export const projects = [
     cardHref: "/realisations/duova",
     title: "Duova",
     cat: "Projet du studio · Marque et logiciel",
-    line: "Le nom, l'identité, l'interface et le code d'un logiciel pour les studios créatifs.",
+    line: "Duova est le logiciel du studio : j'en ai trouvé le nom, dessiné l'identité visuelle et codé l'interface.",
     tags: ["web", "identite"],
     tone: "bleu",
     img: {
@@ -71,7 +71,7 @@ export const projects = [
     cardHref: "/realisations/beauty-corner",
     title: "Beauty Corner",
     cat: "Site internet",
-    line: "Institut de beauté à Nice : un site livré en 2 semaines, avec la réservation en ligne.",
+    line: "Un site internet pour un institut de beauté à Nice, mis en ligne en deux semaines, avec la réservation Planity et les avis Google.",
     tags: ["web"],
     tone: "bleu",
     img: {
@@ -106,7 +106,7 @@ export const projects = [
     cardHref: "/realisations/gdunan",
     title: "Gdunan",
     cat: "Identité · Site web",
-    line: "Architecte d'intérieur à Nice : monogramme, site internet et carte gaufrée.",
+    line: "Pour Gdunan, architecte d'intérieur à Nice, j'avais dessiné le monogramme, le site internet et une carte de visite gaufrée.",
     tags: ["web", "identite"],
     tone: "nb",
     img: {
@@ -141,7 +141,7 @@ export const projects = [
     cardHref: "/realisations/pressing-azur-eco",
     title: "Azur Eco",
     cat: "Logo · Mascotte",
-    line: "Pressing à Nice : une mascotte rétro des années 30 et une palette sauge.",
+    line: "Création de logo pour un pressing à Nice : une mascotte inspirée des dessins animés des années 30 et une palette vert sauge.",
     tags: ["identite"],
     tone: "creme",
     img: {
@@ -176,7 +176,7 @@ export const projects = [
     cardHref: "/realisations/tournoi-judo-monaco",
     title: "TijM",
     cat: "Affiche & édition",
-    line: "Tournoi International de Judo de Monaco, 2017 : l'affiche et le magazine officiel.",
+    line: "L'affiche du Tournoi International de Judo de Monaco 2017, de l'abribus au Stade Louis II, et le magazine officiel.",
     tags: ["edition"],
     tone: "bleu",
     img: {
@@ -211,7 +211,7 @@ export const projects = [
     cardHref: "/realisations/elo-ab",
     title: "Elo Ab",
     cat: "Refonte · Couture",
-    line: "Couturière : un logo tout en rondeurs, l'aiguille et le fil dans les lettres.",
+    line: "Refonte du logo d'une couturière : des lettres tout en rondeurs, l'aiguille et le fil glissés dedans, jusqu'au ruban griffé.",
     tags: ["identite"],
     tone: "creme",
     img: {
@@ -244,7 +244,7 @@ export const projects = [
     cardHref: "/realisations/ewa-flr",
     title: "Ewa FLR",
     cat: "Identité de marque",
-    line: "Cheffe : un logotype vertical, une seule couleur, une charte jusqu'au tablier.",
+    line: "L'identité visuelle d'une cheffe : un logotype vertical, une seule couleur, le bleu béton, et une charte qui va jusqu'au tablier.",
     tags: ["identite"],
     tone: "nb",
     img: {
@@ -279,7 +279,7 @@ export const projects = [
     cardHref: "/realisations/atelier",
     title: "Atelier",
     cat: "Projet du studio · Outil pour designers",
-    line: "La boîte à outils du graphiste : couleurs, typographie, logos, conçue et codée.",
+    line: "L'outil que j'ai conçu et codé pour les graphistes : couleurs, typographie, logos et culture visuelle au même endroit.",
     tags: ["web"],
     tone: "bleu",
     img: {
@@ -314,7 +314,7 @@ export const projects = [
     group: "labo",
     title: "Atelier Chaux",
     cat: "Concept · Site et back-office",
-    line: "Concept de site pour un studio d'architecture intérieure, avec son back-office.",
+    line: "Le concept d'un site pour un studio d'architecture intérieure, avec un espace privé pour publier ses projets.",
     tags: ["web"],
     tone: "bleu",
     img: {
@@ -356,7 +356,7 @@ export const projects = [
     group: "labo",
     title: "Nina Carducci",
     cat: "Projet de formation · SEO",
-    line: "Projet de formation : référencement, performance et accessibilité.",
+    line: "Exercice de formation : rendre le site d'une photographe plus léger, mieux référencé et accessible à tous.",
     tags: ["web"],
     tone: "nb",
     img: {
@@ -397,7 +397,7 @@ export const projects = [
     group: "labo",
     title: "Murmure",
     cat: "Application web · React",
-    line: "Une question anonyme par jour, conçue et développée seul.",
+    line: "Une application web qui pose une question anonyme par jour, que j'ai conçue et développée seul.",
     tags: ["web"],
     tone: "creme",
     img: {
