@@ -192,9 +192,10 @@ function initScrollNav() {
     let headerBg = null;
     if (header) {
       if (window.scrollY > 8) {
-        // point fixe au milieu du bandeau, même pendant qu'il glisse
-        // (masqué ou en train de réapparaître) : sa position de repos
-        headerBg = backgroundAt(window.innerWidth / 2, header.offsetHeight / 2, fades, true);
+        // point fixe au bord gauche du bandeau, à sa position de repos
+        // (même pendant qu'il glisse) : la marge de la section, là où ni
+        // carte ni photo ne viennent fausser sa couleur
+        headerBg = backgroundAt(4, header.offsetHeight / 2, fades, true);
         header.style.setProperty("--nav-bg", `rgb(${headerBg.slice(0, 3).map(Math.round).join(", ")})`);
       } else {
         header.style.removeProperty("--nav-bg");

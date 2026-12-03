@@ -111,6 +111,14 @@
   transition: translate 0.35s $ease, background-color 0.25s linear, visibility 0s linear 0.35s;
 }
 
+// On remonte un peu : l'en-tête revient (logo pour remonter tout en haut,
+// menu complet) et la barre du bas s'efface (html.nav-revealed)
+.is-scrolled.nav-revealed .nav__top {
+  translate: 0 0;
+  visibility: visible;
+  transition: translate 0.35s $ease, background-color 0.25s linear, visibility 0s;
+}
+
 .nav__bar {
   position: fixed;
   left: 50%;
@@ -141,6 +149,12 @@
   transition: translate 0.4s $ease, visibility 0s;
 }
 
+.is-scrolled.nav-revealed .nav__bar {
+  translate: -50% calc(100% + 2rem);
+  visibility: hidden;
+  transition: translate 0.4s $ease, visibility 0s linear 0.4s;
+}
+
 .nav__bar-link {
   display: inline-flex;
   align-items: center;
@@ -169,8 +183,10 @@
 @media (prefers-reduced-motion: reduce) {
   .nav__top,
   .is-scrolled .nav__top,
+  .is-scrolled.nav-revealed .nav__top,
   .nav__bar,
-  .is-scrolled .nav__bar {
+  .is-scrolled .nav__bar,
+  .is-scrolled.nav-revealed .nav__bar {
     transition: visibility 0s;
   }
 }
