@@ -387,263 +387,115 @@
 }
 
 // ============================================================
-//  Accueil : mosaïque façon catalogue, tuiles jointives en trois tons
-//  (bleu roi, crème, noir et blanc : voir « tone » dans projects.data.js)
+//  Accueil : grille façon Bruno. Trois colonnes de tuiles égales, l'image
+//  (ou le film) en haut, puis le nom du projet et sa phrase en dessous.
+//  Les vignettes gardent leur bichromie (bleu roi, crème, noir et blanc).
 //  (les pages villes gardent la grille de cartes classique)
 // ============================================================
 .section--projets {
-  // Une tuile pleine largeur, puis deux demi-tuiles, et ainsi de suite.
-  // Une demi-tuile restée seule en fin de liste (selon le filtre) prend
-  // toute la largeur pour ne pas laisser de trou.
-  // Deux colonnes aussi sur mobile : la mosaïque garde son rythme au lieu
-  // d'une longue colonne de tuiles identiques.
-  // Pleine largeur de la page (même technique que les fondus). Sur grand
-  // écran, la mosaïque s'arrête aux barres de menu latérales fixes, qui
-  // resteraient sinon illisibles par-dessus les photos.
-  .projets__grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0;
-    width: calc(100vw - #{2 * $sidebar-width});
-    margin-left: calc(50% - 50vw + #{$sidebar-width});
-
-    @include until($bp-md) {
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-    }
-
-    // Ordinateur : la mosaïque s'arrête à la largeur du contenu (1 180 px),
-    // alignée sur le titre. En pleine largeur, les tuiles dépassaient la
-    // définition des images et les pixels se voyaient.
+  // Ordinateur : la section s'étend entre les barres de menu latérales,
+  // au-delà de la largeur du texte, comme une planche de projets. Titre,
+  // filtres, grille et Labo partagent le même bord gauche.
+  .projets {
     @include from($bp-lg) {
-      width: 100%;
-      margin-left: 0;
+      --grid-w: min(calc(100vw - #{2 * $sidebar-width} - 4rem), 1760px);
+      max-width: none;
+      width: var(--grid-w);
+      margin-left: calc(50% - var(--grid-w) / 2);
     }
   }
 
-  // Une tuile = l'image puis le liseré : les deux tuiles d'une même
-  // rangée gardent la même hauteur, même si leurs phrases diffèrent.
-  .projets__grid > .card {
-    display: flex;
+  .projets__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.25rem) clamp(0.75rem, 1.4vw, 1.25rem);
+
+    @include until($bp-lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include until($bp-sm) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+
   }
 
   .card__btn {
     display: flex;
     flex-direction: column;
-  }
+    gap: 0.9rem;
+    text-align: left;
 
-  .card__media {
-    flex: none;
-  }
-
-  // Liseré sous l'image : la phrase du projet, sur un fond uni du ton de
-  // la tuile, pour rester lisible quelle que soit la photo.
-  .card__line {
-    flex: 1;
-    display: block;
-    padding: 0.95rem 1.5rem 1.05rem;
-    background: var(--strip);
-    border-top: 1px solid var(--strip-edge);
-    font-size: 0.9rem;
-    line-height: 1.5;
-    text-align: center;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-
-    @include until($bp-sm) {
-      padding: 0.7rem 0.75rem 0.8rem;
-      font-size: 0.76rem;
-      line-height: 1.45;
-    }
-  }
-
-  // Tuile pleine largeur sur mobile : la phrase garde une taille confortable
-  .projets__grid > .card:nth-child(3n + 1) .card__line,
-  .projets__grid > .card:nth-child(3n + 2):last-child .card__line {
-    @include until($bp-sm) {
-      padding: 0.85rem 1.25rem 0.95rem;
-      font-size: 0.85rem;
-    }
-  }
-
-  // --- Tons des tuiles : voile, texte et pastille ---
-  // --shade : couleur du voile sous la légende (triplet RVB)
-  // --veil-k : intensité du voile (plus forte sur crème, texte encre)
-  .card {
-    --shade: 5, 6, 58;
-    --strip: #{$color-blue-deep};
-    --strip-edge: rgba(255, 255, 255, 0.14);
-    --veil-k: 1;
-    --ink: #{$white};
-    --ink-soft: rgba(255, 255, 255, 0.85);
-    --pill-bg: #{$white};
-    --pill-ink: #{$color-blue};
-  }
-
-  .card--nb {
-    --shade: 0, 0, 0;
-    --strip: #0c0c0d;
-    --pill-ink: #111;
-  }
-
-  .card--creme {
-    --shade: 244, 240, 232;
-    --strip: #f4f0e8;
-    --strip-edge: #{rgba(var(--c-ink), 0.12)};
-    --veil-k: 1.35;
-    --ink: #{$color-ink};
-    --ink-soft: #{rgba(var(--c-ink), 0.78)};
-    --pill-bg: #{$color-ink};
-    --pill-ink: #{$color-cream};
-  }
-
-  .projets__grid > .card:nth-child(3n + 1),
-  .projets__grid > .card:nth-child(3n + 2):last-child {
-    grid-column: 1 / -1;
-
-    .card__media {
-      aspect-ratio: 2 / 1;
-
-      @include until($bp-sm) {
-        aspect-ratio: 4 / 3;
-      }
-    }
-  }
-
-  // Demi-tuiles : légende en bas, sous le sujet de la photo (logo, objet)
-  .projets__grid > .card:not(:nth-child(3n + 1)):not(:nth-child(3n + 2):last-child) .card__overlay {
-    justify-content: flex-end;
-    padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
-    --veil:
-      radial-gradient(ellipse 75% 38% at 50% 100%, rgba(var(--shade), calc(0.7 * var(--veil-k))), rgba(var(--shade), 0) 100%),
-      rgba(var(--shade), calc(0.12 * var(--veil-k)));
-
-    // Mobile : demi-tuile étroite, légende resserrée (la tuile entière
-    // reste cliquable, la pastille se fait plus petite)
-    @include until($bp-sm) {
-      gap: 0.3rem;
-      padding: 0.75rem 0.6rem 0.9rem;
-      --veil:
-        radial-gradient(ellipse 95% 45% at 50% 100%, rgba(var(--shade), calc(0.75 * var(--veil-k))), rgba(var(--shade), 0) 100%),
-        rgba(var(--shade), calc(0.12 * var(--veil-k)));
-
-      .card__cat {
-        font-size: 0.66rem;
-        letter-spacing: 0.12em;
-        line-height: 1.35;
-      }
-
-      .card__title {
-        font-size: 1.2rem;
-      }
-
-      .card__desc {
-        display: none;
-      }
-
-      .card__cta {
-        margin-top: 0.35rem;
-        padding: 0.32rem 0.8rem;
-        font-size: 0.66rem;
-      }
-    }
-  }
-
-  .projets__grid > .card:nth-child(3n + 1) .card__title {
-    font-size: clamp(1.8rem, 3.4vw, 2.9rem);
-  }
-
-  .card__btn {
-    text-align: center;
-
-    // tuiles jointives : contour de focus à l'intérieur de la tuile
     &:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: -5px;
+      outline: 2px solid $color-ink;
+      outline-offset: 6px;
     }
   }
 
-  // Vignettes déjà teintées (bichromie) : pas de filtre CSS
   .card__media {
     border-radius: 0;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
+    background: $color-blue-deep;
 
-    // Mobile : demi-tuiles en portrait, plus de place pour la légende
-    @include until($bp-sm) {
-      aspect-ratio: 4 / 5;
-    }
-
-    img {
+    img,
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       filter: none;
       transition: transform 0.8s $ease;
     }
   }
 
-  // Voile concentré sous la légende, dans le ton de la tuile : le texte
-  // reste lisible, même sur les zones les plus contrastées de la photo.
-  .card__overlay {
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    padding: 1.5rem;
-    text-align: center;
-    --veil:
-      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(var(--shade), calc(0.6 * var(--veil-k))), rgba(var(--shade), 0) 100%),
-      rgba(var(--shade), calc(0.15 * var(--veil-k)));
-    background: var(--veil);
+  .card--nb .card__media {
+    background: #0c0c0d;
   }
 
-  .card__cat {
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    color: var(--ink-soft);
+  .card--creme .card__media {
+    background: #f4f0e8;
   }
 
+  .card__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  // Nom du projet : la typo du site, en petites capitales
   .card__title {
-    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-    color: var(--ink);
+    padding-left: 0.22em; // la capitale ornée déborde un peu à gauche
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    line-height: 1.1;
+    color: $color-ink;
   }
 
-  .card__desc {
-    margin-top: 0;
-    max-width: 34ch;
-    color: var(--ink-soft);
+  .card__line {
+    max-width: 56ch;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(var(--c-ink), 0.72);
+    text-wrap: pretty;
   }
 
-  // Pastille « Découvrir » : décorative, toute la tuile est cliquable
-  .card__cta {
-    margin-top: 0.7rem;
-    padding: 0.45rem 1.15rem;
-    border-radius: 2px;
-    background: var(--pill-bg);
-    color: var(--pill-ink);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    transition: background $transition, color $transition, box-shadow $transition;
-  }
-
-  // Survol / focus clavier : léger zoom, pastille inversée
+  // Survol / focus clavier : léger zoom de l'image, nom souligné
   .card__btn:hover,
   .card__btn:focus-visible {
-    .card__media img {
-      transform: scale(1.04);
-      filter: none;
+    .card__media img,
+    .card__media video {
+      transform: scale(1.03);
     }
 
-    .card__overlay {
-      background: var(--veil);
-    }
-
-    .card__cta {
-      background: transparent;
-      color: var(--ink);
-      box-shadow: inset 0 0 0 1px var(--ink);
+    .card__title {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section--projets .card__media img {
+  .section--projets .card__media img,
+  .section--projets .card__media video {
     transition: none;
   }
 }

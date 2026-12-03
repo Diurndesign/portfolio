@@ -11,33 +11,74 @@
 // (projets personnels et de formation, group: "labo" dans les données),
 // repliée par défaut. Les filtres s'appliquent aux deux ; la section Labo
 // disparaît si aucun de ses projets ne correspond au filtre choisi.
-// Sous chaque image, un liseré porte la phrase du projet (champ « line »).
+// Sous chaque image : le nom du projet et sa phrase (champ « line »).
+// Un projet avec « video » joue un film muet en boucle dans sa tuile.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { filters, projects } from "./projects.data.js";
 
+// Vidéo d'une tuile (ex. le film de Duova) : muette, en boucle, lancée
+// seulement quand la tuile est à l'écran. Avec « réduire les animations »,
+// elle reste sur son image fixe.
+function TileVideo({ video, alt }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (still.matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) el.play().catch(() => {});
+        else el.pause();
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={video.src}
+      poster={video.poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={alt}
+      width={video.width}
+      height={video.height}
+    />
+  );
+}
+
 function Card({ project }) {
   const media = (
     <span className="card__media">
-      <img
-        src={project.img.src}
-        alt={project.img.alt}
-        loading="lazy"
-        width={project.img.width}
-        height={project.img.height}
-      />
-      <span className="card__overlay">
-        <span className="card__cat">{project.cat}</span>
-        <span className="card__title">{project.title}</span>
-        <span className="card__cta" aria-hidden="true">
-          Découvrir
-        </span>
-      </span>
+      {project.video ? (
+        <TileVideo video={project.video} alt={project.img.alt} />
+      ) : (
+        <img
+          src={project.img.src}
+          alt={project.img.alt}
+          loading="lazy"
+          width={project.img.width}
+          height={project.img.height}
+        />
+      )}
     </span>
   );
 
-  // Liseré sous l'image : la phrase du projet, lisible sur un fond uni
-  const line = project.line && <span className="card__line">{project.line}</span>;
+  // Sous l'image, comme chez Bruno : le nom du projet puis sa phrase
+  const line = (
+    <span className="card__caption">
+      <span className="card__title">{project.title}</span>
+      {project.line && <span className="card__line">{project.line}</span>}
+    </span>
+  );
 
   // Carte-lien vers une autre page (ex. étude de cas) : prioritaire sur la
   // modale, pour que la carte de l'accueil mène à /realisations/<slug>.
