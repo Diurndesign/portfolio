@@ -37,7 +37,7 @@ export const projects = [
     cardHref: "/realisations/duova",
     title: "Duova",
     cat: "Projet du studio · Marque et logiciel",
-    line: "Duova est le logiciel du studio : j'en ai trouvé le nom, dessiné l'identité visuelle et codé l'interface.",
+    line: "Un projet de création se perd vite entre les mails, les WeTransfer et les messages : le client ne sait plus quoi valider. Duova rassemble tout dans un seul lien. J'en ai trouvé le nom, dessiné la marque et codé l'outil, pour que le studio propose et que le client valide, pièce par pièce.",
     tags: ["web", "identite"],
     tone: "bleu",
     img: {
@@ -79,7 +79,7 @@ export const projects = [
     cardHref: "/realisations/beauty-corner",
     title: "Beauty Corner",
     cat: "Site internet",
-    line: "Un site internet pour un institut de beauté à Nice, mis en ligne en deux semaines, avec la réservation Planity et les avis Google.",
+    line: "Avant une dermopigmentation des sourcils, une cliente veut voir des résultats et lire des avis. Pour Alexandra, esthéticienne à Nice depuis vingt ans, j'ai conçu et codé un site qui rassure : des avant/après à faire glisser, ses avis Google et la réservation Planity.",
     tags: ["web"],
     tone: "bleu",
     img: {
@@ -114,7 +114,7 @@ export const projects = [
     cardHref: "/realisations/gdunan",
     title: "Gdunan",
     cat: "Identité · Site web",
-    line: "Pour Gdunan, architecte d'intérieur à Nice, j'avais dessiné le monogramme, le site internet et une carte de visite gaufrée.",
+    line: "Gdunan, architecte d'intérieur à Nice, travaillait la matière et le geste : son image devait leur laisser la place. J'avais dessiné un monogramme réduit à l'essentiel, imprimé en relief sans encre sur sa carte, et le site qui montrait son travail au plus près de la matière.",
     tags: ["web", "identite"],
     tone: "nb",
     img: {
@@ -149,7 +149,7 @@ export const projects = [
     cardHref: "/realisations/pressing-azur-eco",
     title: "Azur Eco",
     cat: "Logo · Mascotte",
-    line: "Création de logo pour un pressing à Nice : une mascotte inspirée des dessins animés des années 30 et une palette vert sauge.",
+    line: "Un pressing de quartier, on le choisit parce qu'on s'en souvient. Pour Azur Eco, à Nice, j'ai créé une mascotte inspirée des dessins animés des années 30, chapeau et nœud papillon, et des lettres dessinées pour elle : un visage qu'on retrouve sur chaque étiquette.",
     tags: ["identite"],
     tone: "creme",
     img: {
@@ -184,7 +184,7 @@ export const projects = [
     cardHref: "/realisations/tournoi-judo-monaco",
     title: "TijM",
     cat: "Affiche & édition",
-    line: "L'affiche du Tournoi International de Judo de Monaco 2017, de l'abribus au Stade Louis II, et le magazine officiel.",
+    line: "Un tournoi international se voit aussi dans la rue. Pour le Tournoi International de Judo de Monaco, j'ai conçu une affiche lisible de loin, de l'abribus au Stade Louis II, puis le magazine officiel, pour que le public reconnaisse l'événement partout où il le croise.",
     tags: ["edition"],
     tone: "bleu",
     img: {
@@ -219,7 +219,7 @@ export const projects = [
     cardHref: "/realisations/elo-ab",
     title: "Elo Ab",
     cat: "Refonte · Couture",
-    line: "Refonte du logo d'une couturière : des lettres tout en rondeurs, l'aiguille et le fil glissés dedans, jusqu'au ruban griffé.",
+    line: "Elo avait déjà un logo, mais rien n'y disait qu'elle était couturière. Je l'ai redessiné tout en rondeurs, l'aiguille et le fil glissés dans les lettres, jusqu'au ruban griffé cousu sur ses créations : son métier se lit d'un coup d'œil.",
     tags: ["identite"],
     tone: "creme",
     img: {
@@ -252,7 +252,7 @@ export const projects = [
     cardHref: "/realisations/ewa-flr",
     title: "Ewa FLR",
     cat: "Identité de marque",
-    line: "L'identité visuelle d'une cheffe : un logotype vertical, une seule couleur, le bleu béton, et une charte qui va jusqu'au tablier.",
+    line: "Une cheffe se fait connaître par sa cuisine : son image ne doit pas lui voler la vedette. Pour Ewa, j'ai dessiné un logotype vertical tout en finesse et choisi une seule couleur, le bleu béton, qui laisse les produits au premier plan, du menu jusqu'au tablier.",
     tags: ["identite"],
     tone: "nb",
     img: {
@@ -287,7 +287,7 @@ export const projects = [
     cardHref: "/realisations/atelier",
     title: "Atelier",
     cat: "Projet du studio · Outil pour designers",
-    line: "L'outil que j'ai conçu et codé pour les graphistes : couleurs, typographie, logos et culture visuelle au même endroit.",
+    line: "En cours, mes élèves ouvrent vingt onglets pour une seule question : une police, un contraste, un format. J'ai conçu et codé Atelier pour réunir les réponses au même endroit, culture visuelle, bases du design et outils du quotidien, un repère à garder une fois en poste.",
     tags: ["web"],
     tone: "bleu",
     img: {
@@ -322,7 +322,7 @@ export const projects = [
     group: "labo",
     title: "Atelier Chaux",
     cat: "Concept · Site et back-office",
-    line: "Le concept d'un site pour un studio d'architecture intérieure, avec un espace privé pour publier ses projets.",
+    line: "Un studio d'architecture intérieure veut montrer ses chantiers sans appeler un développeur à chaque ajout. Pour Atelier Chaux, studio imaginé pour l'exercice, j'ai dessiné un site éditorial et codé l'espace privé où il publie et retire ses projets lui-même.",
     tags: ["web"],
     tone: "bleu",
     img: {
@@ -364,7 +364,7 @@ export const projects = [
     group: "labo",
     title: "Nina Carducci",
     cat: "Projet de formation · SEO",
-    line: "Exercice de formation : rendre le site d'une photographe plus léger, mieux référencé et accessible à tous.",
+    line: "Le site d'une photographe à Bordeaux était lent et mal référencé. Dans cet exercice de formation, j'ai allégé ses images de 98 % sans toucher au design, puis je l'ai rendu plus facile à trouver sur Google et accessible à tous.",
     tags: ["web"],
     tone: "nb",
     img: {
@@ -405,7 +405,7 @@ export const projects = [
     group: "labo",
     title: "Murmure",
     cat: "Application web · React",
-    line: "Une application web qui pose une question anonyme par jour, que j'ai conçue et développée seul.",
+    line: "Les réseaux sociaux mettent la personne au centre, pas le sujet. Murmure fait l'inverse : une question par jour, la même pour tous, des réponses anonymes, sans compte ni « like ». Je l'ai conçue et développée seul, de l'interface à la base de données.",
     tags: ["web"],
     tone: "creme",
     img: {
