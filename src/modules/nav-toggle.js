@@ -16,11 +16,6 @@ function initNav() {
   nav.querySelectorAll(".nav__link").forEach((a) => {
     const url = new URL(a.href);
     const target = url.pathname.replace(/\/$/, "") || "/";
-    // « Projets » (section de l'accueil) reste allumé sur les études de cas
-    if (url.hash === "#projets" && here.startsWith("/realisations")) {
-      a.setAttribute("aria-current", "true");
-      return;
-    }
     if (target === "/" || url.hash) return;
     if (target === here) a.setAttribute("aria-current", "page");
     else if (target === section) a.setAttribute("aria-current", "true");
