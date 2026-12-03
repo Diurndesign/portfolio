@@ -97,35 +97,126 @@
 }
 
 // --- Section Labo : projets personnels et de formation -------
-// Placée après les projets clients et annoncée par son propre titre : les
-// projets d'école et les projets perso restent visibles, sans se mêler aux
+// Après les projets clients, replié par défaut (<details>) : les projets
+// d'école et les projets perso restent accessibles, sans se mêler aux
 // réalisations pour des clients.
 .projets__labo {
-  margin-top: clamp(3.5rem, 9vh, 6rem);
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  border-top: 1px solid rgba(var(--c-ink), 0.18);
+
+  &[open] .projets__labo-toggle {
+    margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+  }
+
+  &[open] .projets__labo-toggle::after {
+    content: "−";
+  }
 }
 
-.projets__labo-head {
-  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+.projets__labo-toggle {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding: 1.25rem 0 0;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "+";
+    margin-left: auto;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: $color-ink;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-ink;
+    outline-offset: 4px;
+  }
 }
 
 .projets__labo-title {
   font-family: $font-display;
   font-weight: 500;
-  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
   line-height: 1.1;
   color: $color-ink;
 }
 
-// Sous-titre sur sa propre ligne, au style des filtres (petites capitales)
+// Sous-titre au style des filtres (petites capitales)
 .projets__labo-sub {
-  display: block;
-  margin-top: 0.6rem;
   font-family: $font-body;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(var(--c-ink), 0.7);
+}
+
+// --- Services : les deux métiers du studio, chacun vers sa page ---
+.services-band {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: clamp(3.5rem, 9vh, 6rem);
+  padding-top: clamp(2.5rem, 6vh, 4rem);
+  border-top: 1px solid rgba(var(--c-ink), 0.18);
+
+  @include until($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.services-band__title {
+  margin: 0;
+}
+
+.services-band__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 0.35rem;
+  color: $color-ink;
+
+  &:focus-visible {
+    outline: 2px solid $color-ink;
+    outline-offset: 6px;
+  }
+}
+
+.services-band__name {
+  // de la place pour la capitale ornée, qui déborde à gauche
+  padding-left: 0.2em;
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.1;
+}
+
+.services-band__text {
+  max-width: 38ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(var(--c-ink), 0.78);
+}
+
+.services-band__more {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--c-ink), 0.35);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color $transition;
+}
+
+.services-band__item:hover .services-band__more,
+.services-band__item:focus-visible .services-band__more {
+  text-decoration-color: currentColor;
 }
 
 // Apparition en cascade des cartes de la grille enrichie (React) : rejouée
@@ -327,11 +418,58 @@
     }
   }
 
+  // Une tuile = l'image puis le liseré : les deux tuiles d'une même
+  // rangée gardent la même hauteur, même si leurs phrases diffèrent.
+  .projets__grid > .card {
+    display: flex;
+  }
+
+  .card__btn {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card__media {
+    flex: none;
+  }
+
+  // Liseré sous l'image : la phrase du projet, sur un fond uni du ton de
+  // la tuile, pour rester lisible quelle que soit la photo.
+  .card__line {
+    flex: 1;
+    display: block;
+    padding: 0.95rem 1.5rem 1.05rem;
+    background: var(--strip);
+    border-top: 1px solid var(--strip-edge);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+
+    @include until($bp-sm) {
+      padding: 0.7rem 0.75rem 0.8rem;
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+  }
+
+  // Tuile pleine largeur sur mobile : la phrase garde une taille confortable
+  .projets__grid > .card:nth-child(3n + 1) .card__line,
+  .projets__grid > .card:nth-child(3n + 2):last-child .card__line {
+    @include until($bp-sm) {
+      padding: 0.85rem 1.25rem 0.95rem;
+      font-size: 0.85rem;
+    }
+  }
+
   // --- Tons des tuiles : voile, texte et pastille ---
   // --shade : couleur du voile sous la légende (triplet RVB)
   // --veil-k : intensité du voile (plus forte sur crème, texte encre)
   .card {
     --shade: 5, 6, 58;
+    --strip: #{$color-blue-deep};
+    --strip-edge: rgba(255, 255, 255, 0.14);
     --veil-k: 1;
     --ink: #{$white};
     --ink-soft: rgba(255, 255, 255, 0.85);
@@ -341,11 +479,14 @@
 
   .card--nb {
     --shade: 0, 0, 0;
+    --strip: #0c0c0d;
     --pill-ink: #111;
   }
 
   .card--creme {
     --shade: 244, 240, 232;
+    --strip: #f4f0e8;
+    --strip-edge: #{rgba(var(--c-ink), 0.12)};
     --veil-k: 1.35;
     --ink: #{$color-ink};
     --ink-soft: #{rgba(var(--c-ink), 0.78)};

@@ -8,11 +8,12 @@
 // d'événements dans modal.js) fonctionnent sans y toucher.
 //
 // Deux listes : les projets clients d'abord, puis la section « Labo »
-// (projets personnels et de formation, group: "labo" dans les données).
-// Les filtres s'appliquent aux deux ; la section Labo disparaît si aucun
-// de ses projets ne correspond au filtre choisi.
+// (projets personnels et de formation, group: "labo" dans les données),
+// repliée par défaut. Les filtres s'appliquent aux deux ; la section Labo
+// disparaît si aucun de ses projets ne correspond au filtre choisi.
+// Sous chaque image, un liseré porte la phrase du projet (champ « line »).
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { filters, projects } from "./projects.data.js";
 
 function Card({ project }) {
@@ -28,7 +29,6 @@ function Card({ project }) {
       <span className="card__overlay">
         <span className="card__cat">{project.cat}</span>
         <span className="card__title">{project.title}</span>
-        {project.desc && <span className="card__desc">{project.desc}</span>}
         <span className="card__cta" aria-hidden="true">
           Découvrir
         </span>
@@ -36,12 +36,16 @@ function Card({ project }) {
     </span>
   );
 
+  // Liseré sous l'image : la phrase du projet, lisible sur un fond uni
+  const line = project.line && <span className="card__line">{project.line}</span>;
+
   // Carte-lien vers une autre page (ex. étude de cas) : prioritaire sur la
   // modale, pour que la carte de l'accueil mène à /realisations/<slug>.
   if (project.cardHref) {
     return (
       <a className="card__btn" href={project.cardHref}>
         {media}
+        {line}
       </a>
     );
   }
@@ -58,6 +62,7 @@ function Card({ project }) {
         aria-label={project.ariaLabel}
       >
         {media}
+        {line}
       </a>
     );
   }
@@ -70,6 +75,7 @@ function Card({ project }) {
       aria-haspopup="dialog"
     >
       {media}
+      {line}
     </button>
   );
 }
@@ -94,6 +100,14 @@ function Grid({ items, offset = 0 }) {
 
 export default function Projects() {
   const [active, setActive] = useState("all");
+  const laboRef = useRef(null);
+
+  // Arrivée par /#labo : le Labo s'ouvre et la page s'y place
+  useEffect(() => {
+    if (window.location.hash !== "#labo" || !laboRef.current) return;
+    laboRef.current.open = true;
+    laboRef.current.scrollIntoView();
+  }, []);
 
   const visible = useMemo(
     () =>
@@ -138,15 +152,17 @@ export default function Projects() {
           l'animation d'apparition en cascade des cartes. */}
       <Grid key={"clients-" + active} items={clients} />
 
+      {/* Labo : replié par défaut pour garder l'accueil centré sur les
+          projets clients. Il s'ouvre au clic, ou tout seul quand on arrive
+          par le lien /#labo (page Réalisations). */}
       {labo.length > 0 && (
-        <section className="projets__labo" id="labo" aria-labelledby="labo-title">
-          <header className="projets__labo-head">
-            <h3 className="projets__labo-title" id="labo-title">
-              Labo <span className="projets__labo-sub">— projets personnels et de formation</span>
-            </h3>
-          </header>
-          <Grid key={"labo-" + active} items={labo} offset={clients.length} />
-        </section>
+        <details className="projets__labo" id="labo" ref={laboRef}>
+          <summary className="projets__labo-toggle">
+            <span className="projets__labo-title" id="labo-title">Labo</span>
+            <span className="projets__labo-sub">Projets personnels et de formation</span>
+          </summary>
+          <Grid key={"labo-" + active} items={labo} offset={0} />
+        </details>
       )}
     </>
   );

@@ -35,6 +35,7 @@ export const projects = [
     cardHref: "/realisations/duova",
     title: "Duova",
     cat: "Projet du studio · Marque et logiciel",
+    line: "Le nom, l'identité, l'interface et le code d'un logiciel pour les studios créatifs.",
     tags: ["web", "identite"],
     tone: "bleu",
     img: {
@@ -70,6 +71,7 @@ export const projects = [
     cardHref: "/realisations/beauty-corner",
     title: "Beauty Corner",
     cat: "Site internet",
+    line: "Institut de beauté à Nice : un site livré en 2 semaines, avec la réservation en ligne.",
     tags: ["web"],
     tone: "bleu",
     img: {
@@ -104,6 +106,7 @@ export const projects = [
     cardHref: "/realisations/gdunan",
     title: "Gdunan",
     cat: "Identité · Site web",
+    line: "Architecte d'intérieur à Nice : monogramme, site internet et carte gaufrée.",
     tags: ["web", "identite"],
     tone: "nb",
     img: {
@@ -138,6 +141,7 @@ export const projects = [
     cardHref: "/realisations/pressing-azur-eco",
     title: "Azur Eco",
     cat: "Logo · Mascotte",
+    line: "Pressing à Nice : une mascotte rétro des années 30 et une palette sauge.",
     tags: ["identite"],
     tone: "creme",
     img: {
@@ -172,6 +176,7 @@ export const projects = [
     cardHref: "/realisations/tournoi-judo-monaco",
     title: "TijM",
     cat: "Affiche & édition",
+    line: "Tournoi International de Judo de Monaco, 2017 : l'affiche et le magazine officiel.",
     tags: ["edition"],
     tone: "bleu",
     img: {
@@ -206,6 +211,7 @@ export const projects = [
     cardHref: "/realisations/elo-ab",
     title: "Elo Ab",
     cat: "Refonte · Couture",
+    line: "Couturière : un logo tout en rondeurs, l'aiguille et le fil dans les lettres.",
     tags: ["identite"],
     tone: "creme",
     img: {
@@ -238,6 +244,7 @@ export const projects = [
     cardHref: "/realisations/ewa-flr",
     title: "Ewa FLR",
     cat: "Identité de marque",
+    line: "Cheffe : un logotype vertical, une seule couleur, une charte jusqu'au tablier.",
     tags: ["identite"],
     tone: "nb",
     img: {
@@ -272,6 +279,7 @@ export const projects = [
     cardHref: "/realisations/atelier",
     title: "Atelier",
     cat: "Projet du studio · Outil pour designers",
+    line: "La boîte à outils du graphiste : couleurs, typographie, logos, conçue et codée.",
     tags: ["web"],
     tone: "bleu",
     img: {
@@ -306,6 +314,7 @@ export const projects = [
     group: "labo",
     title: "Atelier Chaux",
     cat: "Concept · Site et back-office",
+    line: "Concept de site pour un studio d'architecture intérieure, avec son back-office.",
     tags: ["web"],
     tone: "bleu",
     img: {
@@ -347,6 +356,7 @@ export const projects = [
     group: "labo",
     title: "Nina Carducci",
     cat: "Projet de formation · SEO",
+    line: "Projet de formation : référencement, performance et accessibilité.",
     tags: ["web"],
     tone: "nb",
     img: {
@@ -385,9 +395,9 @@ export const projects = [
     id: "murmure",
     kind: "modal",
     group: "labo",
-    desc: "Une question anonyme par jour, conçue et développée seul.",
     title: "Murmure",
     cat: "Application web · React",
+    line: "Une question anonyme par jour, conçue et développée seul.",
     tags: ["web"],
     tone: "creme",
     img: {
