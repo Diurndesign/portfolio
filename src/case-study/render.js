@@ -6,6 +6,8 @@
 // fragments partagés sont inclus via <!--#include partials/...--> (résolus
 // par le plugin html-partials de Vite, en dev comme au build).
 
+import { projects } from "../projects/projects.data.js";
+
 const SITE = "https://www.diurnstudio.fr";
 const INDEX_URL = `${SITE}/realisations`;
 
@@ -489,39 +491,38 @@ ${items}
 `;
 }
 
-function renderOthers(entry, allEntries) {
-  // Les deux études suivantes dans la liste (en boucle) : chaque page renvoie
-  // vers des études différentes, au lieu de toutes pointer vers les premières.
-  const list = allEntries || [];
-  const i = list.findIndex((e) => e.slug === entry.slug);
-  const others = [1, 2]
-    .map((k) => list[(i + k) % list.length])
-    .filter((e, idx, arr) => e && e.slug !== entry.slug && arr.indexOf(e) === idx);
+// « Autres projets » : la même grille que sur l'accueil (image, nom, ligne
+// racontée), avec tous les projets clients sauf celui de la page.
+const nbsp = (t) => String(t || "").replace(/ ([:;?!])/g, "&nbsp;$1");
 
-  if (!others.length) {
-    return `        <section class="landing__section case-study__others">
-          <h2>Autres réalisations</h2>
-          <p class="landing__work-more"><a href="/realisations">Voir toutes les réalisations</a></p>
-        </section>`;
-  }
+function renderOthers(entry) {
+  const href = `/realisations/${entry.slug}`;
+  const others = projects.filter((pr) => pr.group !== "labo" && pr.cardHref && pr.cardHref !== href);
 
   const cards = others
-    .map(
-      (o) => `            <a class="guide-card" href="/realisations/${o.slug}">
-              <span class="guide-card__kicker">Étude de cas</span>
-              <h3 class="guide-card__title">${o.breadcrumb}</h3>
-              <p class="guide-card__desc">${o.intro}</p>
-              <span class="guide-card__more">Voir l'étude de cas</span>
-            </a>`
-    )
+    .map((pr) => {
+      const media = pr.video
+        ? `<video src="${pr.video.src}" poster="${pr.video.poster}" width="${pr.video.width}" height="${pr.video.height}" muted loop playsinline preload="none" data-autoplay aria-label="${pr.img.alt}"></video>`
+        : `<img src="${pr.img.src}" alt="${pr.img.alt}" loading="lazy" decoding="async" width="${pr.img.width}" height="${pr.img.height}" />`;
+      return `            <li class="card card--${pr.tone || "bleu"}">
+              <a class="card__btn" href="${pr.cardHref}">
+                <span class="card__media">${media}</span>
+                <span class="card__caption">
+                  <span class="card__title">${pr.title}</span>
+                  <span class="card__line">${nbsp(pr.line)}</span>
+                </span>
+              </a>
+            </li>`;
+    })
     .join("\n");
 
-  return `        <section class="landing__section case-study__others">
-          <h2>Autres réalisations</h2>
-          <div class="guide-grid">
+  return `        <section class="landing__section case-study__others cs-others" aria-labelledby="autres-projets">
+          <div class="projets">
+            <h2 id="autres-projets" class="cs-others__title">Autres projets</h2>
+            <ul class="projets__grid" role="list">
 ${cards}
+            </ul>
           </div>
-          <p class="landing__work-more"><a href="/realisations">Voir toutes les réalisations</a></p>
         </section>`;
 }
 
@@ -644,7 +645,7 @@ ${renderRelated(entry)}
           </p>
         </section>
 
-${renderOthers(entry, allEntries)}
+${renderOthers(entry)}
 
         <div class="case-study__fade" aria-hidden="true"></div>
       </article>
