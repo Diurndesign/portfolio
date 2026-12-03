@@ -7,7 +7,7 @@
 // thème puisse les changer en direct. Valeurs dans base/_theme.scss.
 $color-blue: rgb(var(--c-blue)); // bleu roi du fond
 // Couleur du texte sur le fond principal (blanc en thème bleu, noir en
-// thème orange) ; $white reste blanc dans tous les thèmes (texte sur photo).
+// thème) ; $white reste blanc dans tous les thèmes (texte sur photo).
 $color-white: rgb(var(--c-fg));
 $white: #ffffff;
 $color-black: #000000;

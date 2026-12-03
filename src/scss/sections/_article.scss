@@ -4,7 +4,7 @@
 // En-tête dans la couleur principale, puis corps de lecture sur fond clair :
 // sommaire collant, sections numérotées, encadrés, images légendées,
 // citations, appel à l'action et auteur. Les couleurs suivent le thème
-// (bleu ou orange) via les variables de base/_theme.scss.
+// (le bleu de la marque) via les variables de base/_theme.scss.
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -207,13 +207,6 @@ $article-max: 1180px;
       color: $white;
     }
 
-    [data-theme="orange"] & {
-      color: rgba(24, 24, 26, 0.92);
-
-      &::before {
-        color: #18181a;
-      }
-    }
   }
 }
 
@@ -396,9 +389,6 @@ $article-max: 1180px;
       font-size: 0.78rem;
       font-weight: 700;
 
-      [data-theme="orange"] & {
-        color: #18181a;
-      }
     }
   }
 
@@ -408,9 +398,6 @@ $article-max: 1180px;
     color: $color-white;
     font-size: 1rem;
 
-    [data-theme="orange"] & {
-      color: $color-white;
-    }
   }
 
   &--dot li::before {
@@ -849,14 +836,6 @@ $article-max: 1180px;
     outline-color: rgb(var(--c-blue));
   }
 
-  [data-theme="orange"] & {
-    color: #18181a;
-
-    &:hover,
-    &:focus-visible {
-      color: $white;
-    }
-  }
 }
 
 // Formulaire et FAQ de contact : bloc pleine largeur en fin de page
@@ -868,14 +847,9 @@ $article-max: 1180px;
   }
 }
 
-// Photo bleue (ruelle du Vieux-Nice) : passée à l'orange avec le thème
-[data-theme="orange"] .article-cover--tint img {
-  filter: hue-rotate(138deg) saturate(1.1) brightness(1.2);
-}
-
 // --- Actions en haut de page (sous le chapeau) -------------------
 // Sur la couleur principale : bouton plein dans la couleur du texte
-// (blanc en bleu, charbon en orange), bouton secondaire en contour.
+// (blanc sur le bleu), bouton secondaire en contour.
 .article-hero__actions {
   display: flex;
   flex-wrap: wrap;
