@@ -636,6 +636,9 @@ export const caseStudies = [
         paragraphs: [
           "Alexandra garde son outil de réservation habituel. Le site y envoie directement, sans étape en plus pour la cliente.",
         ],
+        images: [
+          { src: "/img/projets/bcorner-reservation.webp", alt: "Le site The Beauty Corner sur téléphone : l'accueil avec le bouton Prendre rendez-vous et la page contact qui renvoie vers Planity", width: 2000, height: 1500 },
+        ],
       },
       {
         type: "chapter",
@@ -645,6 +648,9 @@ export const caseStudies = [
         paragraphs: [
           "Les avis de ses clientes sont affichés sur le site, là où une nouvelle cliente hésite encore.",
         ],
+        images: [
+          { src: "/img/projets/bcorner-avis.webp", alt: "La section des avis clients du site The Beauty Corner, sur ordinateur et sur téléphone : note 5,0 sur Google et Planity", width: 2000, height: 1500 },
+        ],
       },
       {
         type: "chapter",
@@ -652,6 +658,9 @@ export const caseStudies = [
         label: "L'administration",
         heading: "Un espace d'administration sur Supabase.",
         paragraphs: ["Elle ajoute et change ses photos elle-même, sans passer par un développeur."],
+        images: [
+          { src: "/img/projets/bcorner-admin.webp", alt: "L'espace d'administration du site sur téléphone : lien de réservation, photos et textes modifiables par Alexandra", width: 2000, height: 1500 },
+        ],
       },
       {
         type: "quote",
@@ -1084,6 +1093,9 @@ export const caseStudies = [
           "Un personnage-boîte avec chapeau et nœud papillon, aux bras et jambes en tuyau souple, inspiré des dessins animés des années 30. Il donne au pressing un visage et un caractère.",
           "<span class=\"cs-inspired\">Ce qui m'a inspiré</span>Les mascottes des années 30, et Cuphead. C'est un style qui traverse le temps et se reconnaît tout de suite. Il rend une chose banale plus ludique.",
         ],
+        images: [
+          { src: "/img/projets/az-mascotte-poster.webp", video: "/img/projets/az-mascotte.mp4", alt: "La mascotte du Pressing Azur Eco qui sautille en soulevant son chapeau, dans le style des dessins animés des années 30", width: 1600, height: 1200 },
+        ],
       },
       {
         type: "chapter",
@@ -1110,6 +1122,9 @@ export const caseStudies = [
         heading: "Une palette sauge, bleu nuit et crème.",
         paragraphs: [
           "Des couleurs douces et un peu vintage, qui évoquent le propre et le soin du linge sans tomber dans le bleu clinique habituel.",
+        ],
+        images: [
+          { src: "/img/projets/az-palette.webp", alt: "La palette du Pressing Azur Eco : sauge #85BDA6, bleu nuit #114057 et crème #F9F4E8", width: 1600, height: 1200 },
         ],
       },
       {

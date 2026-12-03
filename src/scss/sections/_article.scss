@@ -1029,3 +1029,209 @@ main .gtr-figure .gtr-figure-caption {
 .gtr-cta-arrow {
   display: none;
 }
+
+// ============================================================
+//  PAGE SERVICES — un service par rangée, comme chez Bruno :
+//  le nom à gauche, ce que je fais et les images au milieu,
+//  la promesse et le texte à droite.
+// ============================================================
+.svc-wrap {
+  max-width: calc(1440px + 2 * #{$sidebar-width});
+  margin: 0 auto;
+  padding: clamp(3rem, 8vh, 5rem) $sidebar-width 0;
+
+  @include until($bp-md) {
+    padding: 0 1.25rem;
+  }
+}
+
+.svc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  &__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.6fr);
+    grid-template-areas:
+      "head list text"
+      "head media text";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(1.5rem, 3vw, 3.5rem);
+    row-gap: 1.75rem;
+    padding: clamp(2.5rem, 6vh, 4rem) 0;
+    border-top: 1px solid rgba(var(--c-fg), 0.18);
+    scroll-margin-top: 6rem;
+
+    &:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    @include until($bp-lg) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "head" "media" "text" "list";
+      grid-template-rows: auto;
+      row-gap: 1.5rem;
+    }
+  }
+
+  &__head {
+    grid-area: head;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__num {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: $color-text-muted;
+  }
+
+  &__name {
+    margin: 0;
+    font-family: $font-display;
+    font-weight: 500;
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    line-height: 1.05;
+    color: $color-white;
+  }
+
+  &__list {
+    grid-area: list;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: $color-text-soft;
+
+    a {
+      color: $color-white;
+      text-decoration: underline;
+      text-decoration-color: rgba(var(--c-fg), 0.35);
+      text-underline-offset: 0.2em;
+      transition: text-decoration-color $transition;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration-color: currentColor;
+      }
+    }
+
+    @include until($bp-lg) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.1rem;
+    }
+  }
+
+  // Images entières, jamais recadrées ni agrandies : hauteur fixe,
+  // largeur naturelle (les fichiers font tous plus de 500 px de haut).
+  &__media {
+    grid-area: media;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem;
+
+    // Téléphone : les images défilent sur une ligne, à la même hauteur
+    @include until($bp-md) {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin-right: -1.25rem;
+      padding-right: 1.25rem;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      .svc__fig {
+        scroll-snap-align: start;
+      }
+    }
+  }
+
+  &__fig {
+    position: relative;
+    margin: 0;
+    flex: none;
+    max-width: 100%;
+    --h: clamp(8.5rem, 13vw, 12.5rem);
+
+    &:nth-child(2) {
+      --h: clamp(6.5rem, 9.5vw, 9rem);
+    }
+
+    &:nth-child(3) {
+      --h: clamp(7.5rem, 11vw, 10.5rem);
+    }
+
+    img,
+    video {
+      display: block;
+      height: var(--h);
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    @include until($bp-md) {
+      --h: 11rem;
+
+      &:nth-child(n) {
+        --h: 11rem;
+      }
+    }
+  }
+
+  & &__toggle {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    min-height: 30px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.7rem;
+  }
+
+  &__text {
+    grid-area: text;
+
+    p {
+      margin: 0.9rem 0 0;
+      max-width: 46ch;
+      font-size: clamp(1rem, 1.2vw, 1.08rem);
+      line-height: 1.7;
+      color: $color-text-soft;
+    }
+  }
+
+  &__tag {
+    margin: 0;
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: $color-white;
+  }
+
+  &__more {
+    margin: 0 0 clamp(3rem, 8vh, 5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(var(--c-fg), 0.18);
+    font-size: 0.95rem;
+    color: $color-text-soft;
+
+    a {
+      color: $color-white;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+}
