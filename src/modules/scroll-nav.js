@@ -129,7 +129,7 @@ function over(top, base) {
   return [0, 1, 2].map((i) => top[i] * a + base[i] * (1 - a)).concat(1);
 }
 
-function backgroundAt(x, y, fades) {
+function backgroundAt(x, y, fades, noPhotos = false) {
   const layers = [];
   const hit = document.elementsFromPoint(x, y).find((el) => !el.closest(UI));
   // Raccords dégradés posés par-dessus les sections (sans pointeur)
@@ -138,6 +138,8 @@ function backgroundAt(x, y, fades) {
     if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) layers.push(...layersOf(f, x, y));
   });
   for (let el = hit; el && el !== document.documentElement; el = el.parentElement) {
+    // fond de l'en-tête : couleur de la section, pas celle d'une photo
+    if (noPhotos && el.tagName === "IMG") continue;
     const l = layersOf(el, x, y);
     layers.push(...l);
     if (l.length && l[l.length - 1][3] >= 0.99) break;
@@ -185,18 +187,27 @@ function initScrollNav() {
     queued = false;
     const ink = parseColor(`rgb(${getComputedStyle(document.documentElement).getPropertyValue("--c-ink")})`);
     const open = nav.classList.contains("is-open");
-    // L'en-tête glisse hors de l'écran quand on descend : on lit le fond à
-    // l'endroit où ses éléments seront une fois revenus (sa position de
-    // repos, collée en haut), pas là où l'animation les a laissés.
-    const lift = header ? header.getBoundingClientRect().top : 0;
+    // En-tête : transparent en haut de page, puis couleur de la section
+    // qu'il recouvre, pour que le menu ne se mêle pas au texte dessous
+    let headerBg = null;
+    if (header) {
+      if (window.scrollY > 8) {
+        // point fixe au milieu du bandeau, même pendant qu'il glisse
+        // (masqué ou en train de réapparaître) : sa position de repos
+        headerBg = backgroundAt(window.innerWidth / 2, header.offsetHeight / 2, fades, true);
+        header.style.setProperty("--nav-bg", `rgb(${headerBg.slice(0, 3).map(Math.round).join(", ")})`);
+      } else {
+        header.style.removeProperty("--nav-bg");
+      }
+    }
     items.forEach((el) => {
       const r = el.getBoundingClientRect();
       if (open || !r.width || !r.height) {
         el.classList.remove("is-on-light", "is-on-dark");
         return;
       }
-      const dy = header && header.contains(el) ? lift : 0;
-      const bg = backgroundAt(r.left + r.width / 2, r.top - dy + r.height / 2, fades);
+      const bg =
+        headerBg && header.contains(el) ? headerBg : backgroundAt(r.left + r.width / 2, r.top + r.height / 2, fades);
       const light = ink && contrast(ink, bg) > contrast(WHITE, bg);
       el.classList.toggle("is-on-light", light);
       el.classList.toggle("is-on-dark", !light);

@@ -1,15 +1,16 @@
 // ============================================================
-//  NAVBAR — logo centré, barre de liens en « liquid glass » dessous
+//  NAVBAR — logo centré, menu horizontal dessous
 // ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .nav {
-  // --- En-tête : logo centré, menu dessous -----------------
-  // Fixé en haut de l'écran et transparent : seule la barre de liens
-  // est en verre (« liquid glass », plus bas). Il s'efface quand on
-  // descend et revient dès qu'on remonte (classe html.nav-hidden,
-  // posée par modules/scroll-hide.js).
+  // --- En-tête : logo centré, menu horizontal dessous ------
+  // Fixé en haut de l'écran. Transparent en haut de page ; une fois la
+  // page défilée, il prend la couleur de la section qu'il recouvre
+  // (--nav-bg, calculé par modules/scroll-nav.js) pour rester lisible.
+  // Il s'efface quand on descend et revient dès qu'on remonte
+  // (classe html.nav-hidden, posée par modules/scroll-hide.js).
   &__top {
     position: fixed;
     top: 0;
@@ -19,85 +20,29 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.35rem;
-    padding: $nav-pad-top 1rem 0.5rem;
+    gap: 0.15rem;
+    padding: $nav-pad-top 1rem 0.1rem;
+    background-color: var(--nav-bg, transparent);
     // le bandeau ne bloque pas les clics, seuls le logo et les liens
     pointer-events: none;
-    transition: translate 0.35s $ease;
+    transition: translate 0.35s $ease, background-color 0.25s linear;
 
     > * {
       pointer-events: auto;
     }
   }
 
-  // --- Barre de liens en « liquid glass » ------------------
-  // Une pilule de verre épais : la page dessous est floutée et un peu
-  // saturée, ses bords la déforment comme une lentille (filtre SVG
-  // #liquid-glass, déclaré dans le menu ; Chrome et Edge seulement, les
-  // autres navigateurs gardent le flou), un reflet clair suit le bord et
-  // une ombre douce la détache de la page.
   &__menu {
-    position: relative;
-    isolation: isolate;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 0.15rem;
+    column-gap: clamp(1.25rem, 3vw, 2.75rem);
     margin: 0;
-    padding: 0.3rem;
+    padding: 0;
     list-style: none;
-    border-radius: 999px;
-    // sans flou disponible : voile plus couvrant pour rester lisible
-    background: rgba(255, 255, 255, 0.55);
-    box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.65),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.18),
-      inset 0 0 14px rgba(255, 255, 255, 0.14),
-      0 10px 28px -10px rgba(0, 0, 0, 0.28),
-      0 2px 6px -2px rgba(0, 0, 0, 0.12);
-
-    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      background: rgba(255, 255, 255, 0.16);
-      -webkit-backdrop-filter: blur(10px) saturate(1.8) brightness(1.06);
-      backdrop-filter: blur(10px) saturate(1.8) brightness(1.06);
-    }
-
-    // Réfraction des bords (lentille) : couche à part, ignorée sans risque
-    // par les navigateurs qui ne lisent pas un filtre SVG en arrière-plan
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      border-radius: inherit;
-      -webkit-backdrop-filter: url(#liquid-glass);
-      backdrop-filter: url(#liquid-glass);
-      pointer-events: none;
-    }
-
-    // Reflet : liseré clair plus marqué en haut à gauche et en bas à droite
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.85),
-        rgba(255, 255, 255, 0.12) 35%,
-        rgba(255, 255, 255, 0.06) 65%,
-        rgba(255, 255, 255, 0.55)
-      );
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-      pointer-events: none;
-    }
 
     @include until($bp-md) {
-      padding: 0.2rem;
-      gap: 0;
+      column-gap: clamp(0.55rem, 2.6vw, 1rem);
     }
   }
 
@@ -108,49 +53,47 @@
     align-items: center;
     // zone de clic d'au moins 44 px de haut (tactile)
     min-height: 44px;
-    padding: 0 1.15em 0 1.33em;
-    border-radius: 999px;
+    padding: 0 0.1em 0 0.18em;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: $color-text-soft;
     white-space: nowrap;
-    transition: color $transition, background-color $transition, box-shadow $transition;
+    transition: color $transition;
 
     @include until($bp-md) {
-      min-height: 40px;
-      padding: 0 0.62em 0 0.7em;
-      font-size: 0.62rem;
-      letter-spacing: 0.06em;
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
     }
 
-    // petits téléphones (360 px) : la barre tient encore sur une ligne
+    // petits téléphones (360 px) : le menu tient encore sur une ligne
     @media (max-width: 380px) {
-      padding: 0 0.5em 0 0.55em;
-      font-size: 0.58rem;
-      letter-spacing: 0.04em;
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
     }
 
-    // Survol : une goutte de verre plus claire sous le mot
+    // Petit trait animé au survol, sous le mot
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      width: 0;
+      height: 1px;
+      background: currentColor;
+      transform: translateX(-50%);
+      transition: width $transition;
+    }
+
     &:hover,
-    &:focus-visible {
-      color: rgb(var(--c-fg));
-      background-color: rgba(255, 255, 255, 0.16);
-    }
-
-    // Page en cours : la goutte reste posée, avec son reflet
+    &:focus-visible,
     &[aria-current] {
       color: rgb(var(--c-fg));
-      background-color: rgba(255, 255, 255, 0.24);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.6),
-        0 2px 8px -3px rgba(0, 0, 0, 0.2);
-    }
 
-    &:focus-visible {
-      outline: 2px solid rgb(var(--c-fg));
-      outline-offset: 2px;
+      &::after {
+        width: calc(100% - 0.28em);
+      }
     }
   }
 }
@@ -222,12 +165,4 @@
   .site-logo img {
     transition: none;
   }
-}
-
-// Le SVG qui porte le filtre ne prend aucune place
-.nav__filters {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
 }
