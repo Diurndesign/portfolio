@@ -1,11 +1,11 @@
 // ============================================================
-//  NAVBAR — logo centré, menu horizontal dessous
+//  NAVBAR — liens à gauche, logo au centre, Contact à droite
 // ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .nav {
-  // --- En-tête : logo centré, menu horizontal dessous ------
+  // --- En-tête : Projets, À propos | logo | Contact ----------
   // Fixé en haut de l'écran. Transparent en haut de page ; une fois la
   // page défilée, il prend la couleur de la section qu'il recouvre
   // (--nav-bg, calculé par modules/scroll-nav.js) pour rester lisible.
@@ -17,11 +17,20 @@
     left: 0;
     right: 0;
     z-index: 40;
-    display: flex;
-    flex-direction: column;
+    // trois colonnes : les deux côtés de même largeur, le logo pile au centre
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    gap: 0.15rem;
-    padding: $nav-pad-top 1rem 0.1rem;
+    column-gap: 0.75rem;
+    padding: $nav-pad-top clamp(1rem, 4vw, 4rem) 0.5rem;
+
+    > .nav__menu {
+      justify-self: start;
+    }
+
+    > .nav__link--cta {
+      justify-self: end;
+    }
     background-color: var(--nav-bg, transparent);
     // le bandeau ne bloque pas les clics, seuls le logo et les liens
     pointer-events: none;
@@ -34,7 +43,6 @@
   &__menu {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     column-gap: clamp(1.25rem, 3vw, 2.75rem);
     margin: 0;
     padding: 0;
@@ -93,6 +101,38 @@
       &::after {
         width: calc(100% - 0.28em);
       }
+    }
+  }
+
+  // --- Contact, mis en avant : une pastille pleine ----------
+  // Blanche sur fond foncé, encre sur fond clair (comme les autres liens,
+  // selon le fond lu par scroll-nav.js), texte de la couleur inverse.
+  &__link--cta {
+    padding: 0 1.35em 0 1.53em;
+    border-radius: 999px;
+    background: rgb(var(--c-fg));
+    color: rgb(var(--c-cta-ink, var(--c-blue)));
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+    transition: background-color $transition, color $transition, transform $transition;
+
+    &::after {
+      display: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: rgb(var(--c-cta-ink, var(--c-blue)));
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgb(var(--c-fg));
+      outline-offset: 3px;
+    }
+
+    @include until($bp-md) {
+      min-height: 40px;
+      padding: 0 1em 0 1.08em;
     }
   }
 }
@@ -196,12 +236,14 @@
 // liens, icônes, burger) : encre sur fond clair, blanc sur fond foncé.
 .nav .is-on-dark {
   --c-fg: 255, 255, 255;
+  --c-cta-ink: var(--c-blue);
   --a-muted: 0.65;
   --a-soft: 0.82;
 }
 
 .nav .is-on-light {
   --c-fg: var(--c-ink);
+  --c-cta-ink: var(--c-cream);
   --a-muted: 0.8;
   --a-soft: 1;
 }

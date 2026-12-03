@@ -16,11 +16,11 @@ html {
   // Hauteur de l'en-tête fixe (mesurée par modules/nav-toggle.js), qui
   // réserve sa place en haut des pages. Une ancre (#contact…) fait défiler
   // la page : l'en-tête s'efface alors, d'où une petite marge seulement.
-  --nav-h: 158px;
+  --nav-h: 118px;
   scroll-padding-top: 1.5rem;
 
   @media (max-width: 767px) {
-    --nav-h: 130px;
+    --nav-h: 92px;
   }
 }
 
