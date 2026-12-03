@@ -172,7 +172,7 @@ function initScrollNav() {
   const collect = () => {
     items = [
       ...document.querySelectorAll(
-        ".site-logo, .nav__link, .nav__social, .nav__theme .theme-switch"
+        ".site-logo, .nav__link"
       ),
     ];
     fades = [...document.querySelectorAll('[class*="__fade"], .hero__bg')].filter(
@@ -187,18 +187,14 @@ function initScrollNav() {
     queued = false;
     const ink = parseColor(`rgb(${getComputedStyle(document.documentElement).getPropertyValue("--c-ink")})`);
     const open = nav.classList.contains("is-open");
-    // En-tête : transparent en haut de page, puis couleur de la section
-    // qu'il recouvre, pour que le menu ne se mêle pas au texte dessous
+    // En-tête en verre dépoli : teinté de la couleur de la section qu'il
+    // recouvre (--nav-tint), pour que le menu reste lisible sur tout fond.
+    // Point fixe au milieu du bandeau, même pendant qu'il glisse (masqué
+    // ou en train de réapparaître) : sa position de repos.
     let headerBg = null;
     if (header) {
-      if (window.scrollY > 8) {
-        // point fixe au milieu du bandeau, même pendant qu'il glisse
-        // (masqué ou en train de réapparaître) : sa position de repos
-        headerBg = backgroundAt(window.innerWidth / 2, header.offsetHeight / 2, fades, true);
-        header.style.setProperty("--nav-bg", `rgb(${headerBg.slice(0, 3).map(Math.round).join(", ")})`);
-      } else {
-        header.style.removeProperty("--nav-bg");
-      }
+      headerBg = backgroundAt(window.innerWidth / 2, header.offsetHeight / 2, fades, true);
+      header.style.setProperty("--nav-tint", headerBg.slice(0, 3).map(Math.round).join(", "));
     }
     items.forEach((el) => {
       const r = el.getBoundingClientRect();

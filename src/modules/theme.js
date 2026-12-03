@@ -24,7 +24,7 @@ function initTheme() {
 
   // Interrupteur bleu / orange : une pastille de chaque couleur, un
   // anneau glisse sur celle du thème affiché. Posé dans la vague du bas
-  // d'écran (modules/dock.js) ; à défaut dans la barre latérale droite.
+  // d'écran (modules/dock.js) ; à défaut, flottant.
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "theme-switch";
@@ -33,15 +33,9 @@ function initTheme() {
     '<span class="theme-switch__dot theme-switch__dot--orange" aria-hidden="true"></span>' +
     '<span class="theme-switch__thumb" aria-hidden="true"></span>';
   const slot = document.querySelector("[data-theme-switch]");
-  const side = document.querySelector(".nav__side--right");
   if (slot) {
     btn.classList.add("theme-switch--row");
     slot.appendChild(btn);
-  } else if (side) {
-    const li = document.createElement("li");
-    li.className = "nav__theme";
-    li.appendChild(btn);
-    side.appendChild(li);
   } else {
     btn.classList.add("theme-switch--floating");
     document.body.appendChild(btn);

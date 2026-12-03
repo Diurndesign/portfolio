@@ -1,14 +1,14 @@
 // ============================================================
-//  NAVBAR — barres latérales verticales
+//  NAVBAR — en-tête en verre : logo centré, menu dessous
 // ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .nav {
   // --- En-tête : logo centré, menu horizontal dessous ------
-  // Fixé en haut de l'écran. Transparent en haut de page ; une fois la
-  // page défilée, il prend la couleur de la section qu'il recouvre
-  // (--nav-bg, calculé par modules/scroll-nav.js) pour rester lisible.
+  // Fixé en haut de l'écran, en verre dépoli : la page reste visible
+  // dessous, floutée, sous un voile de la couleur de la section qu'il
+  // recouvre (--nav-tint, « r, g, b » calculé par modules/scroll-nav.js).
   // Il s'efface quand on descend et revient dès qu'on remonte
   // (classe html.nav-hidden, posée par modules/scroll-hide.js).
   &__top {
@@ -22,10 +22,19 @@
     align-items: center;
     gap: 0.15rem;
     padding: $nav-pad-top 1rem 0.1rem;
-    background-color: var(--nav-bg, transparent);
+    // sans flou disponible, le voile est presque opaque pour rester lisible
+    background-color: rgba(var(--nav-tint, var(--c-blue)), 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35);
     // le bandeau ne bloque pas les clics, seuls le logo et les liens
     pointer-events: none;
     transition: translate 0.35s $ease, background-color 0.25s linear;
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      background-color: rgba(var(--nav-tint, var(--c-blue)), 0.72);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      backdrop-filter: blur(18px) saturate(1.4);
+    }
 
     > * {
       pointer-events: auto;
@@ -94,58 +103,6 @@
       &::after {
         width: calc(100% - 0.28em);
       }
-    }
-  }
-
-  // --- Réseaux : colonne verticale fixe à droite (ordinateur) ---
-  &__side {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    z-index: 20;
-    width: $sidebar-width;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(1.5rem, 4vh, 3.5rem);
-
-    // Mobile : les réseaux restent dans le pied de page
-    @include until($bp-md) {
-      display: none;
-    }
-  }
-
-  &__side--right {
-    right: 0;
-  }
-
-  // --- Icônes réseaux --------------------------------------
-  &__social {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    color: $color-text-soft;
-    transition: color $transition, transform $transition;
-
-    svg {
-      width: 100%;
-      height: 100%;
-      fill: currentColor;
-    }
-
-    &:hover,
-    &:focus-visible {
-      color: $color-white;
-      transform: translateY(-2px);
-    }
-
-    &:focus-visible {
-      outline: 2px solid $color-white;
-      outline-offset: 4px;
-      border-radius: 4px;
     }
   }
 }
