@@ -47,6 +47,11 @@ $font-body: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont,
 
 // --- Layout ---------------------------------------------------
 $sidebar-width: 64px; // largeur des barres latérales de nav
+// En-tête (logo centré + menu dessous) : ses mesures servent aussi à
+// réserver la place en haut de chaque page (--nav-h, base/_reset.scss)
+$nav-pad-top: 0.85rem;
+$nav-logo-h: 56px;
+$nav-logo-h-mobile: 42px;
 $content-max: 1180px; // largeur max du contenu central
 
 // --- Transitions ---------------------------------------------

@@ -6,11 +6,11 @@
 @use "../abstracts/mixins" as *;
 
 .landing {
-  // marge pour dégager les barres latérales fixes (64px) + le logo
-  padding: clamp(7rem, 15vh, 11rem) $sidebar-width clamp(5rem, 12vh, 8rem);
+  // en haut : sous l'en-tête fixe (logo + menu, --nav-h)
+  padding: calc(var(--nav-h) + clamp(1.5rem, 5vh, 3.5rem)) $sidebar-width clamp(5rem, 12vh, 8rem);
 
   @include until($bp-md) {
-    padding: 3rem 1.25rem 4rem;
+    padding: calc(var(--nav-h) + 1.25rem) 1.25rem 4rem;
   }
 
   &__article {

@@ -13,6 +13,14 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  // Hauteur de l'en-tête fixe (mesurée par modules/nav-toggle.js) : les
+  // ancres s'arrêtent juste dessous au lieu de passer sous le menu
+  --nav-h: 126px;
+  scroll-padding-top: var(--nav-h);
+
+  @media (max-width: 767px) {
+    --nav-h: 108px;
+  }
 }
 
 body {

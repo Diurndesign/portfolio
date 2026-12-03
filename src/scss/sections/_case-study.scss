@@ -13,9 +13,9 @@
   // le dégradé .case-study__fade doit toucher directement le footer
   padding-bottom: 0;
 
-  // Mobile : dégage le lien de retour du logo fixe (coin haut-gauche)
+  // Mobile : sous l'en-tête fixe (logo + menu)
   @include until($bp-md) {
-    padding-top: 5.5rem;
+    padding-top: calc(var(--nav-h) + 1.25rem);
   }
 
   // --- Remap des couleurs héritées de .landing (conçues pour fond bleu) ---
