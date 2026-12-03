@@ -214,14 +214,6 @@
       background: rgb(var(--c-blue));
     }
 
-    [data-theme="orange"] & {
-      color: #18181a;
-
-      &:hover,
-      &:focus-visible {
-        color: $white;
-      }
-    }
   }
 
   &__back,
@@ -328,11 +320,6 @@
       flex: 1 1 100%;
     }
   }
-}
-
-// Orange : le prix en charbon (l'orange sur blanc cassé manque de contraste)
-[data-theme="orange"] .sim .sim__price {
-  color: rgb(var(--c-ink));
 }
 
 // Renvoi vers le simulateur (sous la FAQ de l'accueil)

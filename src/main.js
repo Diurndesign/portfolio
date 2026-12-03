@@ -9,8 +9,6 @@ import "./modules/about-photo.js";
 import "./modules/hero-card.js";
 import "./modules/track.js";
 import "./modules/calendly.js";
-import "./modules/dock.js";
-import "./modules/theme.js";
 import "./modules/article-toc.js";
 import "./modules/caps.js";
 import "./modules/compare.js";

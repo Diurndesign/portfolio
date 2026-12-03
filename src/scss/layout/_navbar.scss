@@ -9,8 +9,8 @@
   // Fixé en haut de l'écran. Transparent en haut de page ; une fois la
   // page défilée, il prend la couleur de la section qu'il recouvre
   // (--nav-bg, calculé par modules/scroll-nav.js) pour rester lisible.
-  // Il s'efface quand on descend et revient dès qu'on remonte
-  // (classe html.nav-hidden, posée par modules/scroll-hide.js).
+  // Dès qu'on fait défiler, il remonte et laisse la place à la barre du
+  // bas (plus loin, html.is-scrolled).
   &__top {
     position: fixed;
     top: 0;
@@ -25,7 +25,6 @@
     background-color: var(--nav-bg, transparent);
     // le bandeau ne bloque pas les clics, seuls le logo et les liens
     pointer-events: none;
-    transition: translate 0.35s $ease, background-color 0.25s linear;
 
     > * {
       pointer-events: auto;
@@ -98,8 +97,82 @@
   }
 }
 
-.nav-hidden .nav__top {
+// --- Au défilement : l'en-tête remonte, la barre du bas arrive ---
+// (classe html.is-scrolled, posée par modules/scroll-hide.js). Hors de
+// l'écran, chacun est aussi masqué (visibility) : la touche Tab ne s'y
+// arrête pas.
+.nav__top {
+  transition: translate 0.35s $ease, background-color 0.25s linear, visibility 0s;
+}
+
+.is-scrolled .nav__top {
   translate: 0 -110%;
+  visibility: hidden;
+  transition: translate 0.35s $ease, background-color 0.25s linear, visibility 0s linear 0.35s;
+}
+
+.nav__bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  border-radius: 999px;
+  background: rgb(var(--c-blue-night));
+  box-shadow:
+    0 14px 32px -12px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  translate: -50% calc(100% + 2rem);
+  visibility: hidden;
+  transition: translate 0.4s $ease, visibility 0s linear 0.4s;
+
+  li + li {
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+  }
+}
+
+.is-scrolled .nav__bar {
+  translate: -50% 0;
+  visibility: visible;
+  transition: translate 0.4s $ease, visibility 0s;
+}
+
+.nav__bar-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.5rem 0 1.68rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  transition: color $transition;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-white;
+    outline-offset: -4px;
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__top,
+  .is-scrolled .nav__top,
+  .nav__bar,
+  .is-scrolled .nav__bar {
+    transition: visibility 0s;
+  }
 }
 
 // --- Couleur de chaque élément fixe selon le fond derrière lui ---

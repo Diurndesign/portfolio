@@ -26,9 +26,8 @@ function initNav() {
     else if (target === section) a.setAttribute("aria-current", "true");
   });
 
-  // Hauteur réelle de l'en-tête (--nav-h) : le haut de chaque page et les
-  // ancres (#contact…) s'arrêtent juste dessous, même si le menu passe
-  // sur deux lignes sur un petit téléphone.
+  // Hauteur réelle de l'en-tête (--nav-h) : le haut de chaque page
+  // s'arrête juste dessous, même si le menu passe sur deux lignes.
   const top = nav.querySelector(".nav__top");
   if (top && "ResizeObserver" in window) {
     new ResizeObserver(() => {
