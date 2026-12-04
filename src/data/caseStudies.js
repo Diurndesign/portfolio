@@ -435,16 +435,6 @@ export const caseStudies = [
           "Diurn Studio réunit ces métiers. Je dessine une marque comme on travaille une pièce à l'établi, je la regarde comme un graphiste, puis je la code moi-même pour que rien ne se perde entre le dessin et l'écran.",
           "Cette marque existe pour une raison simple&nbsp;: aider les marques de la Côte d'Azur à être reconnues, avec une identité qui leur ressemble et un site qui la porte.",
         ],
-        images: [
-          {
-            src: "/img/photo-profil.webp",
-            alt: "Portrait de Jérémy Bendenoun, fondateur de Diurn Studio, traversé par la lumière d'une fenêtre",
-            width: 896,
-            height: 1195,
-            narrow: true,
-            caption: "Jérémy Bendenoun, fondateur de Diurn Studio. La lumière du jour, déjà.",
-          },
-        ],
       },
       {
         type: "chapter",
