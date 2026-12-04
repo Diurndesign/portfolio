@@ -74,6 +74,39 @@ export const projects = [
     },
   },
   {
+    id: "diurnstudio",
+    kind: "modal",
+    cardHref: "/realisations/diurn-studio",
+    title: "Diurn Studio",
+    cat: "Projet du studio · Identité de marque",
+    line: "Un studio qui dessine des marques doit d'abord savoir dire la sienne. Pour Diurn Studio, j'ai choisi le nom, gravé un vautour, rapace du jour, et posé le bleu de Nice et d'Yves Klein, puis j'ai codé le site qui porte le tout.",
+    tags: ["identite", "web"],
+    tone: "bleu",
+    img: {
+      src: "/img/realisations/diurn-studio/tuile.webp",
+      alt: "Cartes de visite Diurn Studio en papier coton bleu, le vautour et le nom imprimés en crème",
+      width: 1200,
+      height: 900,
+    },
+    detail: {
+      cat: "Projet du studio",
+      stack: ["Nom", "Identité", "Direction artistique", "Site", "Animation"],
+      sections: [
+        { heading: "Contexte", text: "En lançant Diurn Studio en 2026, il fallait une marque à la hauteur de ce que je propose aux autres : une marque qui fait ressentir quelque chose." },
+        { heading: "Ce que j'ai réalisé", text: "Le nom (diurne, du jour), l'emblème du vautour gravé, le nom en Hello Paris, le Bleu Diurn, la matière du bleu papier, l'animation du logo et le site." },
+        { heading: "Résultat", text: "Une seule voix partout : le site, les réseaux, les e-mails et les supports du studio." },
+      ],
+      links: [{ href: "/realisations/diurn-studio", label: "Lire l'étude de cas" }],
+      gallery: {
+        screens: false,
+        images: [
+          { src: "/img/realisations/diurn-studio/hero.webp", alt: "Le logo Diurn Studio en crème sur le bleu papier", width: 1800, height: 1125 },
+          { src: "/img/realisations/diurn-studio/situation-plaque.webp", alt: "Plaque en laiton gravée du logo Diurn Studio", width: 1536, height: 1024 },
+        ],
+      },
+    },
+  },
+  {
     id: "beautycorner",
     kind: "modal",
     cardHref: "/realisations/beauty-corner",
