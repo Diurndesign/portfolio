@@ -540,7 +540,7 @@ export const caseStudies = [
         label: "Mises en situation",
         heading: "La marque dans la ville.",
         paragraphs: [
-          "Pour voir la marque vivre, je l'ai posée sur les objets du studio&nbsp;: la carte de visite, la plaque en laiton, la papeterie, le tote bag, une affiche dans le Vieux Nice, le site sur la Promenade et le mug du matin.",
+          "Pour voir la marque vivre, je l'ai posée sur les objets du studio&nbsp;: la carte de visite, la plaque en laiton, la papeterie, le tote bag, une affiche dans le Vieux Nice, le site sur téléphone et le mug du matin.",
           "Ce sont des mises en situation&nbsp;: des scènes composées pour montrer la marque en usage, avant que chaque objet existe.",
         ],
         images: [
@@ -548,7 +548,7 @@ export const caseStudies = [
           { src: "/img/realisations/diurn-studio/situation-papeterie-v2.webp", alt: "Papier à en-tête et enveloppe crème au logo bleu, carnet bleu gaufré du gypaète", width: 1536, height: 1024, full: true },
           { src: "/img/realisations/diurn-studio/situation-affiche-v2.webp", alt: "Affiche Diurn Studio avec le gypaète sur un mur ocre d'une ruelle du Vieux Nice", width: 1024, height: 1280 },
           { src: "/img/realisations/diurn-studio/situation-tote-v2.webp", alt: "Tote bag en coton écru imprimé du gypaète et du nom en bleu", width: 1024, height: 1280 },
-          { src: "/img/realisations/diurn-studio/situation-telephone-v2.webp", alt: "L'accueil de diurnstudio.fr, la feuille bleue et le gypaète, sur un téléphone devant la Promenade des Anglais", width: 1024, height: 1280 },
+          { src: "/img/realisations/diurn-studio/situation-telephone-v2.webp", alt: "Deux iPhone posés sur un papier crème : l'accueil de diurnstudio.fr, la feuille bleue et le gypaète, et la grille des projets avec le gypaète dans la barre", width: 1024, height: 1280 },
           { src: "/img/realisations/diurn-studio/situation-mug-v2.webp", alt: "Mug en céramique bleu mat, logo court imprimé en crème", width: 1536, height: 1024 },
         ],
       },
