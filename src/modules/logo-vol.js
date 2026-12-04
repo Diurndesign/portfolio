@@ -1,9 +1,9 @@
 // ============================================================
 //  Logo : le vautour bat des ailes quand on clique dessus
 // ============================================================
-// Au repos, l'en-tête montre le vautour fixe (vautour-diurn.webp, la
+// Au repos, l'en-tête montre le vautour fixe (vautour-diurn-v2.webp, la
 // première image de l'animation). Au clic, il joue une fois le battement
-// d'ailes (vautour-vol.webp, 30 images, 3 s, sans le mot DIURN) puis
+// d'ailes (vautour-vol-v2.webp, 30 images, 3 s, sans le mot DIURN) puis
 // revient au repos.
 // - Sur l'accueil : le clic remonte aussi tout en haut, sans recharger.
 // - Ailleurs : le clic mène à l'accueil, où le vautour s'envole à
@@ -11,8 +11,11 @@
 // L'animation (≈ 450 Ko) n'est chargée qu'une fois la page prête, et
 // jamais si le visiteur demande moins d'animations.
 
-const STILL = "/img/vautour-diurn.webp";
-const FLIGHT = "/img/vautour-vol.webp";
+// Les images de /img restent 30 jours dans le navigateur (vercel.json) :
+// à chaque nouvelle version d'une image, lui donner un nouveau nom
+// (-v2, -v3…), sinon les visiteurs déjà venus gardent l'ancienne.
+const STILL = "/img/vautour-diurn-v2.webp";
+const FLIGHT = "/img/vautour-vol-v2.webp";
 const DURATION = 3000;
 const KEY = "diurn-vol";
 
