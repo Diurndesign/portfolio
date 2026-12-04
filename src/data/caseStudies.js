@@ -363,7 +363,7 @@ export const caseStudies = [
     seo: {
       title: "La marque Diurn Studio : le nom, le gypaète et le bleu | Diurn Studio",
       description: "Pourquoi Diurn Studio existe, pourquoi un gypaète, pourquoi ce bleu : l'identité du studio de design à Nice, dessinée et codée par son fondateur, Jérémy Bendenoun.",
-      ogImage: "https://www.diurnstudio.fr/img/og/realisation-diurn-studio-v2.jpg",
+      ogImage: "https://www.diurnstudio.fr/img/og/realisation-diurn-studio-v3.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/diurn-studio",
     },
     breadcrumb: "Diurn Studio",
@@ -372,10 +372,10 @@ export const caseStudies = [
     h1: "Diurn Studio : la marque du studio, du nom jusqu'au bleu",
     intro: "De 2018 à 2026, j'ai travaillé comme graphiste indépendant, en parallèle d'un autre emploi. En lançant Diurn Studio pour en faire mon métier, il fallait une marque à la hauteur de ce que je propose aux autres&nbsp;: une marque qui fait ressentir quelque chose. J'ai tout repris&nbsp;: le nom, l'emblème, la lettre, le bleu et la matière. Voici pourquoi chacun est là.",
     hero: {
-      src: "/img/realisations/diurn-studio/hero-v2.webp",
-      alt: "Le logo Diurn Studio, un gypaète barbu en gravure et le nom en Hello Paris, crème sur le bleu papier",
-      width: 1800,
-      height: 1125,
+      src: "/img/realisations/diurn-studio/hero-v3.webp",
+      alt: "Deux cartes de visite en papier coton bleu : le gypaète et Diurn Studio imprimés en crème au recto, les coordonnées au verso",
+      width: 1536,
+      height: 1024,
     },
     facts: [
       { label: "Projet", value: "Diurn Studio, projet du studio" },
@@ -420,9 +420,8 @@ export const caseStudies = [
           },
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-couverture-v3.webp", alt: "Planche de couverture de la direction artistique : le gypaète et le nom Diurn Studio en crème sur le bleu papier", width: 1800, height: 1273, full: true },
-          { src: "/img/realisations/diurn-studio/situation-cartes-v2.webp", alt: "Deux cartes de visite en papier coton bleu : le gypaète et le nom imprimés en crème au recto, les coordonnées au verso", width: 1536, height: 1024, full: true },
-          { src: "/img/realisations/diurn-studio/planche-declinaisons-v3.webp", alt: "Les déclinaisons du logo : principale, claire, nuit, horizontale, logo court, emblème seul, nom seul, gravure, avatar et favicon", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-couverture-v4.webp", alt: "Planche de couverture de la direction artistique : le gypaète et le nom Diurn Studio en crème sur le bleu papier", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-declinaisons-v4.webp", alt: "Les déclinaisons du logo : principale, claire, nuit, horizontale, logo court, emblème seul, nom seul, gravure, avatar et favicon", width: 1800, height: 1273, full: true },
         ],
       },
       {
@@ -459,7 +458,7 @@ export const caseStudies = [
           "Diurn est le nom court&nbsp;; Diurn Studio, le nom complet. Un studio qui travaille au grand jour, d'une même main du dessin jusqu'au code.",
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-nom.webp", alt: "Planche du nom : Diurn en Hello Paris, la définition de diurne et la course du soleil sur une journée", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-nom-v2.webp", alt: "Planche du nom : Diurn en Hello Paris, la définition de diurne et la course du soleil sur une journée", width: 1800, height: 1273, full: true },
         ],
       },
       {
@@ -475,7 +474,7 @@ export const caseStudies = [
           "Parce qu'il ne ressemble à aucun autre&nbsp;: la tête claire, le masque noir autour de l'œil et la barbe sous le bec. Et parce qu'en gravure, il a l'allure d'une planche de naturaliste, une figure faite pour durer.",
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-embleme-v2.webp", alt: "Planche « Pourquoi un gypaète » : le gypaète barbu en gravure bleue et cinq raisons de ce choix", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-embleme-v3.webp", alt: "Planche « Pourquoi un gypaète » : le gypaète barbu en gravure bleue et cinq raisons de ce choix", width: 1800, height: 1273, full: true },
         ],
       },
       {
@@ -485,13 +484,13 @@ export const caseStudies = [
         label: "Le logo",
         heading: "Le gypaète et son nom, en Hello Paris.",
         paragraphs: [
-          "Sous l'emblème, le nom est écrit en Hello Paris Serif, la police de ce site. Les capitales sont ornées sur le D, le U et le N, et des petites capitales les relient.",
-          "La boucle du D et la longue queue du N répondent au plumage&nbsp;: au-dessus, le trait gravé&nbsp;; en dessous, le trait calligraphié.",
-          "Tout se mesure avec une seule unité, la hauteur des petites capitales. L'oiseau en fait quatre et demie, et une zone de cette taille reste vide tout autour du logo.",
+          "Sous l'emblème, le nom est écrit en Hello Paris Serif, la police de ce site. DiUrN et STudio sont serrés l'un contre l'autre&nbsp;: les capitales ornées du D, du U et du N, puis du S et du T, se répondent d'une ligne à l'autre.",
+          "La boucle du D et la longue queue du N répondent au plumage&nbsp;: au-dessus, le trait gravé&nbsp;; en dessous, le trait calligraphié. Pour les petits formats, le logo court garde l'oiseau et DiUrN.",
+          "Tout se mesure avec une seule unité, la hauteur des petites capitales. L'oiseau en fait quatre, il est séparé du nom par un tiers de cette unité, et une zone de cette taille reste vide tout autour du logo.",
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-logo-v3.webp", alt: "Planche du logo : le gypaète et Diurn Studio, le logo principal, et Diurn, le logo court", width: 1800, height: 1273, full: true },
-          { src: "/img/realisations/diurn-studio/planche-anatomie-v3.webp", alt: "Anatomie du logo : le module x, la zone de protection et les proportions entre le gypaète et le nom", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-logo-v4.webp", alt: "Planche du logo : le gypaète et Diurn Studio, le logo principal, et Diurn, le logo court", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-anatomie-v4.webp", alt: "Anatomie du logo : le module x, la zone de protection et les proportions entre le gypaète et le nom", width: 1800, height: 1273, full: true },
         ],
       },
       {
@@ -515,7 +514,7 @@ export const caseStudies = [
           { name: "Bleu Klein", hex: "#002FA7", role: "L'accent, rare", dark: true },
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-bleu.webp", alt: "Planche Bleu Diurn : le texte sur le bleu et ses valeurs, #010D94", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-couleur.webp", alt: "Planche Bleu Diurn : pourquoi ce bleu, et ses valeurs, #010D94 en RVB et CMJN", width: 1800, height: 1273, full: true },
         ],
       },
       {
@@ -529,8 +528,8 @@ export const caseStudies = [
           "Hello Paris a deux registres&nbsp;: la capitale ornée et la petite capitale. On choisit lettre par lettre où poser l'ornement. Inter, neutre et lisible, porte le texte courant.",
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-matiere.webp", alt: "Planche de la matière : le bleu à plat, le bleu papier et le nom gaufré sur la carte", width: 1800, height: 1273, full: true },
-          { src: "/img/realisations/diurn-studio/planche-typographie.webp", alt: "Planche de typographie : Hello Paris Serif en quatre graisses et Inter pour le texte courant", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-matiere-v2.webp", alt: "Planche de la matière : le bleu à plat, le bleu papier et le nom gaufré sur la carte", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-typographie-v2.webp", alt: "Planche de typographie : Hello Paris Serif en quatre graisses et Inter pour le texte courant", width: 1800, height: 1273, full: true },
         ],
       },
       {
@@ -544,12 +543,12 @@ export const caseStudies = [
           "Ce sont des mises en situation&nbsp;: des scènes composées pour montrer la marque en usage, avant que chaque objet existe.",
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/situation-plaque-v2.webp", alt: "Plaque en laiton gravée du logo horizontal, le gypaète et le nom remplis d'émail bleu, sur un mur en pierre à Nice", width: 1536, height: 1024, full: true },
-          { src: "/img/realisations/diurn-studio/situation-papeterie-v2.webp", alt: "Papier à en-tête et enveloppe crème au logo bleu, carnet bleu gaufré du gypaète", width: 1536, height: 1024, full: true },
-          { src: "/img/realisations/diurn-studio/situation-affiche-v2.webp", alt: "Affiche Diurn Studio avec le gypaète sur un mur ocre d'une ruelle du Vieux Nice", width: 1024, height: 1280 },
-          { src: "/img/realisations/diurn-studio/situation-tote-v2.webp", alt: "Tote bag en coton écru imprimé du gypaète et du nom en bleu", width: 1024, height: 1280 },
+          { src: "/img/realisations/diurn-studio/situation-plaque-v3.webp", alt: "Plaque en laiton gravée du logo horizontal, le gypaète et le nom remplis d'émail bleu, sur un mur en pierre à Nice", width: 1536, height: 1024, full: true },
+          { src: "/img/realisations/diurn-studio/situation-papeterie-v3.webp", alt: "Papier à en-tête et enveloppe crème au logo bleu, carnet bleu gaufré du gypaète", width: 1536, height: 1024, full: true },
+          { src: "/img/realisations/diurn-studio/situation-affiche-v3.webp", alt: "Affiche Diurn Studio avec le gypaète sur un mur ocre d'une ruelle du Vieux Nice", width: 1024, height: 1280 },
+          { src: "/img/realisations/diurn-studio/situation-tote-v3.webp", alt: "Tote bag en coton écru imprimé du gypaète et du nom en bleu", width: 1024, height: 1280 },
           { src: "/img/realisations/diurn-studio/situation-telephone-v2.webp", alt: "Deux iPhone posés sur un papier crème : l'accueil de diurnstudio.fr, la feuille bleue et le gypaète, et la grille des projets avec le gypaète dans la barre", width: 1024, height: 1280 },
-          { src: "/img/realisations/diurn-studio/situation-mug-v2.webp", alt: "Mug en céramique bleu mat, logo court imprimé en crème", width: 1536, height: 1024 },
+          { src: "/img/realisations/diurn-studio/situation-mug-v3.webp", alt: "Mug en céramique bleu mat, logo court imprimé en crème", width: 1536, height: 1024 },
         ],
       },
       {

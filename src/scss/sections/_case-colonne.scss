@@ -412,3 +412,26 @@
     transition: none;
   }
 }
+
+// --- Jamais plus grand que l'image réelle ----------------------
+.cs-col__fig {
+  width: 100%;
+  max-width: var(--w, none);
+  justify-self: center;
+}
+
+// --- La paire finale : deux images, même hauteur, sans recadrage ---
+.cs-col__group--fin {
+  display: block;
+}
+
+.cs-col__pair {
+  display: flex;
+  gap: clamp(0.75rem, 1.2vw, 1rem);
+  align-items: flex-start;
+
+  .cs-col__fig--pair {
+    min-width: 0;
+    max-width: none;
+  }
+}

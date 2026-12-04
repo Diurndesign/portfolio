@@ -521,32 +521,20 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   // Recto : Diurn Studio gaufré (même couleur que la carte, relief par
   // la lumière en haut à gauche et l'ombre en bas à droite)
   // Le nom est imprimé sur la carte : pas d'apparition séparée
-  &__card-face--front .hero__title-line {
-    animation: none;
-    display: block;
-    width: fit-content;
-
-    // Lettres du logotype, décoratives (texte de remplacement vide)
-    &::before {
-      content: attr(data-text);
-      content: attr(data-text) / "";
-    }
-  }
-
-  // Gaufrage à sec : le nom est de la couleur de la carte, révélé
-  // seulement par la lumière (haut gauche) et l'ombre (bas droite).
+  // Gaufrage à sec : le vrai logotype (DiUrN / STudio serrés), de la
+  // couleur de la carte, révélé par la lumière (haut gauche) et l'ombre
+  // (bas droite). L'ombre est portée par le parent : un masque la couperait.
   &__card-face--front .hero__title {
-    font-weight: 300;
-    font-size: clamp(3.2rem, 11vw, 8rem);
-    font-size: 16cqw; // proportionnel à la carte, avec de la marge autour
-    line-height: 0.86;
-    text-align: center;
+    display: flex;
+    justify-content: center;
     color: var(--card-bg);
-    text-shadow:
-      -1px -1px 0 var(--emboss-light),
-      -2px -2px 3px var(--emboss-light-soft),
-      1px 1px 0 var(--emboss-dark),
-      2px 3px 5px var(--emboss-dark-soft);
+    filter: drop-shadow(-1px -1px 0 var(--emboss-light)) drop-shadow(-1px -1px 2px var(--emboss-light-soft))
+      drop-shadow(1px 1px 0 var(--emboss-dark)) drop-shadow(2px 3px 4px var(--emboss-dark-soft));
+
+    .logo-nom {
+      width: 52cqw;
+      animation: none;
+    }
   }
 
 
@@ -1044,23 +1032,13 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Logotype au verso : le même dessin que le nom gaufré du recto, en blanc
+// Logotype au verso : le même dessin qu'au recto, en blanc
 .hero__card-logo {
   margin-bottom: clamp(0.4rem, 2.4cqw, 1.2rem);
-  font-family: $font-display;
-  font-weight: 300;
-  font-size: clamp(1.2rem, 6.2cqw, 2.6rem);
-  line-height: 0.86;
   color: var(--card-ink);
-}
 
-.hero__card-logo-line {
-  display: block;
-  width: fit-content;
-
-  &::before {
-    content: attr(data-text);
-    content: attr(data-text) / "";
+  .logo-nom {
+    width: clamp(4.6rem, 21cqw, 9rem);
   }
 }
 
@@ -1085,7 +1063,10 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
 
   .hero__card-logo {
     margin-bottom: 0.15rem;
-    font-size: 1.05rem;
+
+    .logo-nom {
+      width: 4.4rem;
+    }
   }
 
   .hero__card-place {
@@ -1119,4 +1100,14 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   .hero__fade {
     height: clamp(160px, 24vh, 300px);
   }
+}
+
+// Le vrai logotype Diurn Studio (DiUrN / STudio serrés), dessiné par un
+// masque : il prend la couleur du texte autour.
+.logo-nom {
+  display: block;
+  aspect-ratio: 1000 / 636;
+  background: currentColor;
+  -webkit-mask: url("/img/logo-diurn-nom-v1.png") center / contain no-repeat;
+  mask: url("/img/logo-diurn-nom-v1.png") center / contain no-repeat;
 }
