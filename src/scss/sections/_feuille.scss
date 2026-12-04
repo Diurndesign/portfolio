@@ -136,48 +136,30 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 // Le nom en relief, ton sur ton, comme un gaufrage dans le papier
+// Le logo principal, aux proportions du logo : l'oiseau mesure 4 x,
+// un écart de 0,42 x, puis le nom (4,8 x de large).
 .feuille__centre {
+  --x: clamp(40px, min(6.8svh, 5.6vw), 82px);
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--x) * 0.42);
+  padding-bottom: calc(var(--x) * 1.5); // l'ensemble remonte un peu au-dessus de la phrase
   pointer-events: none;
-}
-
-.feuille__nom,
-.feuille__oiseau {
-  grid-area: 1 / 1;
+  color: #fff;
 }
 
 .feuille__oiseau {
   display: block;
   width: auto;
-  height: clamp(170px, 30vh, 270px);
-  transform: translate(-3%, 2%);
-
-  @include until($bp-md) {
-    height: 150px;
-  }
+  height: calc(var(--x) * 4);
 }
 
-.feuille__nom::before {
-  content: attr(data-text);
-  display: block;
-  font-family: $font-display;
-  font-weight: 300;
-  font-size: 27vw;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  color: rgba(255, 255, 255, 0.07);
-  text-shadow:
-    -2px -2px 1px rgba(255, 255, 255, 0.16),
-    3px 3px 3px rgba(0, 0, 40, 0.45);
-  user-select: none;
-
-  @include until($bp-md) {
-    font-size: 38vw;
-  }
+.feuille__nom {
+  width: calc(var(--x) * 4.81);
 }
 
 .feuille__phrase {
@@ -320,12 +302,9 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     min-height: 0;
   }
 
-  .feuille__nom::before {
-    font-size: 31vw;
-  }
-
-  .feuille__oiseau {
-    height: clamp(140px, 24svh, 200px);
+  .feuille__centre {
+    --x: clamp(30px, min(5.4svh, 10vw), 52px);
+    padding: 12px 0;
   }
 
   .feuille__coin--hg {
