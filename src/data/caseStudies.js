@@ -420,9 +420,9 @@ export const caseStudies = [
           },
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-couverture-v2.webp", alt: "Planche de couverture de la direction artistique : le gypaète et le nom Diurn Studio en crème sur le bleu papier", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-couverture-v3.webp", alt: "Planche de couverture de la direction artistique : le gypaète et le nom Diurn Studio en crème sur le bleu papier", width: 1800, height: 1273, full: true },
           { src: "/img/realisations/diurn-studio/situation-cartes-v2.webp", alt: "Deux cartes de visite en papier coton bleu : le gypaète et le nom imprimés en crème au recto, les coordonnées au verso", width: 1536, height: 1024, full: true },
-          { src: "/img/realisations/diurn-studio/planche-declinaisons-v2.webp", alt: "Les déclinaisons du logo : principale, claire, nuit, horizontale, logo court, emblème seul, nom seul, gravure, avatar et favicon", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-declinaisons-v3.webp", alt: "Les déclinaisons du logo : principale, claire, nuit, horizontale, logo court, emblème seul, nom seul, gravure, avatar et favicon", width: 1800, height: 1273, full: true },
         ],
       },
       {
@@ -475,7 +475,7 @@ export const caseStudies = [
           "Parce qu'il ne ressemble à aucun autre&nbsp;: la tête claire, le masque noir autour de l'œil et la barbe sous le bec. Et parce qu'en gravure, il a l'allure d'une planche de naturaliste, une figure faite pour durer.",
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-embleme.webp", alt: "Planche « Pourquoi un gypaète » : le gypaète barbu en gravure bleue et cinq raisons de ce choix", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-embleme-v2.webp", alt: "Planche « Pourquoi un gypaète » : le gypaète barbu en gravure bleue et cinq raisons de ce choix", width: 1800, height: 1273, full: true },
         ],
       },
       {
@@ -490,8 +490,8 @@ export const caseStudies = [
           "Tout se mesure avec une seule unité, la hauteur des petites capitales. L'oiseau en fait quatre et demie, et une zone de cette taille reste vide tout autour du logo.",
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-logo-v2.webp", alt: "Planche du logo : le gypaète et Diurn Studio, le logo principal, et Diurn, le logo court", width: 1800, height: 1273, full: true },
-          { src: "/img/realisations/diurn-studio/planche-anatomie-v2.webp", alt: "Anatomie du logo : le module x, la zone de protection et les proportions entre le gypaète et le nom", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-logo-v3.webp", alt: "Planche du logo : le gypaète et Diurn Studio, le logo principal, et Diurn, le logo court", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-anatomie-v3.webp", alt: "Anatomie du logo : le module x, la zone de protection et les proportions entre le gypaète et le nom", width: 1800, height: 1273, full: true },
         ],
       },
       {

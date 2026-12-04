@@ -18,6 +18,7 @@ import "./modules/simulator.js";
 import "./modules/diagnostic.js";
 import "./modules/case-video.js";
 import "./modules/case-story.js";
+import "./modules/case-colonne.js";
 
 // Grille de projets filtrable (React). Chargée à la demande, uniquement sur
 // la page qui la contient : les autres pages n'embarquent pas React.

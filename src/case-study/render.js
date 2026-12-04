@@ -526,6 +526,162 @@ ${cards}
         </section>`;
 }
 
+// ------------------------------------------------------------
+//  Mise en page en colonne (toutes les études de cas)
+// ------------------------------------------------------------
+// Comme les études de cas des studios de branding : à gauche, une colonne
+// fixe avec le titre, quelques lignes, les informations du projet et des
+// sections qui s'ouvrent (le détail reste lisible pour qui le cherche, et
+// pour Google) ; à droite, les images en grand, qui défilent. Ouvrir une
+// section amène ses images à l'écran (modules/case-colonne.js). Un clic
+// sur une image l'ouvre en grand.
+const isPortrait = (im) => im.height > im.width * 1.05;
+
+function colFigures(images) {
+  return images
+    .map((im) => {
+      const half = !im.full && isPortrait(im);
+      const cls = `cs-col__fig${half ? " cs-col__fig--half" : ""}`;
+      const caption = im.caption ? `\n                <figcaption class="cs-col__caption">${im.caption}</figcaption>` : "";
+      if (im.video) {
+        return `              <figure class="${cls} cs-col__fig--video">
+                <video src="${im.video}" poster="${im.src}" width="${im.width}" height="${im.height}" muted loop playsinline preload="none" data-autoplay aria-label="${im.alt}"></video>
+                <button class="cs-fig__toggle" type="button" data-video-toggle aria-label="Mettre la vidéo en pause">Pause</button>${caption}
+              </figure>`;
+      }
+      return `              <figure class="${cls}">
+                <img src="${im.src}" alt="${im.alt}" loading="lazy" decoding="async" width="${im.width}" height="${im.height}" data-zoom />${caption}
+              </figure>`;
+    })
+    .join("\n");
+}
+
+function colPanelBody(pa) {
+  if (pa.paragraphs) return pa.paragraphs.map((t) => `                ${p(t)}`).join("\n");
+  if (pa.roles)
+    return `                <dl class="cs-brief__roles">
+${pa.roles.map((r) => `                  <div><dt>${r.label}</dt><dd>${r.value}</dd></div>`).join("\n")}
+                </dl>`;
+  if (pa.list)
+    return `                <ul class="cs-col__list">
+${pa.list.map((it) => `                  <li>${it}</li>`).join("\n")}
+                </ul>${pa.note ? `\n                <p class="cs-col__note">${pa.note}</p>` : ""}`;
+  if (pa.figures)
+    return `                <dl class="cs-col__figures">
+${pa.figures.map((f) => `                  <div><dt>${f.value}</dt><dd>${f.label}</dd></div>`).join("\n")}
+                </dl>`;
+  return "";
+}
+
+function renderColumn(entry) {
+  const items = []; // sections qui s'ouvrent, à gauche
+  const groups = []; // groupes d'images, à droite
+  let first = true;
+  let n = 0;
+  const groupId = () => `images-${++n}`;
+
+  // L'image principale ouvre la colonne d'images
+  const h = entry.hero;
+  const heroFig = h.video
+    ? `              <figure class="cs-col__fig cs-col__fig--video">
+                <video src="${h.video}" poster="${h.poster}" width="${h.videoWidth || 1600}" height="${h.videoHeight || 900}" muted loop playsinline preload="metadata" data-autoplay aria-label="${h.videoAlt || h.alt}"></video>
+                <button class="cs-fig__toggle" type="button" data-video-toggle aria-label="Mettre la vidéo en pause">Pause</button>
+              </figure>`
+    : `              <figure class="cs-col__fig">
+                <img src="${h.src}" alt="${h.alt}" width="${h.width}" height="${h.height}" fetchpriority="high" data-zoom />
+              </figure>`;
+  groups.push({ id: "images-hero", html: heroFig });
+
+  for (const s of (entry.sections || []).filter(hasContent)) {
+    let gid = "";
+    if ((s.images && s.images.length) || s.palette) {
+      gid = groupId();
+      const pal = s.palette ? renderPalette(s.palette) : "";
+      groups.push({ id: gid, html: `${s.images && s.images.length ? colFigures(s.images) : ""}${pal ? `\n              <div class="cs-col__palette">${pal}\n              </div>` : ""}` });
+    }
+    const media = gid ? ` data-images="${gid}"` : "";
+    const open = () => {
+      const o = first ? " open" : "";
+      first = false;
+      return o;
+    };
+    if (s.type === "brief") {
+      for (const pa of s.panels) {
+        items.push(`            <details class="cs-col__item"${open()}${media}>
+              <summary>${pa.title}</summary>
+              <div class="cs-col__body">
+${colPanelBody(pa)}
+              </div>
+            </details>`);
+      }
+    } else if (s.type === "chapter") {
+      const body = (s.paragraphs || []).map((t) => `                ${p(t)}`).join("\n");
+      items.push(`            <details class="cs-col__item" id="${s.id || ""}"${open()}${media}>
+              <summary><span class="cs-col__num">${s.num}</span> ${s.label}</summary>
+              <div class="cs-col__body">
+                <p class="cs-col__lead">${s.heading}</p>
+${body}
+              </div>
+            </details>`);
+    } else if (s.type === "stats") {
+      items.push(`            <details class="cs-col__item"${open()}>
+              <summary>${s.label || "En chiffres"}</summary>
+              <div class="cs-col__body">
+                <dl class="cs-col__figures">
+${s.items.map((it) => `                  <div><dt>${it.value}</dt><dd>${it.label}</dd></div>`).join("\n")}
+                </dl>
+              </div>
+            </details>`);
+    } else if (s.type === "quote" || s.type === "testimonial") {
+      items.push(`            <details class="cs-col__item"${open()}>
+              <summary>${s.heading || "Témoignage"}</summary>
+              <div class="cs-col__body">
+                <blockquote class="cs-col__quote">${s.quote}</blockquote>${s.author ? `\n                <p class="cs-col__quote-author">${s.author}</p>` : ""}
+              </div>
+            </details>`);
+    } else if (s.type === "text") {
+      items.push(`            <details class="cs-col__item"${open()}${media}>
+              <summary>${s.heading}</summary>
+              <div class="cs-col__body">
+${s.paragraphs.filter(filled).map((t) => `                ${p(t)}`).join("\n")}
+              </div>
+            </details>`);
+    }
+  }
+
+  const facts = (entry.facts || [])
+    .map((f) => `              <div><dt>${f.label}</dt><dd>${f.value}</dd></div>`)
+    .join("\n");
+  const live = entry.live
+    ? `\n            <a class="cs-col__live" href="${entry.live.url}" target="_blank" rel="noopener">${entry.live.label} <span aria-hidden="true">↗</span></a>`
+    : "";
+
+  return `        <div class="cs-col">
+          <aside class="cs-col__info">
+            <div class="cs-col__sticky">
+            <!--#crumbs-->
+${entry.kicker ? `            <p class="cs-kicker">${entry.kicker}</p>\n` : ""}            <h1 class="cs-col__title">${entry.h1}</h1>
+            <div class="cs-col__intro-wrap">
+              <p class="cs-col__intro" id="intro-${entry.slug}">${entry.intro}</p>
+              <button class="cs-col__more" type="button" aria-expanded="false" aria-controls="intro-${entry.slug}" hidden>Lire la suite</button>
+            </div>
+            <dl class="cs-col__facts">
+${facts}
+            </dl>
+            <div class="cs-col__items">
+${items.join("\n")}
+            </div>
+            <div class="cs-col__actions">${live}
+            <a class="cs-col__cta" href="/#contact">Parlons de votre projet</a>
+            </div>
+            </div>
+          </aside>
+          <div class="cs-col__media">
+${groups.map((g) => `            <div class="cs-col__group" id="${g.id}">\n${g.html}\n            </div>`).join("\n")}
+          </div>
+        </div>`;
+}
+
 // Image principale ; en mise en page éditoriale, elle peut être un film.
 function renderHero(entry) {
   const h = entry.hero;
@@ -567,8 +723,8 @@ export function renderCaseStudy(entry, allEntries) {
     creator: { "@type": "Organization", name: "Diurn Studio", url: `${SITE}/` },
   };
 
-  const sections = renderSections(entry);
   const editorial = entry.layout === "editorial";
+  const sections = editorial ? "" : renderSections(entry);
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -621,24 +777,10 @@ ${renderFaqJsonLd(entry)}
 
     <!-- ===================== ÉTUDE DE CAS ===================== -->
     <!-- data-nav-light : page claire → la nav passe en encre (comme la section Projets) -->
-    <main class="landing case-study-page${editorial ? " case-study-page--editorial" : ""}" id="main" data-nav-light>
-      <article class="landing__article case-study${editorial ? " case-study--editorial" : ""}">
-        <!--#crumbs-->
-
-${editorial ? `        <section class="cs-intro">
-          <div class="cs-intro__text">
-            <header class="landing__head">
-${entry.kicker ? `              <p class="cs-kicker">${entry.kicker}</p>
-` : ""}              <h1 class="landing__title">${entry.h1}</h1>
-              <p class="landing__lede">${entry.intro}</p>
-            </header>
-${renderFacts(entry)}
-          </div>
-          <div class="cs-intro__media">
-${renderHero(entry)}
-          </div>
-        </section>
-` : `        <header class="landing__head">
+    <main class="landing case-study-page${editorial ? " case-study-page--colonne" : ""}" id="main" data-nav-light>
+      <article class="landing__article case-study${editorial ? " case-study--colonne" : ""}">
+${editorial ? "" : "        <!--#crumbs-->\n"}
+${editorial ? renderColumn(entry) : `        <header class="landing__head">
 ${entry.kicker ? `          <p class="cs-kicker">${entry.kicker}</p>
 ` : ""}          <h1 class="landing__title">${entry.h1}</h1>
           <p class="landing__lede">${entry.intro}</p>
@@ -647,8 +789,8 @@ ${entry.kicker ? `          <p class="cs-kicker">${entry.kicker}</p>
 ${renderHero(entry)}
 
 ${renderFacts(entry)}
-`}
-${sections}
+
+${sections}`}
 ${renderRelated(entry)}
         <section class="landing__section landing__cta case-study__final">
           <h2>${entry.cta.heading}</h2>
