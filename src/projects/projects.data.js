@@ -101,7 +101,7 @@ export const projects = [
         screens: false,
         images: [
           { src: "/img/realisations/diurn-studio/hero-v2.webp", alt: "Le logo Diurn Studio, le gypaète et le nom, en crème sur le bleu papier", width: 1800, height: 1125 },
-          { src: "/img/realisations/diurn-studio/planche-declinaisons-v2.webp", alt: "Les déclinaisons du logo Diurn Studio", width: 1800, height: 1273 },
+          { src: "/img/realisations/diurn-studio/situation-plaque-v2.webp", alt: "Plaque en laiton gravée du logo Diurn Studio, le gypaète et le nom", width: 1536, height: 1024 },
         ],
       },
     },
