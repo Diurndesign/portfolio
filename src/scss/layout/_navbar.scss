@@ -321,54 +321,6 @@
   }
 }
 
-// Accueil : en haut de page, le grand vautour est dans le hero, donc
-// l'en-tête affiche le nom en Hello Paris à la place du petit vautour.
-// Dès qu'on fait défiler (html.is-scrolled), le petit vautour revient ;
-// pendant l'animation de vol, il reste visible.
-.site-logo__mot {
-  display: none;
-}
-
-.site-logo--affiche {
-  .site-logo__mot {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    display: block;
-    transform: translate(-50%, -50%);
-    white-space: nowrap;
-    font-family: $font-display;
-    font-weight: 300;
-    font-size: 1.35rem;
-    line-height: 1;
-    color: #fff;
-    transition: opacity 0.3s $ease;
-
-    @include until($bp-md) {
-      font-size: 0.95rem;
-    }
-  }
-
-  &.is-on-light .site-logo__mot {
-    color: rgb(var(--c-ink));
-  }
-
-  img {
-    opacity: 0;
-  }
-}
-
-.is-scrolled .site-logo--affiche,
-.site-logo--affiche.is-flying {
-  .site-logo__mot {
-    opacity: 0;
-  }
-
-  img {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .nav__top,
   .site-logo img {
