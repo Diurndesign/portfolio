@@ -3,7 +3,8 @@
 // ============================================================
 // Au repos, l'en-tête montre le vautour fixe (vautour-diurn.webp, la
 // première image de l'animation). Au clic, il joue une fois le battement
-// d'ailes (vautour-vol.webp, 30 images, 3 s) puis revient au repos.
+// d'ailes (vautour-vol.webp, 30 images, 3 s, sans le mot DIURN) puis
+// revient au repos.
 // - Sur l'accueil : le clic remonte aussi tout en haut, sans recharger.
 // - Ailleurs : le clic mène à l'accueil, où le vautour s'envole à
 //   l'arrivée (mémo d'une page à l'autre dans sessionStorage).
