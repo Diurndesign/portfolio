@@ -181,7 +181,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="page-accueil">
     <!-- ===================== NAVBAR ===================== -->
     <!-- Lien d'évitement : premier élément au clavier, visible au focus -->
     <a class="skip-link" href="#main">Aller au contenu</a>
@@ -194,11 +194,8 @@
           <li><a href="#a-propos" class="nav__link">À propos</a></li>
         </ul>
 
-        <!-- Accueil : en haut de page, le nom remplace le petit vautour
-             (le grand est dans le hero) ; le vautour revient au défilement -->
-        <a href="/" class="site-logo site-logo--affiche" aria-label="Diurn Studio, retour à l'accueil">
+        <a href="/" class="site-logo" aria-label="Diurn Studio, retour à l'accueil">
           <img src="/img/vautour-diurn-v3.webp" alt="Diurn Studio" width="332" height="216" />
-          <span class="site-logo__mot" aria-hidden="true">Diurn Studio</span>
         </a>
 
         <a href="#contact" class="nav__link nav__link--cta">Contact</a>
@@ -212,37 +209,57 @@
     </nav>
 
     <!-- ===================== HERO ===================== -->
-    <header class="hero" id="accueil">
-      <!-- Photo de fond : ruelle du Vieux-Nice, passée en bleu -->
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="hero__inner hero__inner--split">
-        <!-- Le hero comme une affiche : le studio et ce qu'il fait (titre
-             pour Google), une phrase, et le vautour en grand. Les projets
-             sont juste en dessous. -->
-        <div class="hero__text">
-          <h1 class="hero__kicker">
-            Diurn Studio · Identité de marque et site internet à&nbsp;Nice
-          </h1>
-          <p class="hero__headline">Une marque dure quand elle a une histoire.</p>
-          <p class="hero__suite">Je la dessine, puis je code le site qui la raconte.</p>
-        </div>
-        <img
-          class="hero__vautour"
-          src="/img/hero/vautour-affiche-v1.webp"
-          srcset="/img/hero/vautour-affiche-600-v1.webp 600w, /img/hero/vautour-affiche-v1.webp 942w"
-          sizes="(min-width: 768px) 45vw, 92vw"
-          alt=""
-          width="942"
-          height="592"
-          fetchpriority="high"
-        />
-        <a class="hero__voir" href="#projets">Voir les projets</a>
-      </div>
+    <header class="hero hero--feuille" id="accueil">
+      <!-- Le hero comme une feuille de Canson bleue posée sur un fond blanc :
+           repères d'impression aux coins, petits textes en police à chasse
+           fixe, le nom en relief ton sur ton. Le gypaète (plus bas, .oiseau)
+           est posé au centre et monte en haut de la page au défilement. -->
+      <div class="feuille">
+        <span class="feuille__repere feuille__repere--hg" aria-hidden="true"></span>
+        <span class="feuille__repere feuille__repere--hd" aria-hidden="true"></span>
+        <span class="feuille__repere feuille__repere--bg" aria-hidden="true"></span>
+        <span class="feuille__repere feuille__repere--bd" aria-hidden="true"></span>
 
-      <!-- Dégradé de transition : le bleu du hero s'évapore vers le crème
-           de la section Projets pour un raccord de page tout en douceur. -->
-      <div class="hero__fade" aria-hidden="true"></div>
+        <h1 class="feuille__coin feuille__coin--hg">
+          Diurn Studio, studio de design à&nbsp;Nice<br />
+          Identité de marque · Site internet
+        </h1>
+        <nav class="feuille__coin feuille__coin--hd feuille__menu" aria-label="Menu de l'accueil">
+          <a href="#projets">Projets</a>
+          <a href="#a-propos">À propos</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <!-- Le nom écrit comme le logo (DiUrN) ; dessiné en CSS (data-text)
+             pour que modules/caps.js ne touche pas aux capitales ornées -->
+        <div class="feuille__centre" aria-hidden="true">
+          <span class="feuille__nom" data-text="DiUrN"></span>
+        </div>
+
+        <p class="feuille__phrase">
+          Une marque dure quand elle a une histoire.
+          <a class="feuille__voir" href="#projets">↓ Voir les projets</a>
+        </p>
+
+        <p class="feuille__coin feuille__coin--bg">
+          <a href="https://www.instagram.com/diurn.studio/" target="_blank" rel="noopener">@diurn.studio</a>
+        </p>
+        <p class="feuille__coin feuille__coin--bd">
+          Nice<br />
+          <a href="mailto:hello@diurnstudio.fr">hello@diurnstudio.fr</a>
+        </p>
+      </div>
     </header>
+
+    <!-- Le gypaète : au centre de la feuille au repos, il rétrécit et monte
+         en haut de la page quand on fait défiler (modules/oiseau.js). Blanc
+         sur la feuille, bleu sur la bande blanche une fois la feuille passée.
+         Un clic ramène en haut. -->
+    <div class="oiseau-barre" aria-hidden="true"></div>
+    <a class="oiseau" href="#accueil" aria-label="Diurn Studio, revenir en haut de la page">
+      <img class="oiseau__blanc" src="/img/gypaete-blanc-v1.webp" alt="" width="773" height="811" fetchpriority="high" />
+      <img class="oiseau__bleu" src="/img/gypaete-bleu-v1.webp" alt="" width="773" height="811" loading="lazy" />
+    </a>
 
     <!-- ===================== SECTIONS (placeholders) ===================== -->
     <main id="main">
