@@ -194,8 +194,11 @@
           <li><a href="#a-propos" class="nav__link">À propos</a></li>
         </ul>
 
-        <a href="/" class="site-logo" aria-label="Diurn Studio, retour à l'accueil">
+        <!-- Accueil : en haut de page, le nom remplace le petit vautour
+             (le grand est dans le hero) ; le vautour revient au défilement -->
+        <a href="/" class="site-logo site-logo--affiche" aria-label="Diurn Studio, retour à l'accueil">
           <img src="/img/vautour-diurn-v3.webp" alt="Diurn Studio" width="332" height="216" />
+          <span class="site-logo__mot" aria-hidden="true">Diurn Studio</span>
         </a>
 
         <a href="#contact" class="nav__link nav__link--cta">Contact</a>
@@ -213,111 +216,27 @@
       <!-- Photo de fond : ruelle du Vieux-Nice, passée en bleu -->
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="hero__inner hero__inner--split">
-        <!-- Accroche : le studio et ce qu'il fait (titre pour Google), la
-             signature en grand, puis deux actions. Le projet phare occupe
-             la colonne de droite. La carte de visite est dans le contact. -->
+        <!-- Le hero comme une affiche : le studio et ce qu'il fait (titre
+             pour Google), une phrase, et le vautour en grand. Les projets
+             sont juste en dessous. -->
         <div class="hero__text">
           <h1 class="hero__kicker">
             Diurn Studio · Identité de marque et site internet à&nbsp;Nice
           </h1>
-          <p class="hero__headline">
-            La marque et le site, dessinés et codés d'une même main.
-          </p>
-          <p class="hero__lead">
-            Je dessine votre marque et je code votre site, du logo jusqu'à
-            Google. Un seul interlocuteur, un site rapide qui vous appartient.
-          </p>
+          <p class="hero__headline">Une marque dure quand elle a une histoire.</p>
+          <p class="hero__suite">Je la dessine, puis je code le site qui la raconte.</p>
         </div>
-
-        <!-- Diaporama : une photo de chaque projet, qui change toutes les
-             2 secondes (modules/hero-reel.js) ; chaque photo mène à son
-             étude de cas -->
-        <div class="hero__reel" data-reel role="region" aria-roledescription="carrousel" aria-label="Projets du studio">
-          <a class="hero__slide is-active" href="/realisations/duova">
-            <img
-              src="/img/hero/diaporama/duova-1200.webp"
-              srcset="/img/hero/diaporama/duova-640.webp 640w, /img/hero/diaporama/duova-1200.webp 1200w"
-              sizes="(min-width: 1024px) 42vw, 86vw"
-              alt="Le tableau de bord de Duova sur ordinateur"
-              width="1200"
-              height="900"
-              fetchpriority="high"
-            />
-            <span class="hero__slide-name">Duova</span>
-          </a>
-          <a class="hero__slide" href="/realisations/beauty-corner" aria-hidden="true" tabindex="-1">
-            <img
-              src="/img/hero/diaporama/beauty-corner-1200.webp"
-              srcset="/img/hero/diaporama/beauty-corner-640.webp 640w, /img/hero/diaporama/beauty-corner-1200.webp 1200w"
-              sizes="(min-width: 1024px) 42vw, 86vw"
-              alt="Aperçu du site The Beauty Corner by Alex, institut de beauté à Nice, sur ordinateur et mobile"
-              width="1200"
-              height="900"
-              fetchpriority="low" decoding="async"
-            />
-            <span class="hero__slide-name">Beauty Corner</span>
-          </a>
-          <a class="hero__slide" href="/realisations/gdunan" aria-hidden="true" tabindex="-1">
-            <img
-              src="/img/hero/diaporama/gdunan-1200.webp"
-              srcset="/img/hero/diaporama/gdunan-640.webp 640w, /img/hero/diaporama/gdunan-1200.webp 1200w"
-              sizes="(min-width: 1024px) 42vw, 86vw"
-              alt="Site internet Gdunan présenté sur un ordinateur portable"
-              width="1200"
-              height="900"
-              fetchpriority="low" decoding="async"
-            />
-            <span class="hero__slide-name">Gdunan</span>
-          </a>
-          <a class="hero__slide" href="/realisations/pressing-azur-eco" aria-hidden="true" tabindex="-1">
-            <img
-              src="/img/hero/diaporama/pressing-azur-eco-1200.webp"
-              srcset="/img/hero/diaporama/pressing-azur-eco-640.webp 640w, /img/hero/diaporama/pressing-azur-eco-1200.webp 1200w"
-              sizes="(min-width: 1024px) 42vw, 86vw"
-              alt="Emblème du Pressing Azur Eco"
-              width="1200"
-              height="900"
-              fetchpriority="low" decoding="async"
-            />
-            <span class="hero__slide-name">Azur Eco</span>
-          </a>
-          <a class="hero__slide" href="/realisations/tournoi-judo-monaco" aria-hidden="true" tabindex="-1">
-            <img
-              src="/img/hero/diaporama/tournoi-judo-monaco-1200.webp"
-              srcset="/img/hero/diaporama/tournoi-judo-monaco-640.webp 640w, /img/hero/diaporama/tournoi-judo-monaco-1200.webp 1200w"
-              sizes="(min-width: 1024px) 42vw, 86vw"
-              alt="Combat de judo, Tournoi International de Judo de Monaco"
-              width="1200"
-              height="900"
-              fetchpriority="low" decoding="async"
-            />
-            <span class="hero__slide-name">TijM</span>
-          </a>
-          <a class="hero__slide" href="/realisations/elo-ab" aria-hidden="true" tabindex="-1">
-            <img
-              src="/img/hero/diaporama/elo-ab-1200.webp"
-              srcset="/img/hero/diaporama/elo-ab-640.webp 640w, /img/hero/diaporama/elo-ab-1200.webp 1200w"
-              sizes="(min-width: 1024px) 42vw, 86vw"
-              alt="Logo Elo posé sur du marbre avec un ruban gansé griffé"
-              width="1200"
-              height="900"
-              fetchpriority="low" decoding="async"
-            />
-            <span class="hero__slide-name">Elo Ab</span>
-          </a>
-          <a class="hero__slide" href="/realisations/ewa-flr" aria-hidden="true" tabindex="-1">
-            <img
-              src="/img/hero/diaporama/ewa-flr-1200.webp"
-              srcset="/img/hero/diaporama/ewa-flr-640.webp 640w, /img/hero/diaporama/ewa-flr-1200.webp 1200w"
-              sizes="(min-width: 1024px) 42vw, 86vw"
-              alt="Univers de marque Ewa FLR : tote bag, menu et légumes de saison"
-              width="1200"
-              height="900"
-              fetchpriority="low" decoding="async"
-            />
-            <span class="hero__slide-name">Ewa FLR</span>
-          </a>
-        </div>
+        <img
+          class="hero__vautour"
+          src="/img/hero/vautour-affiche-v1.webp"
+          srcset="/img/hero/vautour-affiche-600-v1.webp 600w, /img/hero/vautour-affiche-v1.webp 942w"
+          sizes="(min-width: 768px) 45vw, 92vw"
+          alt=""
+          width="942"
+          height="592"
+          fetchpriority="high"
+        />
+        <a class="hero__voir" href="#projets">Voir les projets</a>
       </div>
 
       <!-- Dégradé de transition : le bleu du hero s'évapore vers le crème
