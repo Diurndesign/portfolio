@@ -251,16 +251,25 @@
 // ============================================================
 //  Logo de l'en-tête : le vautour, au centre de la ligne
 // ============================================================
+// Le lien a la taille du vautour au repos ; l'image, plus grande (elle
+// garde la place des ailes quand elles montent ou plongent pendant
+// l'animation, modules/logo-vol.js), déborde autour sans pousser le
+// menu. Repères en % mesurés sur vautour-diurn.webp (473 × 308) : le
+// vautour au repos y occupe 340 × 210 px, à 57 px du bord gauche et 45
+// px du haut.
 .site-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.25rem;
+  position: relative;
+  display: block;
+  height: $nav-logo-h;
+  aspect-ratio: 340 / 210;
 
   img {
-    display: block;
-    height: $nav-logo-h;
-    width: auto;
+    position: absolute;
+    left: -16.76%; // 57 / 340
+    top: -21.43%; // 45 / 210
+    width: 139.12%; // 473 / 340
+    max-width: none;
+    height: auto;
     // logo source noir : blanc sur fond foncé, noir sur fond clair
     filter: invert(1);
     transition: filter $transition, transform 0.3s $ease;
@@ -285,16 +294,12 @@
   }
 
   @include until($bp-md) {
-    img {
-      height: $nav-logo-h-mobile;
-    }
+    height: $nav-logo-h-mobile;
   }
 
   // petits téléphones (360 px) : la ligne tient sans retour
   @media (max-width: 380px) {
-    img {
-      height: 38px;
-    }
+    height: 38px;
   }
 }
 
