@@ -39,16 +39,6 @@ function initScrollState() {
     },
     { passive: true }
   );
-
-  // Logo sur l'accueil : remonte tout en haut en douceur, sans recharger
-  const logo = document.querySelector(".nav__top .site-logo");
-  if (logo && location.pathname === "/") {
-    logo.addEventListener("click", (e) => {
-      e.preventDefault();
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    });
-  }
 }
 
 if (document.readyState === "loading") {
