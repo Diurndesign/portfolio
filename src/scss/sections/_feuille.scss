@@ -2,10 +2,10 @@
 //  ACCUEIL : le hero comme une feuille de Canson bleue
 // ============================================================
 // La feuille (bleu Klein, grain de papier) est posée sur un fond blanc,
-// avec une marge tout autour et une ombre légère. Repères d'impression aux
-// quatre coins, petits textes en police à chasse fixe, le nom « DiUrN » en
-// relief ton sur ton. Le gypaète (.oiseau) est posé au centre et monte en
-// haut de la page au défilement (modules/oiseau.js).
+// avec une marge tout autour et une ombre légère. Petits textes en police
+// à chasse fixe dans les coins, le nom « DiUrN » en relief ton sur ton et
+// le gypaète posé au centre. Quand il sort de l'écran, il réapparaît en
+// petit dans une barre en haut (.oiseau-nav, modules/oiseau.js).
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -83,19 +83,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// Repères d'impression
-.feuille__repere {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  background: rgba(255, 255, 255, 0.85);
-
-  &--hg { top: 18px; left: 18px; }
-  &--hd { top: 18px; right: 18px; }
-  &--bg { bottom: 18px; left: 18px; }
-  &--bd { bottom: 18px; right: 18px; }
-}
-
 // Textes des coins
 .feuille__coin {
   position: absolute;
@@ -157,6 +144,22 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   pointer-events: none;
 }
 
+.feuille__nom,
+.feuille__oiseau {
+  grid-area: 1 / 1;
+}
+
+.feuille__oiseau {
+  display: block;
+  width: auto;
+  height: clamp(170px, 30vh, 270px);
+  transform: translate(-3%, 2%);
+
+  @include until($bp-md) {
+    height: 150px;
+  }
+}
+
 .feuille__nom::before {
   content: attr(data-text);
   display: block;
@@ -214,77 +217,66 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 // ------------------------------------------------------------
-//  Le gypaète
+//  Barre du haut avec le gypaète
 // ------------------------------------------------------------
-// Fixé à l'écran ; modules/oiseau.js règle sa hauteur et sa position
-// selon le défilement. Sans JS : posé au centre de la feuille.
-.oiseau {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  z-index: 30;
-  display: block;
-  height: clamp(170px, 30vh, 270px);
-  aspect-ratio: 773 / 811;
-  transform: translate(-53%, -48%);
-  cursor: pointer;
-
-  img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    transition: opacity 0.25s ease;
-  }
-
-  &__bleu {
-    opacity: 0;
-  }
-
-  &.is-sur-clair .oiseau__blanc {
-    opacity: 0;
-  }
-
-  &.is-sur-clair .oiseau__bleu {
-    opacity: 1;
-  }
-
-  &:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-  }
-
-  @include until($bp-md) {
-    height: 150px;
-  }
-}
-
-// Bande blanche en haut, derrière l'oiseau, une fois la feuille passée
-.oiseau-barre {
+// Cachée au-dessus de l'écran tant que le gypaète de la feuille est
+// visible ; elle descend dès qu'il en sort (classe is-visible).
+.oiseau-nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 29;
-  height: 84px;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 76px;
   background: #fff;
   box-shadow: 0 1px 0 rgba(1, 13, 148, 0.08);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
+  translate: 0 -100%;
+  visibility: hidden;
+  transition: translate 0.35s $ease, visibility 0s linear 0.35s;
 
   &.is-visible {
-    opacity: 1;
+    translate: 0 0;
+    visibility: visible;
+    transition: translate 0.35s $ease, visibility 0s;
   }
 
   @include until($bp-md) {
-    height: 70px;
+    height: 64px;
+  }
+}
+
+.oiseau-nav__lien {
+  display: block;
+  height: 54px;
+
+  img {
+    display: block;
+    width: auto;
+    height: 100%;
+    transition: transform 0.3s $ease;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.06);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgb(var(--c-blue));
+    outline-offset: 4px;
+  }
+
+  @include until($bp-md) {
+    height: 46px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .oiseau img,
-  .oiseau-barre {
-    transition: none;
+  .oiseau-nav,
+  .oiseau-nav.is-visible {
+    transition: visibility 0s;
   }
 }

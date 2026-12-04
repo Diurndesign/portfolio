@@ -211,14 +211,9 @@
     <!-- ===================== HERO ===================== -->
     <header class="hero hero--feuille" id="accueil">
       <!-- Le hero comme une feuille de Canson bleue posée sur un fond blanc :
-           repères d'impression aux coins, petits textes en police à chasse
-           fixe, le nom en relief ton sur ton. Le gypaète (plus bas, .oiseau)
-           est posé au centre et monte en haut de la page au défilement. -->
+           petits textes en police à chasse fixe dans les coins, le nom en
+           relief ton sur ton et le gypaète posé au centre. -->
       <div class="feuille">
-        <span class="feuille__repere feuille__repere--hg" aria-hidden="true"></span>
-        <span class="feuille__repere feuille__repere--hd" aria-hidden="true"></span>
-        <span class="feuille__repere feuille__repere--bg" aria-hidden="true"></span>
-        <span class="feuille__repere feuille__repere--bd" aria-hidden="true"></span>
 
         <h1 class="feuille__coin feuille__coin--hg">
           Diurn Studio, studio de design à&nbsp;Nice<br />
@@ -234,6 +229,7 @@
              pour que modules/caps.js ne touche pas aux capitales ornées -->
         <div class="feuille__centre" aria-hidden="true">
           <span class="feuille__nom" data-text="DiUrN"></span>
+          <img class="feuille__oiseau" src="/img/gypaete-blanc-v1.webp" alt="" width="773" height="811" fetchpriority="high" />
         </div>
 
         <p class="feuille__phrase">
@@ -251,15 +247,14 @@
       </div>
     </header>
 
-    <!-- Le gypaète : au centre de la feuille au repos, il rétrécit et monte
-         en haut de la page quand on fait défiler (modules/oiseau.js). Blanc
-         sur la feuille, bleu sur la bande blanche une fois la feuille passée.
-         Un clic ramène en haut. -->
-    <div class="oiseau-barre" aria-hidden="true"></div>
-    <a class="oiseau" href="#accueil" aria-label="Diurn Studio, revenir en haut de la page">
-      <img class="oiseau__blanc" src="/img/gypaete-blanc-v1.webp" alt="" width="773" height="811" fetchpriority="high" />
-      <img class="oiseau__bleu" src="/img/gypaete-bleu-v1.webp" alt="" width="773" height="811" loading="lazy" />
-    </a>
+    <!-- Barre du haut : dès que le gypaète de la feuille n'est plus à
+         l'écran, il réapparaît ici, en petit (modules/oiseau.js). Un clic
+         ramène en haut de la page. -->
+    <div class="oiseau-nav" aria-hidden="true">
+      <a class="oiseau-nav__lien" href="#accueil" tabindex="-1" aria-label="Diurn Studio, revenir en haut de la page">
+        <img src="/img/gypaete-bleu-v1.webp" alt="" width="773" height="811" loading="lazy" />
+      </a>
+    </div>
 
     <!-- ===================== SECTIONS (placeholders) ===================== -->
     <main id="main">
