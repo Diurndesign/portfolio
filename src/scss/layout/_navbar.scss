@@ -254,16 +254,18 @@
 // Le lien a la taille du vautour au repos ; l'image, plus grande (elle
 // garde la place des ailes quand elles montent ou plongent pendant
 // l'animation, modules/logo-vol.js), déborde autour sans pousser le
-// menu. Repères en % mesurés sur vautour-diurn-v2.webp (473 × 308) : le
-// vautour au repos y occupe 340 × 210 px, à 57 px du bord gauche et 45
-// px du haut.
+// menu. Repères en % mesurés sur le cadre d'origine (473 × 308, réduit
+// en 332 × 216 dans vautour-diurn-v3.webp) : le vautour au repos y occupe
+// 340 × 210 px, à 57 px du bord gauche et 45 px du haut. Pendant
+// l'animation, un <canvas> prend exactement la place de l'image.
 .site-logo {
   position: relative;
   display: block;
   height: $nav-logo-h;
   aspect-ratio: 340 / 210;
 
-  img {
+  img,
+  canvas {
     position: absolute;
     left: -16.76%; // 57 / 340
     top: -21.43%; // 45 / 210
@@ -273,6 +275,20 @@
     // logo source noir : blanc sur fond foncé, noir sur fond clair
     filter: invert(1);
     transition: filter $transition, transform 0.3s $ease;
+  }
+
+  canvas {
+    visibility: hidden;
+  }
+
+  &.is-flying {
+    img {
+      visibility: hidden;
+    }
+
+    canvas {
+      visibility: visible;
+    }
   }
 
   &:hover img,
@@ -285,11 +301,13 @@
     outline-offset: 4px;
   }
 
-  &.is-on-light img {
+  &.is-on-light img,
+  &.is-on-light canvas {
     filter: none;
   }
 
-  &.is-on-dark img {
+  &.is-on-dark img,
+  &.is-on-dark canvas {
     filter: invert(1);
   }
 
