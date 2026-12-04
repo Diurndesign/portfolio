@@ -136,30 +136,50 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 // Le nom en relief, ton sur ton, comme un gaufrage dans le papier
-// Le logo principal, aux proportions du logo : l'oiseau mesure 4 x,
-// un écart de 0,42 x, puis le nom (4,8 x de large).
+// Le gypaète au milieu du nom. --u vaut un pixel du fichier du logo :
+// les lettres gardent l'échelle exacte du logotype (petites capitales
+// de 539 u), l'oiseau mesure 4,4 fois cette hauteur.
 .feuille__centre {
-  --x: clamp(40px, min(6.8svh, 5.6vw), 82px);
+  --u: min(calc(76vw / 7600), calc(50svh / 2372));
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--x) * 0.42);
-  padding-bottom: calc(var(--x) * 1.5); // l'ensemble remonte un peu au-dessus de la phrase
+  gap: calc(var(--u) * 260);
+  padding-bottom: calc(var(--u) * 520); // au-dessus de la phrase du bas
   pointer-events: none;
   color: #fff;
 }
 
 .feuille__oiseau {
   display: block;
+  flex: none;
   width: auto;
-  height: calc(var(--x) * 4);
+  height: calc(var(--u) * 2372);
 }
 
-.feuille__nom {
-  width: calc(var(--x) * 4.81);
+.feuille__mot {
+  display: block;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--mot) center / contain no-repeat;
+  mask: var(--mot) center / contain no-repeat;
+
+  // les deux mots posés sur la même ligne de base, au niveau du ventre de l'oiseau
+  &--diurn {
+    --mot: url("/img/logo-diurn-diurn-v1.png");
+    width: calc(var(--u) * 2529);
+    aspect-ratio: 1000 / 381;
+    translate: 0 calc(var(--u) * 196);
+  }
+
+  &--studio {
+    --mot: url("/img/logo-diurn-studio-v1.png");
+    width: calc(var(--u) * 2169);
+    aspect-ratio: 800 / 319;
+    translate: 0 calc(var(--u) * 225);
+  }
 }
 
 .feuille__phrase {
@@ -303,8 +323,15 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 
   .feuille__centre {
-    --x: clamp(30px, min(5.4svh, 10vw), 52px);
+    --u: min(calc(64vw / 2529), calc(46svh / 4300));
+    flex-direction: column;
+    gap: calc(var(--u) * 110);
     padding: 12px 0;
+  }
+
+  .feuille__mot--diurn,
+  .feuille__mot--studio {
+    translate: none;
   }
 
   .feuille__coin--hg {
