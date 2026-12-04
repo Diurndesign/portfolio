@@ -7,6 +7,7 @@ import "./modules/consent.js";
 import "./modules/contact-form.js";
 import "./modules/about-photo.js";
 import "./modules/hero-card.js";
+import "./modules/hero-reel.js";
 import "./modules/track.js";
 import "./modules/calendly.js";
 import "./modules/article-toc.js";

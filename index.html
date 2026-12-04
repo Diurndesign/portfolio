@@ -229,17 +229,94 @@
           </p>
         </div>
 
-        <!-- Le logo Diurn Studio en grand, dans la colonne de droite -->
-        <div class="hero__mark">
-          <img
-            src="/img/logo-diurn-grand-blanc-1400.webp"
-            srcset="/img/logo-diurn-grand-blanc-720.webp 720w, /img/logo-diurn-grand-blanc-1400.webp 1400w"
-            sizes="(min-width: 1024px) 42vw, 80vw"
-            alt="Diurn Studio"
-            width="1400"
-            height="890"
-            fetchpriority="high"
-          />
+        <!-- Diaporama : une photo de chaque projet, qui change toutes les
+             2 secondes (modules/hero-reel.js) ; chaque photo mène à son
+             étude de cas -->
+        <div class="hero__reel" data-reel role="region" aria-roledescription="carrousel" aria-label="Projets du studio">
+          <a class="hero__slide is-active" href="/realisations/duova">
+            <img
+              src="/img/hero/diaporama/duova-1200.webp"
+              srcset="/img/hero/diaporama/duova-640.webp 640w, /img/hero/diaporama/duova-1200.webp 1200w"
+              sizes="(min-width: 1024px) 42vw, 86vw"
+              alt="Le tableau de bord de Duova sur ordinateur"
+              width="1200"
+              height="900"
+              fetchpriority="high"
+            />
+            <span class="hero__slide-name">Duova</span>
+          </a>
+          <a class="hero__slide" href="/realisations/beauty-corner" aria-hidden="true" tabindex="-1">
+            <img
+              src="/img/hero/diaporama/beauty-corner-1200.webp"
+              srcset="/img/hero/diaporama/beauty-corner-640.webp 640w, /img/hero/diaporama/beauty-corner-1200.webp 1200w"
+              sizes="(min-width: 1024px) 42vw, 86vw"
+              alt="Aperçu du site The Beauty Corner by Alex, institut de beauté à Nice, sur ordinateur et mobile"
+              width="1200"
+              height="900"
+              fetchpriority="low" decoding="async"
+            />
+            <span class="hero__slide-name">Beauty Corner</span>
+          </a>
+          <a class="hero__slide" href="/realisations/gdunan" aria-hidden="true" tabindex="-1">
+            <img
+              src="/img/hero/diaporama/gdunan-1200.webp"
+              srcset="/img/hero/diaporama/gdunan-640.webp 640w, /img/hero/diaporama/gdunan-1200.webp 1200w"
+              sizes="(min-width: 1024px) 42vw, 86vw"
+              alt="Site internet Gdunan présenté sur un ordinateur portable"
+              width="1200"
+              height="900"
+              fetchpriority="low" decoding="async"
+            />
+            <span class="hero__slide-name">Gdunan</span>
+          </a>
+          <a class="hero__slide" href="/realisations/pressing-azur-eco" aria-hidden="true" tabindex="-1">
+            <img
+              src="/img/hero/diaporama/pressing-azur-eco-1200.webp"
+              srcset="/img/hero/diaporama/pressing-azur-eco-640.webp 640w, /img/hero/diaporama/pressing-azur-eco-1200.webp 1200w"
+              sizes="(min-width: 1024px) 42vw, 86vw"
+              alt="Emblème du Pressing Azur Eco"
+              width="1200"
+              height="900"
+              fetchpriority="low" decoding="async"
+            />
+            <span class="hero__slide-name">Azur Eco</span>
+          </a>
+          <a class="hero__slide" href="/realisations/tournoi-judo-monaco" aria-hidden="true" tabindex="-1">
+            <img
+              src="/img/hero/diaporama/tournoi-judo-monaco-1200.webp"
+              srcset="/img/hero/diaporama/tournoi-judo-monaco-640.webp 640w, /img/hero/diaporama/tournoi-judo-monaco-1200.webp 1200w"
+              sizes="(min-width: 1024px) 42vw, 86vw"
+              alt="Combat de judo, Tournoi International de Judo de Monaco"
+              width="1200"
+              height="900"
+              fetchpriority="low" decoding="async"
+            />
+            <span class="hero__slide-name">TijM</span>
+          </a>
+          <a class="hero__slide" href="/realisations/elo-ab" aria-hidden="true" tabindex="-1">
+            <img
+              src="/img/hero/diaporama/elo-ab-1200.webp"
+              srcset="/img/hero/diaporama/elo-ab-640.webp 640w, /img/hero/diaporama/elo-ab-1200.webp 1200w"
+              sizes="(min-width: 1024px) 42vw, 86vw"
+              alt="Logo Elo posé sur du marbre avec un ruban gansé griffé"
+              width="1200"
+              height="900"
+              fetchpriority="low" decoding="async"
+            />
+            <span class="hero__slide-name">Elo Ab</span>
+          </a>
+          <a class="hero__slide" href="/realisations/ewa-flr" aria-hidden="true" tabindex="-1">
+            <img
+              src="/img/hero/diaporama/ewa-flr-1200.webp"
+              srcset="/img/hero/diaporama/ewa-flr-640.webp 640w, /img/hero/diaporama/ewa-flr-1200.webp 1200w"
+              sizes="(min-width: 1024px) 42vw, 86vw"
+              alt="Univers de marque Ewa FLR : tote bag, menu et légumes de saison"
+              width="1200"
+              height="900"
+              fetchpriority="low" decoding="async"
+            />
+            <span class="hero__slide-name">Ewa FLR</span>
+          </a>
         </div>
       </div>
 
