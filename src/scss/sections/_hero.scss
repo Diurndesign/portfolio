@@ -765,31 +765,23 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
 // ============================================================
 // Mobile d'abord : l'accroche, les boutons et la preuve, puis la carte.
 // À partir de 1024 px : texte à gauche, carte à droite.
+// Les photos des projets en haut, sur la moitié de l'écran, et le texte
+// dessous (le texte reste premier dans le HTML : le h1 est lu d'abord)
 .hero__inner--split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-content: center;
-  gap: clamp(2rem, 5vh, 3rem);
-  padding-top: clamp(1.5rem, 4vh, 2.5rem); // sous l'en-tête
+  justify-items: stretch;
+  align-content: start;
+  gap: clamp(1.5rem, 4vh, 2.75rem);
+  min-height: 0;
+  padding-top: clamp(0.75rem, 2vh, 1.5rem); // sous l'en-tête
   padding-bottom: clamp(2rem, 6vh, 4rem);
-
-  @include from($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-    justify-items: stretch;
-    align-items: center;
-    gap: clamp(2.5rem, 5vw, 5rem);
-    padding-top: 0;
-  }
 }
 
 .hero__text {
-  width: min(760px, calc(100vw - 2.5rem));
+  width: 100%;
+  max-width: 760px;
   text-align: left;
-
-  @include from($bp-lg) {
-    width: auto;
-  }
 }
 
 // Titre de la page (h1) : le studio et ce qu'il fait, en petites capitales
@@ -847,31 +839,37 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Diaporama des projets : un rectangle (4:3) où une photo de chaque projet
-// apparaît en fondu toutes les 2 secondes (modules/hero-reel.js), avec le
-// nom du projet en bas. Chaque photo mène à son étude de cas. Sous le
-// texte sur mobile et tablette, dans la colonne de droite sur ordinateur.
+// Diaporama des projets : la moitié de la hauteur de l'écran, toute la
+// largeur, au-dessus du texte. Une photo de chaque projet y apparaît en
+// fondu toutes les 2 secondes (modules/hero-reel.js), avec le nom du
+// projet en bas ; chaque photo mène à son étude de cas. Photos
+// panoramiques (2:1) dès la tablette, 4:3 sur téléphone.
 .hero__reel {
+  order: -1;
   position: relative;
-  width: min(440px, 100%);
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  height: 50vh;
+  height: 50svh;
+  min-height: 260px;
   overflow: hidden;
   border-radius: 4px;
   background: rgb(var(--c-blue-night));
   box-shadow: 0 30px 60px -28px rgba(0, 0, 20, 0.7);
   animation: hero-reveal 1.1s $ease both;
   animation-delay: 0.45s;
-
-  @include from($bp-lg) {
-    justify-self: end;
-    width: min(620px, 100%);
-  }
 }
 
 .hero__slide {
   position: absolute;
   inset: 0;
   display: block;
+
+  picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
   opacity: 0;
   transition: opacity 0.6s ease;
 
@@ -882,7 +880,12 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     opacity: 1;
     transition: none;
 
-    .hero__slide-name {
+    // Cadrage : le titre du site Beauty Corner est en haut de sa photo
+.hero__slide[href$="beauty-corner"] img {
+  object-position: center 15%;
+}
+
+.hero__slide-name {
       opacity: 0;
     }
   }
