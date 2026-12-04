@@ -421,6 +421,7 @@ export const caseStudies = [
         ],
         images: [
           { src: "/img/realisations/diurn-studio/planche-couverture-v2.webp", alt: "Planche de couverture de la direction artistique : le gypaète et le nom Diurn Studio en crème sur le bleu papier", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/situation-cartes-v2.webp", alt: "Deux cartes de visite en papier coton bleu : le gypaète et le nom imprimés en crème au recto, les coordonnées au verso", width: 1536, height: 1024, full: true },
           { src: "/img/realisations/diurn-studio/planche-declinaisons-v2.webp", alt: "Les déclinaisons du logo : principale, claire, nuit, horizontale, logo court, emblème seul, nom seul, gravure, avatar et favicon", width: 1800, height: 1273, full: true },
         ],
       },
@@ -534,8 +535,27 @@ export const caseStudies = [
       },
       {
         type: "chapter",
-        id: "resultat",
+        id: "situation",
         num: "07",
+        label: "Mises en situation",
+        heading: "La marque dans la ville.",
+        paragraphs: [
+          "Pour voir la marque vivre, je l'ai posée sur les objets du studio&nbsp;: la carte de visite, la plaque en laiton, la papeterie, le tote bag, une affiche dans le Vieux Nice, le site sur téléphone et le mug du matin.",
+          "Ce sont des mises en situation&nbsp;: des scènes composées pour montrer la marque en usage, avant que chaque objet existe.",
+        ],
+        images: [
+          { src: "/img/realisations/diurn-studio/situation-plaque-v2.webp", alt: "Plaque en laiton gravée du logo horizontal, le gypaète et le nom remplis d'émail bleu, sur un mur en pierre à Nice", width: 1536, height: 1024, full: true },
+          { src: "/img/realisations/diurn-studio/situation-papeterie-v2.webp", alt: "Papier à en-tête et enveloppe crème au logo bleu, carnet bleu gaufré du gypaète", width: 1536, height: 1024, full: true },
+          { src: "/img/realisations/diurn-studio/situation-affiche-v2.webp", alt: "Affiche Diurn Studio avec le gypaète sur un mur ocre d'une ruelle du Vieux Nice", width: 1024, height: 1280 },
+          { src: "/img/realisations/diurn-studio/situation-tote-v2.webp", alt: "Tote bag en coton écru imprimé du gypaète et du nom en bleu", width: 1024, height: 1280 },
+          { src: "/img/realisations/diurn-studio/situation-telephone-v2.webp", alt: "Deux iPhone posés sur un papier crème : l'accueil de diurnstudio.fr, la feuille bleue et le gypaète, et la grille des projets avec le gypaète dans la barre", width: 1024, height: 1280 },
+          { src: "/img/realisations/diurn-studio/situation-mug-v2.webp", alt: "Mug en céramique bleu mat, logo court imprimé en crème", width: 1536, height: 1024 },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "resultat",
+        num: "08",
         label: "Le résultat",
         heading: "Une seule voix, partout.",
         paragraphs: [

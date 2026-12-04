@@ -280,3 +280,91 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     transition: visibility 0s;
   }
 }
+
+// ------------------------------------------------------------
+//  Téléphone : une seule colonne, rien qui déborde
+// ------------------------------------------------------------
+// Le menu tient sur une ligne en haut ; au centre, le nom et le gypaète ;
+// dessous, le titre pour Google, la phrase et « Voir les projets » ;
+// en bas, Instagram et l'email. Le nom est réduit pour tenir dans la
+// feuille, boucle du D et queue du N comprises.
+@include until($bp-md) {
+  .feuille {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 22px 74px;
+    text-align: center;
+  }
+
+  .feuille__menu {
+    order: 1;
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+
+    a {
+      display: inline-block;
+      margin: 0;
+    }
+  }
+
+  .feuille__centre {
+    order: 2;
+    position: relative;
+    inset: auto;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .feuille__nom::before {
+    font-size: 31vw;
+  }
+
+  .feuille__oiseau {
+    height: clamp(140px, 24svh, 200px);
+  }
+
+  .feuille__coin--hg {
+    order: 3;
+    position: static;
+    max-width: none;
+    margin: 0 auto 18px;
+    font-size: 10px;
+    line-height: 1.6;
+    opacity: 0.8;
+    text-wrap: balance;
+  }
+
+  .feuille__phrase {
+    order: 4;
+    position: static;
+    padding: 0;
+    max-width: 17ch;
+    margin: 0 auto;
+    font-size: 21px;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .feuille__voir {
+    white-space: nowrap;
+  }
+
+  .feuille__coin--bg,
+  .feuille__coin--bd {
+    top: auto;
+    bottom: 26px;
+  }
+
+  .feuille__coin--bg {
+    left: 22px;
+  }
+
+  .feuille__coin--bd {
+    right: 22px;
+  }
+}

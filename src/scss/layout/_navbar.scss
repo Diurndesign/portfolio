@@ -249,51 +249,41 @@
 }
 
 // ============================================================
-//  Logo de l'en-tête : le vautour, au centre de la ligne
+//  Logo de l'en-tête : le gypaète, au centre de la ligne
 // ============================================================
-// Le lien a la taille du vautour au repos ; l'image, plus grande (elle
-// garde la place des ailes quand elles montent ou plongent pendant
-// l'animation, modules/logo-vol.js), déborde autour sans pousser le
-// menu. Repères en % mesurés sur le cadre d'origine (473 × 308, réduit
-// en 332 × 216 dans vautour-diurn-v3.webp) : le vautour au repos y occupe
-// 340 × 210 px, à 57 px du bord gauche et 45 px du haut. Pendant
-// l'animation, un <canvas> prend exactement la place de l'image.
+// Deux images superposées : le gypaète blanc sur les fonds foncés, le
+// gypaète bleu sur les fonds clairs (classes is-on-dark / is-on-light
+// posées par modules/scroll-nav.js).
 .site-logo {
   position: relative;
   display: block;
   height: $nav-logo-h;
-  aspect-ratio: 340 / 210;
+  aspect-ratio: 773 / 811;
 
-  img,
-  canvas {
+  img {
     position: absolute;
-    left: -16.76%; // 57 / 340
-    top: -21.43%; // 45 / 210
-    width: 139.12%; // 473 / 340
+    inset: 0;
+    width: 100%;
+    height: 100%;
     max-width: none;
-    height: auto;
-    // logo source noir : blanc sur fond foncé, noir sur fond clair
-    filter: invert(1);
-    transition: filter $transition, transform 0.3s $ease;
+    transition: opacity 0.25s ease, transform 0.3s $ease;
   }
 
-  canvas {
-    visibility: hidden;
+  .site-logo__bleu {
+    opacity: 0;
   }
 
-  &.is-flying {
-    img {
-      visibility: hidden;
-    }
+  &.is-on-light .site-logo__blanc {
+    opacity: 0;
+  }
 
-    canvas {
-      visibility: visible;
-    }
+  &.is-on-light .site-logo__bleu {
+    opacity: 1;
   }
 
   &:hover img,
   &:focus-visible img {
-    transform: scale(1.04);
+    transform: scale(1.05);
   }
 
   &:focus-visible {
@@ -301,23 +291,12 @@
     outline-offset: 4px;
   }
 
-  &.is-on-light img,
-  &.is-on-light canvas {
-    filter: none;
-  }
-
-  &.is-on-dark img,
-  &.is-on-dark canvas {
-    filter: invert(1);
-  }
-
   @include until($bp-md) {
     height: $nav-logo-h-mobile;
   }
 
-  // petits téléphones (360 px) : la ligne tient sans retour
   @media (max-width: 380px) {
-    height: 38px;
+    height: 42px;
   }
 }
 
