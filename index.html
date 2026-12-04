@@ -226,11 +226,12 @@
           <a href="#contact">Contact</a>
         </nav>
 
-        <!-- Le nom écrit comme le logo (DiUrN) ; dessiné en CSS (data-text)
-             pour que modules/caps.js ne touche pas aux capitales ornées -->
+        <!-- Le gypaète au milieu du nom : DiUrN à gauche, STudio à droite
+             (les lettres du vrai logotype, dessinées par un masque) -->
         <div class="feuille__centre" aria-hidden="true">
-          <span class="feuille__nom" data-text="DiUrN"></span>
+          <span class="feuille__mot feuille__mot--diurn"></span>
           <img class="feuille__oiseau" src="/img/gypaete-blanc-v1.webp" alt="" width="773" height="811" fetchpriority="high" />
+          <span class="feuille__mot feuille__mot--studio"></span>
         </div>
 
         <p class="feuille__phrase">
@@ -282,7 +283,7 @@
             <li class="card card--bleu">
               <a class="card__btn" href="/realisations/diurn-studio">
                 <span class="card__media">
-                  <img src="/img/realisations/diurn-studio/tuile-v2.webp" alt="Le logo Diurn Studio, le gypaète barbu et le nom en Hello Paris, crème sur le bleu papier" loading="lazy" width="1200" height="900" />
+                  <img src="/img/realisations/diurn-studio/tuile-v3.webp" alt="Les cartes de visite Diurn Studio en papier coton bleu, le gypaète et le nom imprimés en crème" loading="lazy" width="1200" height="900" />
                 </span>
                 <span class="card__caption">
                   <span class="card__title">Diurn Studio</span>
@@ -630,12 +631,11 @@
                       <span class="hero__card-edge" style="--i: 6" aria-hidden="true"></span>
                       <span class="hero__card-edge" style="--i: 7" aria-hidden="true"></span>
                       <div class="hero__card-face hero__card-face--front">
-                        <!-- Nom gaufré : logotype dessiné en CSS (data-text), le nom
+                        <!-- Nom gaufré : le vrai logotype (DiUrN / STudio serrés), le nom
                              lisible reste dans le titre pour Google et les lecteurs d'écran -->
                         <p class="hero__title">
                           <span class="sr-only">Diurn Studio</span>
-                          <span class="hero__title-line" data-text="DiUrN" aria-hidden="true"></span>
-                          <span class="hero__title-line" data-text="STudio" aria-hidden="true"></span>
+                          <span class="logo-nom" aria-hidden="true"></span>
                         </p>
                         <svg class="hero__card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         <button class="hero__card-flip" type="button" aria-pressed="false">
@@ -656,8 +656,7 @@
                                le nom lisible reste pour les lecteurs d'écran) -->
                           <p class="hero__card-logo">
                             <span class="sr-only">Diurn Studio</span>
-                            <span class="hero__card-logo-line" data-text="DiUrN" aria-hidden="true"></span>
-                            <span class="hero__card-logo-line" data-text="STudio" aria-hidden="true"></span>
+                            <span class="logo-nom" aria-hidden="true"></span>
                           </p>
                           <p class="hero__card-name">Jérémy Bendenoun</p>
                           <p class="hero__card-role">Designer et développeur front-end</p>

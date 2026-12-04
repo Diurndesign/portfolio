@@ -537,19 +537,41 @@ ${cards}
 // sur une image l'ouvre en grand.
 const isPortrait = (im) => im.height > im.width * 1.05;
 
+// Une image n'est jamais agrandie au-delà de sa taille réelle.
+const natural = (im) => (im.width ? ` style="--w:${im.width}px"` : "");
+
+// La colonne finit toujours sur deux images côte à côte, à la même
+// hauteur et sans recadrage : chaque image prend une largeur
+// proportionnelle à son format.
+function colPair(images) {
+  return `              <div class="cs-col__pair">
+${images
+  .map(
+    (im) => `                <figure class="cs-col__fig cs-col__fig--pair" style="flex:${(im.width / im.height).toFixed(4)} 1 0">
+                  <img src="${im.src}" alt="${im.alt}" loading="lazy" decoding="async" width="${im.width}" height="${im.height}" data-zoom />
+                </figure>`
+  )
+  .join("\n")}
+              </div>`;
+}
+
 function colFigures(images) {
+  // Les portraits vont par deux ; un portrait seul garde toute la ligne
+  const halves = images.map((im) => !im.full && isPortrait(im));
+  if (halves.filter(Boolean).length % 2) halves[halves.lastIndexOf(true)] = false;
   return images
-    .map((im) => {
-      const half = !im.full && isPortrait(im);
+    .map((im, i) => {
+      const half = halves[i];
       const cls = `cs-col__fig${half ? " cs-col__fig--half" : ""}`;
+      const size = natural(im);
       const caption = im.caption ? `\n                <figcaption class="cs-col__caption">${im.caption}</figcaption>` : "";
       if (im.video) {
-        return `              <figure class="${cls} cs-col__fig--video">
+        return `              <figure class="${cls} cs-col__fig--video"${size}>
                 <video src="${im.video}" poster="${im.src}" width="${im.width}" height="${im.height}" muted loop playsinline preload="none" data-autoplay aria-label="${im.alt}"></video>
                 <button class="cs-fig__toggle" type="button" data-video-toggle aria-label="Mettre la vidéo en pause">Pause</button>${caption}
               </figure>`;
       }
-      return `              <figure class="${cls}">
+      return `              <figure class="${cls}"${size}>
                 <img src="${im.src}" alt="${im.alt}" loading="lazy" decoding="async" width="${im.width}" height="${im.height}" data-zoom />${caption}
               </figure>`;
     })
@@ -587,14 +609,36 @@ function renderColumn(entry) {
                 <video src="${h.video}" poster="${h.poster}" width="${h.videoWidth || 1600}" height="${h.videoHeight || 900}" muted loop playsinline preload="metadata" data-autoplay aria-label="${h.videoAlt || h.alt}"></video>
                 <button class="cs-fig__toggle" type="button" data-video-toggle aria-label="Mettre la vidéo en pause">Pause</button>
               </figure>`
-    : `              <figure class="cs-col__fig">
+    : `              <figure class="cs-col__fig"${natural(h)}>
                 <img src="${h.src}" alt="${h.alt}" width="${h.width}" height="${h.height}" fetchpriority="high" data-zoom />
               </figure>`;
   groups.push({ id: "images-hero", html: heroFig });
 
-  for (const s of (entry.sections || []).filter(hasContent)) {
+  // Les deux dernières images (hors film) forment la paire finale
+  const copy = () => (entry.sections || []).filter(hasContent).map((s) => ({ ...s, images: s.images ? [...s.images] : s.images }));
+  let sections = copy();
+  const fin = [];
+  const finFrom = new Set();
+  for (let i = sections.length - 1; i >= 0 && fin.length < 2; i--) {
+    const imgs = sections[i].images || [];
+    for (let j = imgs.length - 1; j >= 0 && fin.length < 2; j--) {
+      if (imgs[j].video) continue;
+      fin.unshift(imgs[j]);
+      imgs.splice(j, 1);
+      finFrom.add(sections[i]);
+    }
+  }
+  if (fin.length < 2) {
+    // pas assez d'images : on les rend à leur section
+    sections = copy();
+    fin.length = 0;
+    finFrom.clear();
+  }
+
+  for (const s of sections) {
     let gid = "";
-    if ((s.images && s.images.length) || s.palette) {
+    if (finFrom.has(s) && !(s.images && s.images.length) && !s.palette) gid = "images-fin";
+    else if ((s.images && s.images.length) || s.palette) {
       gid = groupId();
       const pal = s.palette ? renderPalette(s.palette) : "";
       groups.push({ id: gid, html: `${s.images && s.images.length ? colFigures(s.images) : ""}${pal ? `\n              <div class="cs-col__palette">${pal}\n              </div>` : ""}` });
@@ -677,7 +721,7 @@ ${items.join("\n")}
             </div>
           </aside>
           <div class="cs-col__media">
-${groups.map((g) => `            <div class="cs-col__group" id="${g.id}">\n${g.html}\n            </div>`).join("\n")}
+${groups.map((g) => `            <div class="cs-col__group" id="${g.id}">\n${g.html}\n            </div>`).join("\n")}${fin.length ? `\n            <div class="cs-col__group cs-col__group--fin" id="images-fin">\n${colPair(fin)}\n            </div>` : ""}
           </div>
         </div>`;
 }

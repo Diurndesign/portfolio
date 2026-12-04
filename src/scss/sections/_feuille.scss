@@ -136,47 +136,49 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 // Le nom en relief, ton sur ton, comme un gaufrage dans le papier
+// Le gypaète au milieu du nom. --u vaut un pixel du fichier du logo :
+// les lettres gardent l'échelle exacte du logotype (petites capitales
+// de 539 u), l'oiseau mesure 4,4 fois cette hauteur.
 .feuille__centre {
+  --u: min(calc(76vw / 7600), calc(50svh / 2372));
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 260);
+  padding-bottom: calc(var(--u) * 520); // au-dessus de la phrase du bas
   pointer-events: none;
-}
-
-.feuille__nom,
-.feuille__oiseau {
-  grid-area: 1 / 1;
+  color: #fff;
 }
 
 .feuille__oiseau {
   display: block;
+  flex: none;
   width: auto;
-  height: clamp(170px, 30vh, 270px);
-  transform: translate(-3%, 2%);
-
-  @include until($bp-md) {
-    height: 150px;
-  }
+  height: calc(var(--u) * 2372);
 }
 
-.feuille__nom::before {
-  content: attr(data-text);
+.feuille__mot {
   display: block;
-  font-family: $font-display;
-  font-weight: 300;
-  font-size: 27vw;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  color: rgba(255, 255, 255, 0.07);
-  text-shadow:
-    -2px -2px 1px rgba(255, 255, 255, 0.16),
-    3px 3px 3px rgba(0, 0, 40, 0.45);
-  user-select: none;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--mot) center / contain no-repeat;
+  mask: var(--mot) center / contain no-repeat;
 
-  @include until($bp-md) {
-    font-size: 38vw;
+  // les deux mots posés sur la même ligne de base, au niveau du ventre de l'oiseau
+  &--diurn {
+    --mot: url("/img/logo-diurn-diurn-v1.png");
+    width: calc(var(--u) * 2529);
+    aspect-ratio: 1000 / 381;
+    translate: 0 calc(var(--u) * 196);
+  }
+
+  &--studio {
+    --mot: url("/img/logo-diurn-studio-v1.png");
+    width: calc(var(--u) * 2169);
+    aspect-ratio: 800 / 319;
+    translate: 0 calc(var(--u) * 225);
   }
 }
 
@@ -320,12 +322,16 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     min-height: 0;
   }
 
-  .feuille__nom::before {
-    font-size: 31vw;
+  .feuille__centre {
+    --u: min(calc(64vw / 2529), calc(46svh / 4300));
+    flex-direction: column;
+    gap: calc(var(--u) * 110);
+    padding: 12px 0;
   }
 
-  .feuille__oiseau {
-    height: clamp(140px, 24svh, 200px);
+  .feuille__mot--diurn,
+  .feuille__mot--studio {
+    translate: none;
   }
 
   .feuille__coin--hg {
