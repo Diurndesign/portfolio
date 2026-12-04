@@ -1330,3 +1330,41 @@ export const caseStudies = [
     kicker: "Étude de cas · Affiche et édition · 2017",
   },
 ];
+
+// ============================================================
+//  Planches de présentation (déc. 2026)
+// ============================================================
+// Pour chaque projet, un chapitre « Les planches » placé juste avant
+// « Le résultat » : logo, couleurs et typographie, supports, mises en
+// situation. Les images sont dans public/img/realisations/<slug>/planche-*.webp
+// et viennent des PDF de planches du studio.
+const PLANCHES = {
+  "duova": [{ src: "/img/realisations/duova/planche-logo.webp", alt: "Planche Duova : le logo et ses déclinaisons sur les couleurs de la marque", width: 1800, height: 1273, full: true }, { src: "/img/realisations/duova/planche-couleurs.webp", alt: "Planche Duova : la palette et la typographie", width: 1800, height: 1273, full: true }, { src: "/img/realisations/duova/planche-situation.webp", alt: "Planche Duova : la marque en situation", width: 1800, height: 1273, full: true }, { src: "/img/realisations/duova/planche-supports.webp", alt: "Planche Duova : les supports livrés", width: 1800, height: 1273, full: true }],
+  "beauty-corner": [{ src: "/img/realisations/beauty-corner/planche-logo.webp", alt: "Planche The Beauty Corner : le logo et ses déclinaisons sur les couleurs de la marque", width: 1800, height: 1273, full: true }, { src: "/img/realisations/beauty-corner/planche-couleurs.webp", alt: "Planche The Beauty Corner : la palette et la typographie", width: 1800, height: 1273, full: true }, { src: "/img/realisations/beauty-corner/planche-situation.webp", alt: "Planche The Beauty Corner : la marque en situation", width: 1800, height: 1273, full: true }, { src: "/img/realisations/beauty-corner/planche-supports.webp", alt: "Planche The Beauty Corner : les supports livrés", width: 1800, height: 1273, full: true }],
+  "gdunan": [{ src: "/img/realisations/gdunan/planche-logo.webp", alt: "Planche Gdunan : le logo et ses déclinaisons sur les couleurs de la marque", width: 1800, height: 1273, full: true }, { src: "/img/realisations/gdunan/planche-couleurs.webp", alt: "Planche Gdunan : la palette et la typographie", width: 1800, height: 1273, full: true }, { src: "/img/realisations/gdunan/planche-situation.webp", alt: "Planche Gdunan : la marque en situation", width: 1800, height: 1273, full: true }, { src: "/img/realisations/gdunan/planche-supports.webp", alt: "Planche Gdunan : les supports livrés", width: 1800, height: 1273, full: true }],
+  "ewa-flr": [{ src: "/img/realisations/ewa-flr/planche-couleurs.webp", alt: "Planche Ewa FLR : la palette et la typographie", width: 1800, height: 1273, full: true }, { src: "/img/realisations/ewa-flr/planche-supports.webp", alt: "Planche Ewa FLR : les supports livrés", width: 1800, height: 1273, full: true }],
+  "elo-ab": [{ src: "/img/realisations/elo-ab/planche-logo.webp", alt: "Planche Elo Ab : le logo et ses déclinaisons sur les couleurs de la marque", width: 1800, height: 1273, full: true }, { src: "/img/realisations/elo-ab/planche-couleurs.webp", alt: "Planche Elo Ab : la palette et la typographie", width: 1800, height: 1273, full: true }, { src: "/img/realisations/elo-ab/planche-supports.webp", alt: "Planche Elo Ab : les supports livrés", width: 1800, height: 1273, full: true }],
+  "pressing-azur-eco": [{ src: "/img/realisations/pressing-azur-eco/planche-logo.webp", alt: "Planche Pressing Azur Eco : le logo et ses déclinaisons sur les couleurs de la marque", width: 1800, height: 1273, full: true }, { src: "/img/realisations/pressing-azur-eco/planche-couleurs.webp", alt: "Planche Pressing Azur Eco : la palette et la typographie", width: 1800, height: 1273, full: true }, { src: "/img/realisations/pressing-azur-eco/planche-situation.webp", alt: "Planche Pressing Azur Eco : la marque en situation", width: 1800, height: 1273, full: true }, { src: "/img/realisations/pressing-azur-eco/planche-supports.webp", alt: "Planche Pressing Azur Eco : les supports livrés", width: 1800, height: 1273, full: true }],
+  "tournoi-judo-monaco": [{ src: "/img/realisations/tournoi-judo-monaco/planche-couleurs.webp", alt: "Planche Tournoi International de Judo de Monaco : la palette et la typographie", width: 1800, height: 1273, full: true }, { src: "/img/realisations/tournoi-judo-monaco/planche-situation.webp", alt: "Planche Tournoi International de Judo de Monaco : la marque en situation", width: 1800, height: 1273, full: true }, { src: "/img/realisations/tournoi-judo-monaco/planche-supports.webp", alt: "Planche Tournoi International de Judo de Monaco : les supports livrés", width: 1800, height: 1273, full: true }],
+};
+
+for (const cs of caseStudies) {
+  const images = PLANCHES[cs.slug];
+  if (!images) continue;
+  const chapters = cs.sections.filter((s) => s.type === "chapter");
+  const result = chapters.find((s) => /résultat/i.test(s.label)) || chapters[chapters.length - 1];
+  const at = cs.sections.indexOf(result);
+  const num = String(Number(result.num) || chapters.length).padStart(2, "0");
+  result.num = String(Number(num) + 1).padStart(2, "0");
+  cs.sections.splice(at, 0, {
+    type: "chapter",
+    id: "planches",
+    num,
+    label: "Les planches",
+    heading: "Le projet, planche par planche.",
+    paragraphs: [
+      "Les planches de présentation réunissent ce qui fait la marque&nbsp;: le signe, ses couleurs, sa typographie et les supports, pour voir l'ensemble d'un seul regard.",
+    ],
+    images,
+  });
+}
