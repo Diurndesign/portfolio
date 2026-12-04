@@ -194,8 +194,11 @@
           <li><a href="#a-propos" class="nav__link">À propos</a></li>
         </ul>
 
-        <a href="/" class="site-logo" aria-label="Diurn Studio, retour à l'accueil">
+        <!-- Accueil : en haut de page, le nom remplace le petit vautour
+             (le grand est dans le hero) ; le vautour revient au défilement -->
+        <a href="/" class="site-logo site-logo--affiche" aria-label="Diurn Studio, retour à l'accueil">
           <img src="/img/vautour-diurn-v3.webp" alt="Diurn Studio" width="332" height="216" />
+          <span class="site-logo__mot" aria-hidden="true">Diurn Studio</span>
         </a>
 
         <a href="#contact" class="nav__link nav__link--cta">Contact</a>
@@ -213,40 +216,27 @@
       <!-- Photo de fond : ruelle du Vieux-Nice, passée en bleu -->
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="hero__inner hero__inner--split">
-        <!-- Le studio et ce qu'il fait (titre pour Google), puis une phrase
-             personnelle. Affichés sous les trois projets (placés au-dessus
-             en CSS). -->
+        <!-- Le hero comme une affiche : le studio et ce qu'il fait (titre
+             pour Google), une phrase, et le vautour en grand. Les projets
+             sont juste en dessous. -->
         <div class="hero__text">
           <h1 class="hero__kicker">
             Diurn Studio · Identité de marque et site internet à&nbsp;Nice
           </h1>
-          <p class="hero__headline">
-            Je m’exprime mieux en images qu’en mots. Chaque idée a son univers, chaque création vient de Diurn.
-          </p>
+          <p class="hero__headline">Une marque dure quand elle a une histoire.</p>
+          <p class="hero__suite">Je la dessine, puis je code le site qui la raconte.</p>
         </div>
-
-        <!-- Trois projets côte à côte, même taille : chaque image mène à
-             son étude de cas. Sur téléphone, la rangée défile au doigt. -->
-        <ul class="hero__trio" aria-label="Trois projets du studio">
-          <li class="hero__tile">
-            <a href="/realisations/beauty-corner">
-              <img src="/img/hero/trio/beauty-corner-1200.webp" srcset="/img/hero/trio/beauty-corner-600.webp 600w, /img/hero/trio/beauty-corner-1200.webp 1200w" sizes="(min-width: 768px) 34vw, 80vw" alt="Site de The Beauty Corner by Alex, institut de beauté à Nice, sur ordinateur et mobile" width="1200" height="1200" fetchpriority="high" />
-              <span class="hero__tile-name">Beauty Corner</span>
-            </a>
-          </li>
-          <li class="hero__tile">
-            <a href="/realisations/elo-ab">
-              <img src="/img/hero/trio/elo-ab-1200.webp" srcset="/img/hero/trio/elo-ab-600.webp 600w, /img/hero/trio/elo-ab-1200.webp 1200w" sizes="(min-width: 768px) 34vw, 80vw" alt="Logo Elo posé sur du marbre avec un ruban gansé griffé" width="1200" height="1200" fetchpriority="high" />
-              <span class="hero__tile-name">Elo Ab</span>
-            </a>
-          </li>
-          <li class="hero__tile">
-            <a href="/realisations/ewa-flr">
-              <img src="/img/hero/trio/ewa-flr-1200.webp" srcset="/img/hero/trio/ewa-flr-600.webp 600w, /img/hero/trio/ewa-flr-1200.webp 1200w" sizes="(min-width: 768px) 34vw, 80vw" alt="Univers de marque Ewa FLR : tablier, menu et légumes de saison" width="1200" height="1200" fetchpriority="high" />
-              <span class="hero__tile-name">Ewa FLR</span>
-            </a>
-          </li>
-        </ul>
+        <img
+          class="hero__vautour"
+          src="/img/hero/vautour-affiche-v1.webp"
+          srcset="/img/hero/vautour-affiche-600-v1.webp 600w, /img/hero/vautour-affiche-v1.webp 942w"
+          sizes="(min-width: 768px) 45vw, 92vw"
+          alt=""
+          width="942"
+          height="592"
+          fetchpriority="high"
+        />
+        <a class="hero__voir" href="#projets">Voir les projets</a>
       </div>
 
       <!-- Dégradé de transition : le bleu du hero s'évapore vers le crème
