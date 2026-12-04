@@ -35,7 +35,7 @@ Prix nets, TVA non applicable (art. 293 B du CGI). Chaque projet fait l'objet d'
 - [Pressing Azur Eco](https://www.diurnstudio.fr/realisations/pressing-azur-eco) : mascotte et identité d'un pressing de quartier.
 - [Tournoi International de Judo de Monaco](https://www.diurnstudio.fr/realisations/tournoi-judo-monaco) : affiche et magazine officiel de la 24e édition (2017).
 - [Duova](https://www.diurnstudio.fr/realisations/duova) : projet du studio, l'espace client des studios créatifs (duova.fr) ; nom, identité, interface, développement et films. Chaque client du studio y a son espace projet.
-- [Diurn Studio](https://www.diurnstudio.fr/realisations/diurn-studio) : projet du studio, l'identité de Diurn Studio ; le nom (diurne, du jour), l'emblème du vautour gravé, le nom en Hello Paris, le Bleu Diurn (#010D94) inspiré d'Yves Klein et des chaises bleues de la Promenade des Anglais.
+- [Diurn Studio](https://www.diurnstudio.fr/realisations/diurn-studio) : projet du studio, l'identité de Diurn Studio ; le nom (diurne, du jour), l'emblème du gypaète barbu, le nom en Hello Paris, le Bleu Diurn (#010D94) inspiré d'Yves Klein et des chaises bleues de la Promenade des Anglais.
 - Atelier Chaux : projet du studio, le site et l'espace d'administration d'un studio d'architecture intérieure fictif, pour montrer ce qu'un site d'architecte peut faire.
 
 ## Journal
