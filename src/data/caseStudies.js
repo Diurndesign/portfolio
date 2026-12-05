@@ -764,6 +764,9 @@ export const caseStudies = [
         paragraphs: [
           "Deux lettres réduites à l'essentiel, assez simples pour être lisibles en petit sur un écran de téléphone et assez fortes pour tenir seules sur un support imprimé.",
         ],
+        images: [
+          { src: "/img/projets/gd-avant-apres.webp", alt: "Avant et après : l'ancien logo rond de Gdunan à côté du nouveau monogramme GD gaufré sur une carte de visite noire", width: 1600, height: 900, full: true },
+        ],
       },
       {
         type: "chapter",
@@ -772,9 +775,15 @@ export const caseStudies = [
         heading: "Un site internet dessiné et codé.",
         paragraphs: [
           "J'ai mené la conception et la direction artistique du site, puis son développement. Il avait été pensé aussi soigneusement pour le mobile que pour l'ordinateur.",
+          "Le site s'ouvrait sur une page d'accueil en sections&nbsp;: une vidéo des pièces en marbre, le mobilier, les projets, le contact et les collaborateurs. Chaque pièce de mobilier avait sa page, et les six projets d'architecture suivaient la même trame&nbsp;: une image d'en-tête, une galerie, puis la fiche du projet.",
         ],
         images: [
-          { src: "/img/projets/gd-3.webp", alt: "Site internet Gdunan affiché sur mobile", width: 1000, height: 563, full: true },
+          { src: "/img/projets/gd-site-mobile.webp", alt: "Site Gdunan sur trois téléphones : l'accueil avec la vidéo, la page de l'applique L 001 et un projet d'appartement", width: 1600, height: 1067, full: true },
+          { src: "/img/projets/gd-plan-du-site.webp", alt: "Plan du site Gdunan : la page d'accueil et ses six sections, reliées aux pages produits L 001 et S 001 et aux six pages projets", width: 1600, height: 1167, full: true },
+          { src: "/img/projets/gd-parcours-accueil.webp", alt: "La page d'accueil Gdunan sur mobile, de haut en bas, en six écrans", width: 1600, height: 833, full: true },
+          { src: "/img/projets/gd-navigation-mobile.webp", alt: "Navigation mobile du site Gdunan : le menu ouvert, la section Projets, puis une page projet", width: 1600, height: 1067, full: true },
+          { src: "/img/projets/gd-pages-projets.webp", alt: "Les six pages projets du site Gdunan sur mobile", width: 1600, height: 840, full: true },
+          { src: "/img/projets/gd-ordinateur-mobile.webp", alt: "La section Mobilier du site Gdunan sur ordinateur et sur téléphone", width: 1600, height: 1067, full: true },
         ],
       },
       {
@@ -797,6 +806,9 @@ export const caseStudies = [
         heading: "Un shooting photo dédié.",
         paragraphs: [
           "Des images sombres et texturées, prises au plus près du travail de la matière, utilisées sur le site et dans la communication de la marque.",
+        ],
+        images: [
+          { src: "/img/projets/gd-pages-mobilier.webp", alt: "Les pages de l'applique L 001 et du tabouret S 001 sur trois téléphones, devant une photo d'atelier", width: 1600, height: 1067, full: true },
         ],
       },
       {
