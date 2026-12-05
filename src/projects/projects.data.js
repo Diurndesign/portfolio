@@ -206,7 +206,7 @@ export const projects = [
           { src: "/img/realisations/pressing-azur-eco/logo.webp", alt: "Logo complet Pressing Azur Eco", width: 1080, height: 1350 },
           { src: "/img/realisations/pressing-azur-eco/embleme-clair.webp", alt: "Emblème Azur Eco", width: 1080, height: 1350 },
           { src: "/img/realisations/pressing-azur-eco/planche.webp", alt: "Planche : alphabet, couleurs et déclinaisons", width: 1080, height: 1350 },
-          { src: "/img/realisations/pressing-azur-eco/tickets-de-depot.webp", alt: "Tickets de dépôt Azur Eco, le logo et l'emblème", width: 1536, height: 1024 },
+          { src: "/img/realisations/pressing-azur-eco/tickets-de-depot-v2.webp", alt: "Tickets de dépôt Azur Eco, le logo et l'emblème", width: 2304, height: 1536 },
         ],
       },
     },

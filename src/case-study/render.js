@@ -538,7 +538,9 @@ ${cards}
 const isPortrait = (im) => im.height > im.width * 1.05;
 
 // Une image n'est jamais agrandie au-delà de sa taille réelle.
-const natural = (im) => (im.width ? ` style="--w:${im.width}px"` : "");
+// display : largeur d'affichage plus petite, pour une image qui doit rester
+// nette sur les écrans haute densité (Retina).
+const natural = (im) => (im.width ? ` style="--w:${im.display || im.width}px"` : "");
 
 // La colonne finit toujours sur deux images côte à côte, à la même
 // hauteur et sans recadrage : chaque image prend une largeur
