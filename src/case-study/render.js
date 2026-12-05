@@ -721,7 +721,7 @@ ${s.paragraphs.filter(filled).map((t) => `                ${p(t)}`).join("\n")}
     .map((f) => `              <div><dt>${f.label}</dt><dd>${f.value}</dd></div>`)
     .join("\n");
   const live = entry.live
-    ? `\n            <a class="cs-col__live" href="${entry.live.url}" target="_blank" rel="noopener">${entry.live.label} <span aria-hidden="true">↗</span></a>`
+    ? `\n            <a class="cs-col__live" href="${entry.live.url}" target="_blank" rel="noopener">${entry.live.label}</a>`
     : "";
 
   return `        <div class="cs-col">
