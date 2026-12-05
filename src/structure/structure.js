@@ -6,7 +6,7 @@
 // table : aucune page ne les écrit à la main.
 //
 //   Accueil
-//   ├── Réalisations ─ études de cas
+//   ├── Projets (grille de l'accueil) ─ études de cas
 //   ├── Services ─ identité de marque, sites internet, prix
 //   ├── Journal ─ articles
 //   ├── Tester votre site (hors menu et hors Google, pour la prospection)
@@ -19,7 +19,8 @@ export const SITE = "https://www.diurnstudio.fr";
 
 // chemin → [libellé du fil d'Ariane, chemin du parent]
 export const NODES = {
-  "/realisations": ["Réalisations", "/"],
+  // les projets vivent dans la grille de l'accueil (plus de page /realisations)
+  "/#projets": ["Projets", "/"],
   "/services": ["Services", "/"],
   "/blog": ["Journal", "/"],
   "/diagnostic-site-gratuit": ["Tester votre site", "/"],
@@ -40,7 +41,7 @@ export const NODES = {
 };
 
 for (const c of caseStudies) {
-  NODES[`/realisations/${c.slug}`] = [c.breadcrumb, "/realisations"];
+  NODES[`/realisations/${c.slug}`] = [c.breadcrumb, "/#projets"];
 }
 
 const decode = (s) =>
