@@ -23,6 +23,12 @@ $nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   // l'oiseau sur « Projets ».
   --logo-h: calc(var(--nav-h) - 22px);
   --logo-w: calc(var(--logo-h) * 773 / 811);
+
+  // sur mobile, un oiseau plus petit laisse de l'air entre les liens
+  @include until($bp-md) {
+    --logo-h: calc(var(--nav-h) - 34px);
+  }
+
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--logo-w) minmax(0, 1fr);
   align-items: center;

@@ -1229,7 +1229,7 @@ export const caseStudies = [
     slug: "freres-dencre",
     seo: {
       title: "Vidéo d'événement à Nice : Frères d'Encre | Diurn Studio",
-      description: "Trois films verticaux et deux carrousels Instagram pour Frères d'Encre, salon de tatouage à Nice : l'équipe, une soirée flash, le Mama Shelter, Shadow et Hominum.",
+      description: "Trois films de présentation d'événements et deux carrousels Instagram pour Frères d'Encre, salon de tatouage à Nice : deux soirées au PAM, une au Mama Shelter, Shadow et Hominum.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-freres-dencre.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/freres-dencre",
     },
@@ -1237,17 +1237,18 @@ export const caseStudies = [
     cat: "Vidéo · Réseaux sociaux",
     kicker: "Étude de cas · Vidéo d'événement · 2026",
     h1: "Frères d'Encre : trois films d'événement pour un salon de tatouage à Nice",
-    intro: "Un salon de tatouage vit autant de ses soirées que de ses rendez-vous. Pour Frères d'Encre, rue Arson à Nice, j'ai filmé et monté trois vidéos verticales&nbsp;: le portrait de l'équipe, une soirée flash au PAM et l'événement de début d'année au Mama Shelter. J'ai aussi conçu les carrousels de présentation de deux tatoueurs du salon, Shadow et Hominum. Des formats pensés pour Instagram, qui montrent les artistes au travail.",
+    intro: "Un salon de tatouage vit autant de ses soirées que de ses rendez-vous. Pour Frères d'Encre, rue Arson à Nice, j'ai filmé et monté trois vidéos de présentation d'événements&nbsp;: deux soirées au PAM et la soirée de début d'année au Mama Shelter. J'ai aussi conçu les carrousels de présentation de deux tatoueurs du salon, Shadow et Hominum. Des formats pensés pour Instagram, qui montrent les artistes au travail.",
+    // la carte de l'accueil (noir et blanc) ; dans la page, les trois films complets ouvrent la colonne
     hero: {
-      src: "/img/realisations/freres-dencre/triptyque.webp",
-      alt: "Trois films côte à côte : un tatoueur en noir et blanc, un tatouage en cours pendant la soirée flash, un cocktail servi au bar du Mama Shelter",
-      width: 1518,
+      src: "/img/realisations/freres-dencre/tuile-freres-dencre-nb.webp",
+      alt: "Trois plans des films Frères d'Encre côte à côte, en noir et blanc",
+      width: 1200,
       height: 900,
-      video: "/img/realisations/freres-dencre/triptyque.mp4",
-      poster: "/img/realisations/freres-dencre/triptyque.webp",
-      videoWidth: 1518,
-      videoHeight: 900,
-      videoAlt: "Extraits des trois films Frères d'Encre, côte à côte : le portrait de l'équipe, la soirée flash au PAM et l'événement au Mama Shelter",
+      row: [
+        { src: "/img/realisations/freres-dencre/film-la-team.webp", video: "/img/realisations/freres-dencre/film-la-team.mp4", alt: "Film de présentation au PAM : les artistes de Frères d'Encre, en noir et blanc, filmés au grand angle", width: 720, height: 1280 },
+        { src: "/img/realisations/freres-dencre/film-soiree-flash-pam.webp", video: "/img/realisations/freres-dencre/film-soiree-flash-pam.mp4", alt: "Film de la soirée flash au PAM : les tatoueurs de Frères d'Encre au travail, les motifs sur la peau", width: 720, height: 1280 },
+        { src: "/img/realisations/freres-dencre/film-mama-shelter.webp", video: "/img/realisations/freres-dencre/film-mama-shelter.mp4", alt: "Film de l'événement au Mama Shelter : l'arrivée, le bar, les cocktails et l'équipe Frères d'Encre", width: 720, height: 1280 },
+      ],
     },
     facts: [
       { label: "Client", value: "Frères d'Encre" },
@@ -1275,7 +1276,7 @@ export const caseStudies = [
           {
             title: "En chiffres",
             figures: [
-              { value: "3 films", label: "l'équipe, une soirée flash et un événement" },
+              { value: "3 films", label: "deux soirées au PAM, une au Mama Shelter" },
               { value: "2 min 08", label: "de montage au total" },
               { value: "13 visuels", label: "pour les carrousels de Shadow et d'Hominum" },
             ],
@@ -1286,17 +1287,12 @@ export const caseStudies = [
         type: "chapter",
         num: "01",
         label: "Les films",
-        heading: "Trois films verticaux, trois moments du salon.",
+        heading: "Trois films pour présenter les événements du salon.",
         paragraphs: [
-          "<strong>La team.</strong> Un portrait de l'équipe en treize secondes, en noir et blanc, tourné au grand angle devant le salon&nbsp;: un plan par artiste, des mouvements rapides, une image qui accroche dès la première seconde.",
-          "<strong>La soirée flash au PAM.</strong> Les artistes tatouent des motifs dessinés à l'avance, l'un après l'autre. J'ai filmé les mains, les machines, les dessins qui apparaissent sur la peau et l'ambiance de la salle&nbsp;; le montage suit le rythme de la soirée.",
+          "Frères d'Encre organise des soirées hors du salon. Ces trois films les présentent&nbsp;: deux ont été tournés au PAM, le troisième au Mama Shelter. Publiés en format vertical sur Instagram, ils montrent à ceux qui n'étaient pas là ce qu'ils ont manqué, et donnent envie de venir à la prochaine soirée.",
+          "<strong>L'équipe, au PAM.</strong> Les artistes présentés un par un, en noir et blanc, filmés au grand angle&nbsp;: un plan par artiste, des mouvements rapides, une image qui accroche dès la première seconde.",
+          "<strong>La soirée flash, au PAM.</strong> Les artistes tatouent des motifs dessinés à l'avance, l'un après l'autre. J'ai filmé les mains, les machines, les dessins qui apparaissent sur la peau et l'ambiance de la salle&nbsp;; le montage suit le rythme de la soirée.",
           "<strong>Le Mama Shelter.</strong> L'équipe a ouvert l'année à l'hôtel Mama Shelter, à Nice. Le film commence dans la rue, entre dans le hall, puis s'attarde au bar&nbsp;: les cocktails, la salle, les artistes ensemble.",
-        ],
-        row: true,
-        images: [
-          { src: "/img/realisations/freres-dencre/film-la-team.webp", video: "/img/realisations/freres-dencre/film-la-team.mp4", alt: "Film en noir et blanc : les artistes de Frères d'Encre filmés au grand angle devant le salon", width: 720, height: 1280 },
-          { src: "/img/realisations/freres-dencre/film-soiree-flash-pam.webp", video: "/img/realisations/freres-dencre/film-soiree-flash-pam.mp4", alt: "Film de la soirée flash au PAM : les tatoueurs de Frères d'Encre au travail, les motifs sur la peau", width: 720, height: 1280 },
-          { src: "/img/realisations/freres-dencre/film-mama-shelter.webp", video: "/img/realisations/freres-dencre/film-mama-shelter.mp4", alt: "Film de l'événement au Mama Shelter : l'arrivée, le bar, les cocktails et l'équipe Frères d'Encre", width: 720, height: 1280 },
         ],
       },
       {
