@@ -1256,6 +1256,7 @@ export const caseStudies = [
       { label: "Prestations", value: "Tournage · Montage · Carrousels Instagram" },
       { label: "Année", value: "2026" },
     ],
+    live: { url: "https://freresdencre.fr", label: "Voir freresdencre.fr" },
     sections: [
       {
         type: "brief",
