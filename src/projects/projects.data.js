@@ -218,7 +218,7 @@ export const projects = [
     cardHref: "/realisations/freres-dencre",
     title: "Frères d'Encre",
     cat: "Vidéo · Réseaux sociaux",
-    line: "Un salon de tatouage vit autant de ses soirées que de ses rendez-vous. Pour Frères d'Encre, à Nice, j'ai filmé et monté trois vidéos verticales : le portrait de l'équipe, une soirée flash au PAM et l'événement au Mama Shelter.",
+    line: "Un salon de tatouage vit autant de ses soirées que de ses rendez-vous. Pour Frères d'Encre, à Nice, j'ai filmé et monté trois vidéos de présentation d'événements : deux soirées au PAM et une au Mama Shelter.",
     tags: ["video"],
     tone: "bleu",
     img: {
@@ -238,7 +238,7 @@ export const projects = [
       sections: [
         { heading: "Contexte", text: "Frères d'Encre, salon de tatouage rue Arson à Nice, organise des soirées hors les murs : des flashs, des rencontres, des événements." },
         { heading: "Objectifs", text: "Garder une trace de ces soirées et les faire vivre sur les réseaux, avec des films courts au format du téléphone." },
-        { heading: "Ce que j'ai réalisé", text: "Le tournage et le montage de trois films verticaux : le portrait de l'équipe, la soirée flash au PAM et l'événement de début d'année au Mama Shelter, publiés en Reels sur Instagram. Et les carrousels de présentation de deux tatoueurs du salon, Shadow et Hominum." },
+        { heading: "Ce que j'ai réalisé", text: "Le tournage et le montage de trois films de présentation d'événements : deux soirées au PAM et la soirée de début d'année au Mama Shelter, publiés en Reels sur Instagram. Et les carrousels de présentation de deux tatoueurs du salon, Shadow et Hominum." },
         { heading: "Résultat", text: "Trois films courts qui montrent l'équipe au travail et la vie du salon, prêts pour les réseaux." },
       ],
       gallery: {

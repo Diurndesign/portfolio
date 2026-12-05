@@ -625,7 +625,10 @@ function renderColumn(entry) {
 
   // L'image principale ouvre la colonne d'images
   const h = entry.hero;
-  const heroFig = h.video
+  // hero.row : plusieurs films côte à côte ouvrent la colonne
+  const heroFig = h.row
+    ? colRow(h.row)
+    : h.video
     ? `              <figure class="cs-col__fig cs-col__fig--video">
                 <video src="${h.video}" poster="${h.poster}" width="${h.videoWidth || 1600}" height="${h.videoHeight || 900}" muted loop playsinline preload="metadata" data-autoplay aria-label="${h.videoAlt || h.alt}"></video>
                 <button class="cs-fig__toggle" type="button" data-video-toggle aria-label="Mettre la vidéo en pause">Pause</button>
