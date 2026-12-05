@@ -514,7 +514,7 @@ export const caseStudies = [
         label: "La matière et la lettre",
         heading: "Un bleu qu'on touche, une lettre qu'on grave.",
         paragraphs: [
-          "Le bleu n'est jamais tout à fait plat. Sur ce site, il est posé comme un papier Canson de couleur&nbsp;: des pores fins, une dent, quelques fibres. Le nom, lui, se gaufre sans encre et apparaît avec la lumière.",
+          "Le bleu n'est jamais tout à fait plat. Sur ce site, il est posé comme un papier Canson de couleur&nbsp;: des pores fins, une dent, quelques fibres. Sur la carte de visite, le nom se gaufre sans encre et apparaît avec la lumière.",
           "Hello Paris a deux registres&nbsp;: la capitale ornée et la petite capitale. On choisit lettre par lettre où poser l'ornement. Inter, neutre et lisible, porte le texte courant.",
         ],
         images: [
@@ -529,7 +529,7 @@ export const caseStudies = [
         label: "Mises en situation",
         heading: "La marque dans la ville.",
         paragraphs: [
-          "Pour voir la marque vivre, je l'ai posée sur les objets du studio&nbsp;: la carte de visite, la plaque en laiton, la papeterie, le tote bag, une affiche dans le Vieux Nice, le site sur téléphone et le mug du matin.",
+          "Pour voir la marque vivre, je l'ai posée sur les objets du studio&nbsp;: la carte de visite, la plaque en laiton, la papeterie, le tote bag, une affiche dans le Vieux Nice et le mug du matin.",
           "Ce sont des mises en situation&nbsp;: des scènes composées pour montrer la marque en usage, avant que chaque objet existe.",
         ],
         images: [
@@ -537,14 +537,30 @@ export const caseStudies = [
           { src: "/img/realisations/diurn-studio/situation-papeterie-v3.webp", alt: "Papier à en-tête et enveloppe crème au logo bleu, carnet bleu gaufré du gypaète", width: 1536, height: 1024, full: true },
           { src: "/img/realisations/diurn-studio/situation-affiche-v3.webp", alt: "Affiche Diurn Studio avec le gypaète sur un mur ocre d'une ruelle du Vieux Nice", width: 1024, height: 1280 },
           { src: "/img/realisations/diurn-studio/situation-tote-v3.webp", alt: "Tote bag en coton écru imprimé du gypaète et du nom en bleu", width: 1024, height: 1280 },
-          { src: "/img/realisations/diurn-studio/situation-telephone-v2.webp", alt: "Deux iPhone posés sur un papier crème : l'accueil de diurnstudio.fr, la feuille bleue et le gypaète, et la grille des projets avec le gypaète dans la barre", width: 1024, height: 1280 },
           { src: "/img/realisations/diurn-studio/situation-mug-v3.webp", alt: "Mug en céramique bleu mat, logo court imprimé en crème", width: 1536, height: 1024 },
         ],
       },
       {
         type: "chapter",
-        id: "resultat",
+        id: "site",
         num: "08",
+        label: "Le site",
+        heading: "La feuille et l'oiseau.",
+        paragraphs: [
+          "Sur ce site, l'accueil est une feuille de papier bleu posée dans un cadre blanc. Le gypaète se tient au milieu du nom, entre DiUrN et STudio. Sur téléphone, les trois s'empilent&nbsp;: le début du nom, l'oiseau, puis la fin du nom.",
+          "Quand on fait défiler la page, l'oiseau quitte la feuille et se pose dans un bandeau blanc, en haut de l'écran. Ce bandeau est le même sur toutes les pages&nbsp;: Projets et À propos à gauche, le gypaète au centre, Contact à droite. Un clic sur l'oiseau ramène à l'accueil.",
+          "Le site est codé à la main, sans modèle&nbsp;: la marque y est en usage, pas seulement montrée.",
+        ],
+        images: [
+          { src: "/img/realisations/diurn-studio/situation-telephone-v3.webp", alt: "Deux iPhone sur un papier crème : l'accueil de diurnstudio.fr, DiUrN, le gypaète et STudio sur la feuille bleue, et la grille des projets sous le bandeau blanc au gypaète", width: 1024, height: 1280 },
+          { src: "/img/realisations/diurn-studio/site-bureau-accueil.webp", alt: "L'accueil de diurnstudio.fr sur ordinateur : le gypaète entre DiUrN et STudio, sur la feuille bleue", width: 1800, height: 1238 },
+          { src: "/img/realisations/diurn-studio/site-bureau-etude.webp", alt: "Une étude de cas sur ordinateur, sous le bandeau blanc : Projets, À propos, le gypaète au centre, Contact", width: 1800, height: 1238 },
+        ],
+      },
+      {
+        type: "chapter",
+        id: "resultat",
+        num: "09",
         label: "Le résultat",
         heading: "Une seule voix, partout.",
         paragraphs: [
