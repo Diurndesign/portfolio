@@ -1,307 +1,137 @@
 // ============================================================
-//  NAVBAR — liens à gauche, logo au centre, Contact à droite
+//  NAVBAR — le même bandeau blanc sur toutes les pages
 // ============================================================
+// Projets et À propos à gauche, le gypaète bleu au centre, Contact à
+// droite, dans la police à chasse fixe des coins de la feuille.
+// Sur l'accueil, le bandeau attend en haut, hors de l'écran, que le
+// gypaète de la feuille sorte de l'écran (html.oiseau-parti, posée par
+// modules/oiseau.js). Ailleurs, il est là dès l'arrivée sur la page.
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
-.nav {
-  // --- En-tête : Projets, À propos | logo | Contact ----------
-  // Fixé en haut de l'écran. Transparent en haut de page ; une fois la
-  // page défilée, il prend la couleur de la section qu'il recouvre
-  // (--nav-bg, calculé par modules/scroll-nav.js) pour rester lisible.
-  // Dès qu'on fait défiler, il remonte et laisse la place à la barre du
-  // bas (plus loin, html.is-scrolled).
-  &__top {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 40;
-    // trois colonnes : les deux côtés de même largeur, le logo pile au centre
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: 0.75rem;
-    padding: $nav-pad-top clamp(1rem, 4vw, 4rem) 0.5rem;
+$nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-    > .nav__menu {
-      justify-self: start;
-    }
-
-    > .nav__link--cta {
-      justify-self: end;
-    }
-    background-color: var(--nav-bg, transparent);
-    // le bandeau ne bloque pas les clics, seuls le logo et les liens
-    pointer-events: none;
-
-    > * {
-      pointer-events: auto;
-    }
-  }
-
-  &__menu {
-    display: flex;
-    flex-wrap: nowrap;
-    column-gap: clamp(1.25rem, 3vw, 2.75rem);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    @include until($bp-md) {
-      column-gap: clamp(0.55rem, 2.6vw, 1rem);
-    }
-  }
-
-  // --- Liens du menu ---------------------------------------
-  &__link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    // zone de clic d'au moins 44 px de haut (tactile)
-    min-height: 44px;
-    padding: 0 0.1em 0 0.18em;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: $color-text-soft;
-    white-space: nowrap;
-    transition: color $transition;
-
-    @include until($bp-md) {
-      font-size: 0.64rem;
-      letter-spacing: 0.08em;
-    }
-
-    // petits téléphones (360 px) : le menu tient encore sur une ligne
-    @media (max-width: 380px) {
-      font-size: 0.6rem;
-      letter-spacing: 0.05em;
-    }
-
-    // Petit trait animé au survol, sous le mot
-    &::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 10px;
-      width: 0;
-      height: 1px;
-      background: currentColor;
-      transform: translateX(-50%);
-      transition: width $transition;
-    }
-
-    &:hover,
-    &:focus-visible,
-    &[aria-current] {
-      color: rgb(var(--c-fg));
-
-      &::after {
-        width: calc(100% - 0.28em);
-      }
-    }
-  }
-
-  // --- Contact, mis en avant : une pastille pleine ----------
-  // Blanche sur fond foncé, encre sur fond clair (comme les autres liens,
-  // selon le fond lu par scroll-nav.js), texte de la couleur inverse.
-  &__link--cta {
-    padding: 0 1.35em 0 1.53em;
-    border-radius: 999px;
-    background: rgb(var(--c-fg));
-    color: rgb(var(--c-cta-ink, var(--c-blue)));
-    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
-    transition: background-color $transition, color $transition, transform $transition;
-
-    &::after {
-      display: none;
-    }
-
-    &:hover,
-    &:focus-visible {
-      color: rgb(var(--c-cta-ink, var(--c-blue)));
-      transform: translateY(-1px);
-    }
-
-    &:focus-visible {
-      outline: 2px solid rgb(var(--c-fg));
-      outline-offset: 3px;
-    }
-
-    @include until($bp-md) {
-      min-height: 40px;
-      padding: 0 1em 0 1.08em;
-    }
-  }
-}
-
-// --- Au défilement : l'en-tête remonte, la barre du bas arrive ---
-// (classe html.is-scrolled, posée par modules/scroll-hide.js). Hors de
-// l'écran, chacun est aussi masqué (visibility) : la touche Tab ne s'y
-// arrête pas.
 .nav__top {
-  transition: translate 0.35s $ease, background-color 0.25s linear, visibility 0s;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  // trois colonnes : les deux côtés de même largeur, l'oiseau pile au centre
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
+  height: var(--nav-h);
+  padding: 0 clamp(1rem, 4vw, 4rem);
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(1, 13, 148, 0.08);
+  color: rgb(var(--c-blue));
+
+  > .nav__menu {
+    justify-self: start;
+  }
+
+  > .nav__link--cta {
+    justify-self: end;
+  }
 }
 
-.is-scrolled .nav__top {
-  translate: 0 -110%;
+// Accueil : caché tant que la feuille et son gypaète sont à l'écran.
+// Hors de l'écran, il est aussi masqué (visibility) : Tab ne s'y arrête pas.
+.page-accueil .nav__top {
+  translate: 0 -100%;
   visibility: hidden;
-  transition: translate 0.35s $ease, background-color 0.25s linear, visibility 0s linear 0.35s;
+  transition: translate 0.35s $ease, visibility 0s linear 0.35s;
 }
 
-// On remonte un peu : l'en-tête revient (logo pour remonter tout en haut,
-// menu complet) et la barre du bas s'efface (html.nav-revealed)
-.is-scrolled.nav-revealed .nav__top {
+.oiseau-parti .page-accueil .nav__top {
   translate: 0 0;
   visibility: visible;
-  transition: translate 0.35s $ease, background-color 0.25s linear, visibility 0s;
+  transition: translate 0.35s $ease, visibility 0s;
 }
 
-.nav__bar {
-  position: fixed;
-  left: 50%;
-  bottom: calc(1rem + env(safe-area-inset-bottom));
-  z-index: 40;
+.nav__menu {
   display: flex;
-  align-items: center;
+  flex-wrap: nowrap;
+  column-gap: clamp(1rem, 2.6vw, 2.4rem);
   margin: 0;
-  padding: 0.3rem;
+  padding: 0;
   list-style: none;
-  border-radius: 999px;
-  background: rgb(var(--c-blue-night));
-  box-shadow:
-    0 14px 32px -12px rgba(0, 0, 0, 0.5),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-  translate: -50% calc(100% + 2rem);
-  visibility: hidden;
-  transition: translate 0.4s $ease, visibility 0s linear 0.4s;
-
-  li + li {
-    border-left: 1px solid rgba(255, 255, 255, 0.18);
-  }
 }
 
-.is-scrolled .nav__bar {
-  translate: -50% 0;
-  visibility: visible;
-  transition: translate 0.4s $ease, visibility 0s;
-}
-
-.is-scrolled.nav-revealed .nav__bar {
-  translate: -50% calc(100% + 2rem);
-  visibility: hidden;
-  transition: translate 0.4s $ease, visibility 0s linear 0.4s;
-}
-
-.nav__bar-link {
+// --- Liens : petites capitales à chasse fixe, soulignées ----
+.nav__link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 1.5rem 0 1.68rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  min-height: 44px; // zone de clic tactile
+  font-family: $nav-mono;
+  font-size: 12px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.82);
+  color: inherit;
   white-space: nowrap;
-  transition: color $transition;
+  text-decoration: none;
+
+  // le trait sous le mot, comme sur la feuille de l'accueil
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 100% 1px no-repeat;
+  background-color: transparent;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
 
   &:hover,
-  &:focus-visible {
-    color: $color-white;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $color-white;
-    outline-offset: -4px;
-    border-radius: 999px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav__top,
-  .is-scrolled .nav__top,
-  .is-scrolled.nav-revealed .nav__top,
-  .nav__bar,
-  .is-scrolled .nav__bar,
-  .is-scrolled.nav-revealed .nav__bar {
-    transition: visibility 0s;
-  }
-}
-
-// --- Couleur de chaque élément fixe selon le fond derrière lui ---
-// Classes posées par modules/scroll-nav.js, élément par élément (logo,
-// liens, icônes, burger) : encre sur fond clair, blanc sur fond foncé.
-.nav .is-on-dark {
-  --c-fg: 255, 255, 255;
-  --c-cta-ink: var(--c-blue);
-  --a-muted: 0.65;
-  --a-soft: 0.82;
-}
-
-.nav .is-on-light {
-  --c-fg: var(--c-ink);
-  --c-cta-ink: var(--c-cream);
-  --a-muted: 0.8;
-  --a-soft: 1;
-}
-
-// ============================================================
-//  Logo de l'en-tête : le gypaète, au centre de la ligne
-// ============================================================
-// Deux images superposées : le gypaète blanc sur les fonds foncés, le
-// gypaète bleu sur les fonds clairs (classes is-on-dark / is-on-light
-// posées par modules/scroll-nav.js).
-.site-logo {
-  position: relative;
-  display: block;
-  height: $nav-logo-h;
-  aspect-ratio: 773 / 811;
-
-  img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    transition: opacity 0.25s ease, transform 0.3s $ease;
-  }
-
-  .site-logo__bleu {
-    opacity: 0;
-  }
-
-  &.is-on-light .site-logo__blanc {
-    opacity: 0;
-  }
-
-  &.is-on-light .site-logo__bleu {
+  &:focus-visible,
+  &[aria-current] {
     opacity: 1;
   }
 
-  &:hover img,
-  &:focus-visible img {
-    transform: scale(1.05);
+  &[aria-current] {
+    background-size: 100% 2px;
   }
 
   &:focus-visible {
     outline: 2px solid currentColor;
-    outline-offset: 4px;
+    outline-offset: 3px;
   }
 
   @include until($bp-md) {
-    height: $nav-logo-h-mobile;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+}
+
+// ============================================================
+//  Le gypaète, au centre du bandeau
+// ============================================================
+.site-logo {
+  display: block;
+  height: calc(var(--nav-h) - 22px);
+  aspect-ratio: 773 / 811;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s $ease;
   }
 
-  @media (max-width: 380px) {
-    height: 42px;
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.06);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgb(var(--c-blue));
+    outline-offset: 4px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav__top,
+  .page-accueil .nav__top,
+  .oiseau-parti .page-accueil .nav__top {
+    transition: visibility 0s;
+  }
+
   .site-logo img {
     transition: none;
   }

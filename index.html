@@ -186,27 +186,21 @@
     <!-- Lien d'évitement : premier élément au clavier, visible au focus -->
     <a class="skip-link" href="#main">Aller au contenu</a>
     <nav class="nav" aria-label="Navigation principale">
-      <!-- En-tête : Projets et À propos à gauche, le logo au centre,
-           Contact à droite (mis en avant) -->
+      <!-- Le même bandeau blanc sur toutes les pages. Sur l'accueil, il
+           descend quand le gypaète de la feuille sort de l'écran
+           (modules/oiseau.js) ; un clic sur l'oiseau ramène en haut. -->
       <div class="nav__top">
         <ul class="nav__menu" id="nav-menu">
           <li><a href="#projets" class="nav__link">Projets</a></li>
           <li><a href="#a-propos" class="nav__link">À propos</a></li>
         </ul>
 
-        <a href="/" class="site-logo" aria-label="Diurn Studio, retour à l'accueil">
-          <img class="site-logo__blanc" src="/img/gypaete-blanc-v1.webp" alt="Diurn Studio" width="773" height="811" />
-          <img class="site-logo__bleu" src="/img/gypaete-bleu-v1.webp" alt="" width="773" height="811" />
+        <a href="#accueil" class="site-logo" aria-label="Diurn Studio, revenir en haut de la page">
+          <img src="/img/gypaete-bleu-v1.webp" alt="Diurn Studio" width="773" height="811" />
         </a>
 
         <a href="#contact" class="nav__link nav__link--cta">Contact</a>
       </div>
-
-      <!-- Barre du bas : remplace l'en-tête dès qu'on fait défiler -->
-      <ul class="nav__bar" aria-label="Raccourcis">
-        <li><a href="#projets" class="nav__bar-link">Projets</a></li>
-        <li><a href="#contact" class="nav__bar-link">Contact</a></li>
-      </ul>
     </nav>
 
     <!-- ===================== HERO ===================== -->
@@ -252,11 +246,6 @@
     <!-- Barre du haut : dès que le gypaète de la feuille n'est plus à
          l'écran, il réapparaît ici, en petit (modules/oiseau.js). Un clic
          ramène en haut de la page. -->
-    <div class="oiseau-nav" aria-hidden="true">
-      <a class="oiseau-nav__lien" href="#accueil" tabindex="-1" aria-label="Diurn Studio, revenir en haut de la page">
-        <img src="/img/gypaete-bleu-v1.webp" alt="" width="773" height="811" loading="lazy" />
-      </a>
-    </div>
 
     <!-- ===================== SECTIONS (placeholders) ===================== -->
     <main id="main">

@@ -5,7 +5,7 @@
 // avec une marge tout autour et une ombre légère. Petits textes en police
 // à chasse fixe dans les coins, le nom « DiUrN » en relief ton sur ton et
 // le gypaète posé au centre. Quand il sort de l'écran, il réapparaît en
-// petit dans une barre en haut (.oiseau-nav, modules/oiseau.js).
+// petit dans le bandeau du haut (layout/_navbar.scss, modules/oiseau.js).
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -37,22 +37,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 // Sur l'accueil, la feuille porte son propre menu : l'en-tête fixe du site
 // est retiré, l'oiseau sert de logo, et la barre du bas (Projets, Contact)
 // reste affichée dès qu'on a quitté la feuille, même en remontant.
-.page-accueil {
-  .nav__top {
-    display: none;
-  }
-
-  .nav__bar {
-    z-index: 45;
-  }
-}
-
-.is-scrolled.nav-revealed .page-accueil .nav__bar {
-  translate: -50% 0;
-  visibility: visible;
-  transition: translate 0.4s $ease, visibility 0s;
-}
-
 .feuille {
   position: relative;
   height: calc(100vh - 2 * var(--cadre));
@@ -136,18 +120,19 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 // Le nom en relief, ton sur ton, comme un gaufrage dans le papier
-// Le gypaète au milieu du nom. --u vaut un pixel du fichier du logo :
-// les lettres gardent l'échelle exacte du logotype (petites capitales
-// de 539 u), l'oiseau mesure 4,4 fois cette hauteur.
+// Le gypaète au milieu du nom. Les deux mots sont les exports Canva du
+// logotype : --u vaut un pixel de ces fichiers, ils gardent donc entre eux
+// la taille exacte du logo (petites capitales de 246 u). L'oiseau mesure
+// 4,4 fois cette hauteur.
 .feuille__centre {
-  --u: min(calc(76vw / 7600), calc(50svh / 2372));
+  --u: min(calc(76vw / 3700), calc(50svh / 1082));
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--u) * 260);
-  padding-bottom: calc(var(--u) * 520); // au-dessus de la phrase du bas
+  gap: calc(var(--u) * 118);
+  padding-bottom: calc(var(--u) * 240); // au-dessus de la phrase du bas
   pointer-events: none;
   color: #fff;
 }
@@ -156,7 +141,7 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   display: block;
   flex: none;
   width: auto;
-  height: calc(var(--u) * 2372);
+  height: calc(var(--u) * 1082);
 }
 
 .feuille__mot {
@@ -165,20 +150,19 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   background: currentColor;
   -webkit-mask: var(--mot) center / contain no-repeat;
   mask: var(--mot) center / contain no-repeat;
-
   // les deux mots posés sur la même ligne de base, au niveau du ventre de l'oiseau
+  translate: 0 calc(var(--u) * 90);
+
   &--diurn {
-    --mot: url("/img/logo-diurn-diurn-v1.png");
-    width: calc(var(--u) * 2529);
-    aspect-ratio: 1000 / 381;
-    translate: 0 calc(var(--u) * 196);
+    --mot: url("/img/logo-diurn-diurn-v2.png");
+    width: calc(var(--u) * 1239);
+    aspect-ratio: 1239 / 445;
   }
 
   &--studio {
-    --mot: url("/img/logo-diurn-studio-v1.png");
-    width: calc(var(--u) * 2169);
-    aspect-ratio: 800 / 319;
-    translate: 0 calc(var(--u) * 225);
+    --mot: url("/img/logo-diurn-studio-v2.png");
+    width: calc(var(--u) * 1175);
+    aspect-ratio: 1175 / 459;
   }
 }
 
@@ -223,66 +207,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 // ------------------------------------------------------------
 // Cachée au-dessus de l'écran tant que le gypaète de la feuille est
 // visible ; elle descend dès qu'il en sort (classe is-visible).
-.oiseau-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 40;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 76px;
-  background: #fff;
-  box-shadow: 0 1px 0 rgba(1, 13, 148, 0.08);
-  translate: 0 -100%;
-  visibility: hidden;
-  transition: translate 0.35s $ease, visibility 0s linear 0.35s;
-
-  &.is-visible {
-    translate: 0 0;
-    visibility: visible;
-    transition: translate 0.35s $ease, visibility 0s;
-  }
-
-  @include until($bp-md) {
-    height: 64px;
-  }
-}
-
-.oiseau-nav__lien {
-  display: block;
-  height: 54px;
-
-  img {
-    display: block;
-    width: auto;
-    height: 100%;
-    transition: transform 0.3s $ease;
-  }
-
-  &:hover img,
-  &:focus-visible img {
-    transform: scale(1.06);
-  }
-
-  &:focus-visible {
-    outline: 2px solid rgb(var(--c-blue));
-    outline-offset: 4px;
-  }
-
-  @include until($bp-md) {
-    height: 46px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .oiseau-nav,
-  .oiseau-nav.is-visible {
-    transition: visibility 0s;
-  }
-}
-
 // ------------------------------------------------------------
 //  Téléphone : une seule colonne, rien qui déborde
 // ------------------------------------------------------------
@@ -323,9 +247,9 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 
   .feuille__centre {
-    --u: min(calc(64vw / 2529), calc(46svh / 4300));
+    --u: min(calc(64vw / 1239), calc(46svh / 2090));
     flex-direction: column;
-    gap: calc(var(--u) * 110);
+    gap: calc(var(--u) * 50);
     padding: 12px 0;
   }
 
