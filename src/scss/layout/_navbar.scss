@@ -17,9 +17,14 @@ $nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   left: 0;
   right: 0;
   z-index: 40;
-  // trois colonnes : les deux côtés de même largeur, l'oiseau pile au centre
+  // trois colonnes : les deux côtés de même largeur, l'oiseau pile au
+  // centre. La colonne du milieu a une largeur fixe (celle de l'oiseau) :
+  // Safari sur iPhone calculait mal une colonne « auto » et posait
+  // l'oiseau sur « Projets ».
+  --logo-h: calc(var(--nav-h) - 22px);
+  --logo-w: calc(var(--logo-h) * 773 / 811);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) var(--logo-w) minmax(0, 1fr);
   align-items: center;
   column-gap: 0.75rem;
   height: var(--nav-h);
@@ -28,11 +33,12 @@ $nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   box-shadow: 0 1px 0 rgba(1, 13, 148, 0.08);
   color: rgb(var(--c-blue));
 
-  > .nav__menu {
+  > .nav__menu:not(.nav__menu--droite) {
+    grid-column: 1;
     justify-self: start;
   }
 
-  > .nav__link--cta {
+  > .nav__menu--droite {
     justify-self: end;
   }
 }
@@ -55,9 +61,18 @@ $nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   display: flex;
   flex-wrap: nowrap;
   column-gap: clamp(1rem, 2.6vw, 2.4rem);
+  min-width: 0;
+
+  @include until($bp-sm) {
+    column-gap: 0.8rem;
+  }
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.nav__menu--droite {
+  grid-column: 3;
 }
 
 // --- Liens : petites capitales à chasse fixe, soulignées ----
@@ -105,8 +120,9 @@ $nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 // ============================================================
 .site-logo {
   display: block;
-  height: calc(var(--nav-h) - 22px);
-  aspect-ratio: 773 / 811;
+  grid-column: 2;
+  width: var(--logo-w);
+  height: var(--logo-h);
 
   img {
     display: block;
