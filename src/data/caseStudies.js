@@ -1202,20 +1202,20 @@ export const caseStudies = [
     slug: "tournoi-judo-monaco",
     seo: {
       title: "Affiche du Tournoi de Judo de Monaco | Diurn Studio",
-      description: "L'identité du 24e Tournoi International de Judo de Monaco (2017) : l'affiche, de l'abribus au Stade Louis II, et le magazine officiel.",
+      description: "L'identité du 24e Tournoi International de Judo de Monaco (2017) : l'affiche, le carton d'invitation et Le Mag', le magazine officiel de 20 pages.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-tournoi-judo-monaco.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/tournoi-judo-monaco",
     },
     breadcrumb: "Tournoi International de Judo de Monaco",
     cat: "Affiche & édition",
-    h1: "Tournoi International de Judo de Monaco : l'affiche et le magazine officiel",
-    intro: "Un tournoi international se voit aussi dans la rue. Pour la 24e édition du Tournoi International de Judo de Monaco (Trophée Gérard Bertrand, 2017), j'ai conçu une affiche lisible de loin, de l'abribus au hall du Stade Louis II, puis le magazine officiel de l'événement, avec les mêmes règles d'un support à l'autre.",
-    hero: { src: "/img/projets/tijm-4.webp", alt: "Combat de judo en noir et blanc, Tournoi International de Judo de Monaco", width: 1000, height: 666 },
+    h1: "Tournoi International de Judo de Monaco : l'affiche, l'invitation et le magazine",
+    intro: "Un tournoi international se voit aussi dans la rue. Pour la 24e édition du Tournoi International de Judo de Monaco (Trophée Gérard Bertrand, 2017), j'ai conçu l'affiche, en portrait et en paysage, le carton d'invitation de la Fédération Monégasque de Judo, puis Le Mag', le magazine officiel de 20 pages. Les mêmes règles d'un support à l'autre.",
+    hero: { src: "/img/realisations/tournoi-judo-monaco/affiche-stade-louis-ii.webp", alt: "L'affiche du 24e Tournoi International de Judo de Monaco en grand format, près d'un escalier vitré", width: 2000, height: 2000 },
     facts: [
       { label: "Événement", value: "24<sup>e</sup> Tournoi International de Judo de Monaco" },
       { label: "Année", value: "2017" },
-      { label: "Prestations", value: "Affiche · Mise en page · Magazine · Direction artistique" },
-      { label: "Supports", value: "Affichage urbain, magazine officiel" },
+      { label: "Prestations", value: "Affiche · Carton d'invitation · Magazine · Direction artistique" },
+      { label: "Supports", value: "Affichage urbain, invitation, magazine officiel (20 pages A4)" },
     ],
     sections: [
       {
@@ -1225,25 +1225,25 @@ export const caseStudies = [
           {
             title: "Informations",
             paragraphs: [
-              "Un tournoi international se voit aussi dans la rue. L'affiche devait tenir aussi bien sur un panneau urbain de la Principauté que dans le hall du Stade Louis II, et le magazine officiel devait accompagner l'événement.",
+              "Un tournoi international se voit aussi dans la rue. L'affiche devait tenir aussi bien sur un panneau urbain de la Principauté qu'en grand format sur place. Le carton d'invitation et le magazine officiel devaient porter la même image.",
             ],
           },
           {
             title: "Ce que j'ai fait",
-            list: ["Affiche", "Mise en page", "Magazine", "Direction artistique"],
+            list: ["Affiche, portrait et paysage", "Carton d'invitation", "Magazine de 20 pages", "Direction artistique"],
             note: "Conçu par Jérémy Bendenoun, fondateur de Diurn Studio.",
           },
           {
             title: "En chiffres",
             figures: [
               { value: "24<sup>e</sup>", label: "édition du Tournoi International de Judo de Monaco" },
-              { value: "2 supports", label: "l'affiche et le magazine officiel, menés jusqu'au bon à tirer" },
+              { value: "3 supports", label: "l'affiche, l'invitation et le magazine, menés jusqu'au bon à tirer" },
+              { value: "20 pages", label: "pour Le Mag', le magazine officiel" },
             ],
           },
         ],
         images: [
-          { src: "/img/projets/tijm-affiche.webp", alt: "Affiche à plat du 24e Tournoi International de Judo de Monaco", width: 1000, height: 1415 },
-          { src: "/img/projets/tijm-1.webp", alt: "Affiche du tournoi sur un panneau urbain à Monaco", width: 864, height: 1222 },
+          { src: "/img/realisations/tournoi-judo-monaco/affiche-portrait.webp", alt: "L'affiche du tournoi au format portrait, posée contre un mur beige", width: 1080, height: 1080 },
         ],
       },
       {
@@ -1252,53 +1252,77 @@ export const caseStudies = [
         label: "L'affiche",
         heading: "Une affiche lisible de loin.",
         paragraphs: [
-          "Une prise de judo en noir et blanc sur le rouge et blanc de Monaco, puis trois informations bien détachées : le nom du tournoi, la date du dimanche 10 décembre 2017 et la salle omnisports du Stade Louis II.",
+          "Une prise de judo en noir et blanc sur le rouge et blanc de Monaco, puis trois informations bien détachées&nbsp;: le nom du tournoi, la date du dimanche 10 décembre 2017 et la salle omnisports du Stade Louis II.",
+          "L'affiche existe en portrait et en paysage. La date, le lieu et l'entrée gratuite restent à la même place dans les deux formats&nbsp;: on les trouve d'un coup d'œil.",
+        ],
+        images: [
+          { src: "/img/realisations/tournoi-judo-monaco/affiche-paysage.webp", alt: "La version paysage de l'affiche, posée contre un mur", width: 1080, height: 1080 },
+          { src: "/img/projets/tijm-affiche.webp", alt: "Affiche à plat du 24e Tournoi International de Judo de Monaco", width: 1000, height: 1415 },
+          { src: "/img/projets/tijm-1.webp", alt: "Affiche du tournoi sur un panneau urbain à Monaco", width: 864, height: 1222 },
         ],
       },
       {
         type: "chapter",
         num: "02",
-        label: "Le magazine",
-        heading: "Le magazine officiel.",
+        label: "L'invitation",
+        heading: "Le carton d'invitation.",
         paragraphs: [
-          "La conception et la mise en page complètes : doubles pages, hiérarchie typographique et intégration des photographies de combat.",
+          "La Fédération Monégasque de Judo invite ses partenaires et ses officiels. Le carton reprend l'affiche d'un côté. De l'autre&nbsp;: le mot d'invitation, le logo du tournoi, le Trophée Gérard Bertrand, les partenaires et un QR code.",
         ],
         images: [
-          {
-            src: "/img/projets/tijm-3.webp",
-            alt: "Double page du magazine officiel du tournoi",
-            width: 1000,
-            height: 1000,
-            full: true,
-            narrow: true,
-          },
+          { src: "/img/realisations/tournoi-judo-monaco/carton-invitation.webp", alt: "Le carton d'invitation du tournoi, recto et verso : l'affiche, le logo TIJM et les partenaires", width: 1080, height: 1080 },
         ],
       },
       {
         type: "chapter",
         num: "03",
-        label: "L'identité",
-        heading: "Une identité de l'affiche au magazine.",
+        label: "Le magazine",
+        heading: "Le Mag', 20 pages au format A4.",
         paragraphs: [
-          "Les mêmes règles graphiques d'un support à l'autre, pour que le public reconnaisse l'événement partout où il le croise.",
+          "La couverture reprend l'affiche. À l'intérieur&nbsp;: le mot du Prince et celui du président, le programme de la journée, le retour sur la 23<sup>e</sup> édition et ses combats, puis la vie du club, des seniors aux minimes.",
+          "Chaque rubrique a sa couleur&nbsp;: le bleu nuit et l'or pour le tournoi, le blanc pour la vie du club. Les photos de combat passent en noir et blanc pour que les titres et les résultats restent lisibles.",
+        ],
+        images: [
+          { src: "/img/realisations/tournoi-judo-monaco/magazine-couverture.webp", alt: "Couverture de Le Mag', le magazine officiel du 24e tournoi", width: 1076, height: 1521 },
+          { src: "/img/realisations/tournoi-judo-monaco/magazine-double-page.webp", alt: "Double page du magazine : le retour sur la 23e édition et les combats", width: 2300, height: 1650 },
+          { src: "/img/realisations/tournoi-judo-monaco/magazine-finales.webp", alt: "Double page du magazine : les finales de l'édition 2016, catégorie par catégorie", width: 2152, height: 1521 },
+          { src: "/img/realisations/tournoi-judo-monaco/magazine-juniors-cadets.webp", alt: "Double page du magazine : la saison des juniors et des cadets du Judo Club de Monaco", width: 2152, height: 1521 },
         ],
       },
       {
         type: "chapter",
         num: "04",
-        label: "L'impression",
-        heading: "Un suivi jusqu'au bon à tirer.",
+        label: "L'identité",
+        heading: "Trois couleurs, deux traitements photo.",
         paragraphs: [
-          "Le projet a été mené jusqu'à la validation finale avant impression, pour que le résultat imprimé soit fidèle à la maquette.",
+          "Le bleu nuit, l'or et le bordeaux tiennent ensemble l'affiche, l'invitation et le magazine. Les photos de combat sont soit en noir et blanc, soit teintées de bordeaux&nbsp;: le public reconnaît l'événement partout où il le croise.",
+        ],
+        palette: [
+          { name: "Bleu nuit", hex: "#021D4A", role: "Fonds du magazine, textes", dark: true },
+          { name: "Or", hex: "#CFB077", role: "Titres, date, accents" },
+          { name: "Bordeaux", hex: "#8A2432", role: "Rouge de Monaco, photos teintées", dark: true },
+        ],
+        images: [
+          { src: "/img/realisations/tournoi-judo-monaco/photo-rouge.webp", alt: "Une projection de judo, la photo teintée de bordeaux", width: 1600, height: 1600 },
+          { src: "/img/projets/tijm-4.webp", alt: "Combat de judo en noir et blanc, Tournoi International de Judo de Monaco", width: 1000, height: 666 },
         ],
       },
       {
         type: "chapter",
         num: "05",
+        label: "L'impression",
+        heading: "Un suivi jusqu'au bon à tirer.",
+        paragraphs: [
+          "Chaque support a été mené jusqu'à la validation finale avant impression, pour que le résultat imprimé soit fidèle à la maquette.",
+        ],
+      },
+      {
+        type: "chapter",
+        num: "06",
         label: "Le résultat",
         heading: "Une même identité, de l'affiche au magazine.",
         paragraphs: [
-          "Une identité cohérente de l'affiche au magazine, menée jusqu'au bon à tirer.",
+          "Une affiche, une invitation et un magazine qui parlent d'une seule voix, menés jusqu'au bon à tirer.",
           "Un événement impose une date qui ne bouge pas et des supports très différents à tenir ensemble. C'est la même méthode que j'applique en <a href=\"/creation-site-internet-nice\">création de site internet</a>, à Monaco comme sur toute la Côte d'Azur, quand un site doit être en ligne pour un lancement.",
         ],
       },
