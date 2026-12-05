@@ -1095,7 +1095,7 @@ export const caseStudies = [
     cat: "Logo · Mascotte",
     h1: "Pressing Azur Eco : un logo-mascotte rétro pour un pressing à Nice",
     intro: "Un pressing de quartier, on le choisit parce qu'on s'en souvient. Pour Pressing Azur Eco, à Nice, j'ai créé une mascotte rétro, dans le style «&nbsp;rubber hose&nbsp;» des dessins animés des années 30, un alphabet dessiné pour elle et un emblème pour les petits formats&nbsp;: un visage qu'on retrouve sur chaque étiquette.",
-    hero: { src: "/img/realisations/pressing-azur-eco/affiche-vieux-nice.webp", alt: "Affiche du Pressing Azur Eco, la mascotte entre AZUR et ECO, encadrée sur un mur ocre d'une ruelle du Vieux Nice", width: 1024, height: 1280 },
+    hero: { src: "/img/realisations/pressing-azur-eco/tickets-de-depot.webp", alt: "Deux tickets de dépôt sur un fond sauge : le logo et le numéro 0427 sur le crème, l'emblème sur le bleu nuit", width: 1536, height: 1024 },
     facts: [
       { label: "Client", value: "Pressing Azur Eco" },
       { label: "Secteur", value: "Pressing, Nice" },
@@ -1194,14 +1194,12 @@ export const caseStudies = [
         label: "Mises en situation",
         heading: "La mascotte dans le quartier.",
         paragraphs: [
-          "Pour voir le logo vivre, je l'ai posé sur les objets d'un pressing&nbsp;: l'étiquette accrochée au vêtement, le ticket de dépôt et son talon, le sac à linge, une affiche dans une ruelle du Vieux Nice.",
+          "Pour voir le logo vivre, je l'ai posé sur les objets d'un pressing&nbsp;: l'étiquette accrochée au vêtement, et le ticket de dépôt avec son talon, en ouverture de cette page.",
           "Ce sont des mises en situation&nbsp;: des scènes composées pour vérifier que le logo reste lisible et reconnaissable, en grand comme en petit.",
         ],
         images: [
           { src: "/img/realisations/pressing-azur-eco/etiquette-dessin.webp", alt: "L'étiquette : la mascotte debout sur l'emblème", width: 1080, height: 1350 },
           { src: "/img/realisations/pressing-azur-eco/etiquette-photo.webp", alt: "L'étiquette imprimée, accrochée par une ficelle, posée sur une table claire", width: 1080, height: 1350 },
-          { src: "/img/realisations/pressing-azur-eco/tickets-de-depot.webp", alt: "Deux tickets de dépôt sur un fond sauge : le logo et le numéro 0427 sur le crème, l'emblème sur le bleu nuit", width: 1536, height: 1024 },
-          { src: "/img/realisations/pressing-azur-eco/sac-a-linge.webp", alt: "Sac à linge en coton écru imprimé du logo Pressing Azur Eco", width: 1024, height: 1280 },
         ],
       },
       {
