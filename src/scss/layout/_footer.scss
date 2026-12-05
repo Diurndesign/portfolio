@@ -8,8 +8,7 @@
   display: flex;
   flex-direction: column;
   gap: clamp(2rem, 5vh, 3rem);
-  // en bas : la place de la barre Projets / Contact (layout/_navbar.scss)
-  padding: 0 clamp(1.25rem, 5vw, 4rem) calc(5.5rem + env(safe-area-inset-bottom));
+  padding: 0 clamp(1.25rem, 5vw, 4rem) calc(2rem + env(safe-area-inset-bottom));
   color: $color-text-muted;
 
   // Barres latérales fixes dès la tablette : le contenu reste entre elles
@@ -202,6 +201,74 @@
 
     &__legal-links {
       justify-content: center;
+    }
+  }
+
+  // --- Questions fréquentes : repliées, deux colonnes dès la tablette ---
+  &__faq {
+    padding-top: clamp(1.5rem, 3vh, 2rem);
+    border-top: 1px solid rgba(var(--c-fg), 0.08);
+  }
+
+  &__faq-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 0 clamp(1.5rem, 4vw, 3rem);
+    margin-top: 0.6rem;
+  }
+
+  &__faq-item {
+    border-bottom: 1px solid rgba(var(--c-fg), 0.08);
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 44px;
+      padding: 0.55rem 0;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: $color-text-soft;
+      cursor: pointer;
+      list-style: none;
+      transition: color $transition;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      // un + qui devient −
+      &::after {
+        content: "+";
+        flex: none;
+        font-size: 1.1rem;
+        line-height: 1;
+        color: $color-text-muted;
+      }
+
+      &:hover,
+      &:focus-visible {
+        color: $color-white;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $color-white;
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+    }
+
+    &[open] summary::after {
+      content: "−";
+    }
+
+    p {
+      padding: 0 0 1rem;
+      max-width: 62ch;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: $color-text-muted;
     }
   }
 }

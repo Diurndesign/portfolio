@@ -28,6 +28,7 @@ export const filters = [
   { id: "web", label: "Sites web" },
   { id: "identite", label: "Identité & logo" },
   { id: "edition", label: "Édition & affiche" },
+  { id: "video", label: "Vidéo" },
 ];
 
 export const projects = [
@@ -207,6 +208,45 @@ export const projects = [
           { src: "/img/realisations/pressing-azur-eco/embleme-clair.webp", alt: "Emblème Azur Eco", width: 1080, height: 1350 },
           { src: "/img/realisations/pressing-azur-eco/planche.webp", alt: "Planche : alphabet, couleurs et déclinaisons", width: 1080, height: 1350 },
           { src: "/img/realisations/pressing-azur-eco/tickets-de-depot-v2.webp", alt: "Tickets de dépôt Azur Eco, le logo et l'emblème", width: 2304, height: 1536 },
+        ],
+      },
+    },
+  },
+  {
+    id: "freres-dencre",
+    kind: "modal",
+    cardHref: "/realisations/freres-dencre",
+    title: "Frères d'Encre",
+    cat: "Vidéo · Réseaux sociaux",
+    line: "Un salon de tatouage vit autant de ses soirées que de ses rendez-vous. Pour Frères d'Encre, à Nice, j'ai filmé et monté trois vidéos verticales : le portrait de l'équipe, une soirée flash au PAM et l'événement au Mama Shelter.",
+    tags: ["video"],
+    tone: "bleu",
+    img: {
+      src: "/img/realisations/freres-dencre/tuile-freres-dencre.webp",
+      alt: "Trois plans des films Frères d'Encre côte à côte : un tatoueur, un tatouage en cours, un cocktail au Mama Shelter",
+      width: 1200,
+      height: 900,
+    },
+    video: {
+      src: "/img/realisations/freres-dencre/tuile-freres-dencre.mp4",
+      poster: "/img/realisations/freres-dencre/tuile-freres-dencre.webp",
+      width: 1200,
+      height: 900,
+    },
+    detail: {
+      stack: ["Tournage", "Montage", "Format vertical", "Carrousel", "Instagram"],
+      sections: [
+        { heading: "Contexte", text: "Frères d'Encre, salon de tatouage rue Arson à Nice, organise des soirées hors les murs : des flashs, des rencontres, des événements." },
+        { heading: "Objectifs", text: "Garder une trace de ces soirées et les faire vivre sur les réseaux, avec des films courts au format du téléphone." },
+        { heading: "Ce que j'ai réalisé", text: "Le tournage et le montage de trois films verticaux : le portrait de l'équipe, la soirée flash au PAM et l'événement de début d'année au Mama Shelter, publiés en Reels sur Instagram. Et les carrousels de présentation de deux tatoueurs du salon, Shadow et Hominum." },
+        { heading: "Résultat", text: "Trois films courts qui montrent l'équipe au travail et la vie du salon, prêts pour les réseaux." },
+      ],
+      gallery: {
+        screens: false,
+        images: [
+          { src: "/img/realisations/freres-dencre/image-pam-artiste.webp", alt: "Un tatoueur de Frères d'Encre au travail pendant la soirée flash", width: 720, height: 1280 },
+          { src: "/img/realisations/freres-dencre/image-pam-flash.webp", alt: "Un motif de flash tout juste tatoué", width: 720, height: 1280 },
+          { src: "/img/realisations/freres-dencre/image-mama-bar.webp", alt: "Un cocktail au bar du Mama Shelter", width: 720, height: 1280 },
         ],
       },
     },
