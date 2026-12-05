@@ -1347,8 +1347,8 @@ export const caseStudies = [
         images: [
           { src: "/img/realisations/freres-dencre/image-pam-artiste.webp", alt: "Un tatoueur de Frères d'Encre au travail pendant la soirée flash", width: 720, height: 1280 },
           { src: "/img/realisations/freres-dencre/image-pam-flash.webp", alt: "Un motif de flash tout juste tatoué sur un avant-bras", width: 720, height: 1280 },
-          { src: "/img/realisations/freres-dencre/image-mama-bar.webp", alt: "Un cocktail levé au bar du Mama Shelter, sous les guirlandes lumineuses", width: 720, height: 1280 },
-          { src: "/img/realisations/freres-dencre/image-mama-cocktail.webp", alt: "Une feuille de menthe posée sur un cocktail au Mama Shelter", width: 720, height: 1280 },
+          { src: "/img/realisations/freres-dencre/image-mama-tshirt.webp", alt: "Un artiste de Frères d'Encre au bar du Mama Shelter, le t-shirt du salon dans le dos, sous le plafond peint et les guirlandes", width: 720, height: 1280 },
+          { src: "/img/realisations/freres-dencre/image-mama-shaker.webp", alt: "Un barman du Mama Shelter verse un cocktail du shaker dans un verre ciselé", width: 720, height: 1280 },
         ],
       },
       {
