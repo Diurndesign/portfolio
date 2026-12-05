@@ -557,6 +557,25 @@ ${images
               </div>`;
 }
 
+// Une rangée : les images (ou films) côte à côte, à la même hauteur.
+function colRow(images) {
+  return `              <div class="cs-col__pair cs-col__pair--rang">
+${images
+  .map((im) => {
+    const style = ` style="flex:${(im.width / im.height).toFixed(4)} 1 0"`;
+    if (im.video)
+      return `                <figure class="cs-col__fig cs-col__fig--pair cs-col__fig--video"${style}>
+                  <video src="${im.video}" poster="${im.src}" width="${im.width}" height="${im.height}" muted loop playsinline preload="none" data-autoplay aria-label="${im.alt}"></video>
+                  <button class="cs-fig__toggle" type="button" data-video-toggle aria-label="Mettre la vidéo en pause">Pause</button>
+                </figure>`;
+    return `                <figure class="cs-col__fig cs-col__fig--pair"${style}>
+                  <img src="${im.src}" alt="${im.alt}" loading="lazy" decoding="async" width="${im.width}" height="${im.height}" data-zoom />
+                </figure>`;
+  })
+  .join("\n")}
+              </div>`;
+}
+
 function colFigures(images) {
   // Les portraits vont par deux ; un portrait seul garde toute la ligne
   const halves = images.map((im) => !im.full && (isPortrait(im) || im.half));
@@ -643,7 +662,7 @@ function renderColumn(entry) {
     else if ((s.images && s.images.length) || s.palette) {
       gid = groupId();
       const pal = s.palette ? renderPalette(s.palette) : "";
-      groups.push({ id: gid, html: `${s.images && s.images.length ? colFigures(s.images) : ""}${pal ? `\n              <div class="cs-col__palette">${pal}\n              </div>` : ""}` });
+      groups.push({ id: gid, html: `${s.images && s.images.length ? (s.row ? colRow(s.images) : colFigures(s.images)) : ""}${pal ? `\n              <div class="cs-col__palette">${pal}\n              </div>` : ""}` });
     }
     const media = gid ? ` data-images="${gid}"` : "";
     const open = () => {

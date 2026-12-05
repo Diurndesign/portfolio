@@ -435,3 +435,8 @@
     max-width: none;
   }
 }
+
+// Une rangée (films côte à côte) prend toute la largeur du groupe
+.cs-col__pair--rang {
+  grid-column: 1 / -1;
+}
