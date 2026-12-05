@@ -557,7 +557,7 @@ ${images
 
 function colFigures(images) {
   // Les portraits vont par deux ; un portrait seul garde toute la ligne
-  const halves = images.map((im) => !im.full && isPortrait(im));
+  const halves = images.map((im) => !im.full && (isPortrait(im) || im.half));
   if (halves.filter(Boolean).length % 2) halves[halves.lastIndexOf(true)] = false;
   return images
     .map((im, i) => {
