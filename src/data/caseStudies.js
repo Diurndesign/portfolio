@@ -1095,7 +1095,7 @@ export const caseStudies = [
     cat: "Logo · Mascotte",
     h1: "Pressing Azur Eco : un logo-mascotte rétro pour un pressing à Nice",
     intro: "Un pressing de quartier, on le choisit parce qu'on s'en souvient. Pour Pressing Azur Eco, à Nice, j'ai créé une mascotte rétro, dans le style «&nbsp;rubber hose&nbsp;» des dessins animés des années 30, un alphabet dessiné pour elle et un emblème pour les petits formats&nbsp;: un visage qu'on retrouve sur chaque étiquette.",
-    hero: { src: "/img/realisations/pressing-azur-eco/tickets-de-depot.webp", alt: "Deux tickets de dépôt sur un fond sauge : le logo et le numéro 0427 sur le crème, l'emblème sur le bleu nuit", width: 1536, height: 1024 },
+    hero: { src: "/img/realisations/pressing-azur-eco/tickets-de-depot-v2.webp", alt: "Deux tickets de dépôt sur un fond sauge : le logo et le numéro 0427 sur le crème, l'emblème sur le bleu nuit", width: 2304, height: 1536 },
     facts: [
       { label: "Client", value: "Pressing Azur Eco" },
       { label: "Secteur", value: "Pressing, Nice" },
@@ -1128,7 +1128,7 @@ export const caseStudies = [
           },
         ],
         images: [
-          { src: "/img/realisations/pressing-azur-eco/logo.webp", alt: "Le logo complet : PRESSING en arc, la mascotte entre AZUR et ECO, et Lavage, Nettoyage, Repassage", width: 1080, height: 1350 },
+          { src: "/img/realisations/pressing-azur-eco/logo.webp", display: 620, alt: "Le logo complet : PRESSING en arc, la mascotte entre AZUR et ECO, et Lavage, Nettoyage, Repassage", width: 1080, height: 1350 },
         ],
       },
       {
@@ -1141,7 +1141,7 @@ export const caseStudies = [
           "<span class=\"cs-inspired\">Ce qui m'a inspiré</span>Les mascottes des années 30, et Cuphead. C'est un style qui traverse le temps et se reconnaît tout de suite. Il rend une chose banale plus ludique.",
         ],
         images: [
-          { src: "/img/realisations/pressing-azur-eco/mascotte.webp", alt: "La mascotte du Pressing Azur Eco : un personnage-boîte qui soulève son chapeau en marchant", width: 1024, height: 1024 },
+          { src: "/img/realisations/pressing-azur-eco/mascotte.webp", half: true, alt: "La mascotte du Pressing Azur Eco : un personnage-boîte qui soulève son chapeau en marchant", width: 1024, height: 1024 },
           { src: "/img/realisations/pressing-azur-eco/mascotte-nom.webp", alt: "La mascotte avec AZUR ECO à la verticale, Lavage, Nettoyage, Repassage et les quatre couleurs", width: 1080, height: 1350 },
         ],
       },
@@ -1154,7 +1154,7 @@ export const caseStudies = [
           "Une recherche typographique pour dessiner des lettres qui vont avec la mascotte, au lieu de poser une police du commerce à côté d'elle. Les lettres ont les mêmes rondeurs que le personnage&nbsp;: PRESSING en arc au-dessus de lui, AZUR et ECO de chaque côté.",
         ],
         images: [
-          { src: "/img/realisations/pressing-azur-eco/planche.webp", alt: "Planche Azur Eco : l'alphabet de A à Z, l'emblème en trois couleurs, la palette, la mascotte et l'étiquette", width: 1080, height: 1350 },
+          { src: "/img/realisations/pressing-azur-eco/planche.webp", display: 720, alt: "Planche Azur Eco : l'alphabet de A à Z, l'emblème en trois couleurs, la palette, la mascotte et l'étiquette", width: 1080, height: 1350 },
         ],
       },
       {
