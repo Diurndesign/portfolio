@@ -31,7 +31,7 @@
 //   hero.video  : film en tête à la place de l'image (+ poster, videoAlt).
 //   sections[]  : "brief"   → { panels: [{ title, paragraphs | list + note | figures }],
 //                               link?, images[] } (panneau collant + mosaïque)
-//                 "chapter" → { num, label, heading, paragraphs[], images?, palette?,
+//                 "chapter" → { num, label, heading, paragraphs[], images? (half: true = demi-largeur), palette?,
 //                               tone?: "ink" | "blue" } (chapitre numéroté)
 //                 "stats"   → { items: [{ value, label }] } (faits vérifiables seulement)
 //   images      : { src, alt, width, height, full? | narrow?, video?, caption? }
@@ -1087,25 +1087,20 @@ export const caseStudies = [
     slug: "pressing-azur-eco",
     seo: {
       title: "Logo d'un pressing à Nice : Pressing Azur Eco",
-      description: "Le logo de Pressing Azur Eco, pressing à Nice : une mascotte rétro façon « rubber hose » des années 30, un alphabet sur mesure, une palette sauge.",
+      description: "Le logo de Pressing Azur Eco, pressing à Nice : une mascotte rétro façon « rubber hose » des années 30, un alphabet sur mesure, une palette sauge et bleu nuit.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-pressing-azur-eco.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/pressing-azur-eco",
     },
     breadcrumb: "Pressing Azur Eco",
     cat: "Logo · Mascotte",
     h1: "Pressing Azur Eco : un logo-mascotte rétro pour un pressing à Nice",
-    intro: "Un pressing de quartier, on le choisit parce qu'on s'en souvient. Pour Pressing Azur Eco, à Nice, j'ai créé un logo porté par une mascotte rétro, dans le style «&nbsp;rubber hose&nbsp;» des dessins animés des années 30, avec un alphabet dessiné pour elle&nbsp;: un visage qu'on retrouve sur chaque étiquette.",
-    hero: {
-      src: "/img/projets/az-1.webp",
-      alt: "La mascotte du Pressing Azur Eco, personnage-boîte avec chapeau et nœud papillon",
-      width: 1000,
-      height: 1000,
-    },
+    intro: "Un pressing de quartier, on le choisit parce qu'on s'en souvient. Pour Pressing Azur Eco, à Nice, j'ai créé une mascotte rétro, dans le style «&nbsp;rubber hose&nbsp;» des dessins animés des années 30, un alphabet dessiné pour elle et un emblème pour les petits formats&nbsp;: un visage qu'on retrouve sur chaque étiquette.",
+    hero: { src: "/img/realisations/pressing-azur-eco/tickets-de-depot.webp", alt: "Deux tickets de dépôt sur un fond sauge : le logo et le numéro 0427 sur le crème, l'emblème sur le bleu nuit", width: 1536, height: 1024 },
     facts: [
       { label: "Client", value: "Pressing Azur Eco" },
       { label: "Secteur", value: "Pressing, Nice" },
-      { label: "Prestations", value: "Logo · Mascotte · Recherche typographique" },
-      { label: "Supports", value: "Emblème, étiquette" },
+      { label: "Prestations", value: "Logo · Mascotte · Emblème · Recherche typographique" },
+      { label: "Supports", value: "Étiquette, mises en situation" },
     ],
     sections: [
       {
@@ -1115,25 +1110,25 @@ export const caseStudies = [
           {
             title: "Informations",
             paragraphs: [
-              "Un pressing de quartier à Nice est un commerce de proximité : on y revient souvent, et on choisit celui dont on se souvient. Pour ce type de commerce, le logo fait une grande partie du travail, car c'est lui que le client revoit sur chaque étiquette.",
-              "L'objectif : donner au pressing un personnage joyeux, facile à retenir, et une typographie à lui.",
+              "Un pressing de quartier à Nice est un commerce de proximité&nbsp;: on y revient souvent, et on choisit celui dont on se souvient. Pour ce type de commerce, le logo fait une grande partie du travail, car c'est lui que le client revoit sur chaque étiquette et chaque ticket.",
+              "L'objectif&nbsp;: donner au pressing un personnage joyeux, facile à retenir, et une typographie à lui.",
             ],
           },
           {
             title: "Ce que j'ai fait",
-            list: ["Logo", "Mascotte", "Recherche typographique"],
+            list: ["Logo", "Mascotte", "Emblème", "Recherche typographique", "Mises en situation"],
             note: "Conçu par Jérémy Bendenoun, fondateur de Diurn Studio.",
           },
           {
             title: "En chiffres",
             figures: [
-              { value: "3 couleurs", label: "sauge, bleu nuit et crème" },
+              { value: "4 couleurs", label: "crème, sauge, bleu nuit et gris bleu" },
+              { value: "1 mascotte", label: "et un emblème pour les petits formats" },
             ],
           },
         ],
         images: [
-          { src: "/img/projets/az-2.webp", alt: "Logo complet Pressing Azur Eco", width: 500, height: 500 },
-          { src: "/img/projets/az-5.webp", alt: "Emblème Azur Eco", width: 500, height: 500 },
+          { src: "/img/realisations/pressing-azur-eco/logo.webp", alt: "Le logo complet : PRESSING en arc, la mascotte entre AZUR et ECO, et Lavage, Nettoyage, Repassage", width: 1080, height: 1350 },
         ],
       },
       {
@@ -1142,11 +1137,12 @@ export const caseStudies = [
         label: "La mascotte",
         heading: "Une mascotte « rubber hose ».",
         paragraphs: [
-          "Un personnage-boîte avec chapeau et nœud papillon, aux bras et jambes en tuyau souple, inspiré des dessins animés des années 30. Il donne au pressing un visage et un caractère.",
+          "Un personnage-boîte avec chapeau et nœud papillon, aux bras et jambes en tuyau souple, inspiré des dessins animés des années 30. Il soulève son chapeau en marchant&nbsp;: il donne au pressing un visage et un caractère.",
           "<span class=\"cs-inspired\">Ce qui m'a inspiré</span>Les mascottes des années 30, et Cuphead. C'est un style qui traverse le temps et se reconnaît tout de suite. Il rend une chose banale plus ludique.",
         ],
         images: [
-          { src: "/img/projets/az-mascotte-poster.webp", video: "/img/projets/az-mascotte.mp4", alt: "La mascotte du Pressing Azur Eco qui sautille en soulevant son chapeau, dans le style des dessins animés des années 30", width: 1600, height: 1200 },
+          { src: "/img/realisations/pressing-azur-eco/mascotte.webp", alt: "La mascotte du Pressing Azur Eco : un personnage-boîte qui soulève son chapeau en marchant", width: 1024, height: 1024 },
+          { src: "/img/realisations/pressing-azur-eco/mascotte-nom.webp", alt: "La mascotte avec AZUR ECO à la verticale, Lavage, Nettoyage, Repassage et les quatre couleurs", width: 1080, height: 1350 },
         ],
       },
       {
@@ -1155,50 +1151,65 @@ export const caseStudies = [
         label: "L'alphabet",
         heading: "Un alphabet display sur mesure.",
         paragraphs: [
-          "Une recherche typographique pour dessiner des lettres qui vont avec la mascotte, au lieu de poser une police du commerce à côté d'elle.",
+          "Une recherche typographique pour dessiner des lettres qui vont avec la mascotte, au lieu de poser une police du commerce à côté d'elle. Les lettres ont les mêmes rondeurs que le personnage&nbsp;: PRESSING en arc au-dessus de lui, AZUR et ECO de chaque côté.",
         ],
         images: [
-          {
-            src: "/img/projets/az-3.webp",
-            alt: "Planche Azur Eco : recherche typographique, couleurs et déclinaisons",
-            width: 1000,
-            height: 1250,
-            narrow: true,
-          },
+          { src: "/img/realisations/pressing-azur-eco/planche.webp", alt: "Planche Azur Eco : l'alphabet de A à Z, l'emblème en trois couleurs, la palette, la mascotte et l'étiquette", width: 1080, height: 1350 },
         ],
       },
       {
         type: "chapter",
         num: "03",
-        label: "La palette",
-        heading: "Une palette sauge, bleu nuit et crème.",
+        label: "L'emblème",
+        heading: "Un emblème pour les petits formats.",
         paragraphs: [
-          "Des couleurs douces et un peu vintage, qui évoquent le propre et le soin du linge sans tomber dans le bleu clinique habituel.",
+          "Quand la mascotte n'a pas la place, l'emblème prend le relais&nbsp;: une goutte et une vague, réunies dans une forme arrondie. Il se lit en un instant, sur un ticket comme sur une icône.",
+          "Il se pose sur chacune des couleurs de la marque, en plein ou en réserve.",
         ],
         images: [
-          { src: "/img/projets/az-palette.webp", alt: "La palette du Pressing Azur Eco : sauge #85BDA6, bleu nuit #114057 et crème #F9F4E8", width: 1600, height: 1200 },
+          { src: "/img/realisations/pressing-azur-eco/embleme-clair.webp", alt: "L'emblème Azur Eco en bleu nuit sur fond clair", width: 1080, height: 1350 },
+          { src: "/img/realisations/pressing-azur-eco/embleme-gris.webp", alt: "L'emblème Azur Eco en blanc sur fond gris bleu", width: 1080, height: 1350 },
+          { src: "/img/realisations/pressing-azur-eco/embleme-nuit.webp", half: true, alt: "L'emblème Azur Eco en gris bleu sur fond bleu nuit", width: 500, height: 500 },
+          { src: "/img/realisations/pressing-azur-eco/embleme-sauge.webp", half: true, alt: "L'emblème Azur Eco en sauge sur fond crème", width: 500, height: 500 },
         ],
       },
       {
         type: "chapter",
         num: "04",
-        label: "Les essais",
-        heading: "Des mises en situation.",
+        label: "La palette",
+        heading: "Quatre couleurs douces.",
         paragraphs: [
-          "Le logo a été testé sur ses supports, notamment l'étiquette, pour vérifier qu'il reste lisible et reconnaissable en petit.",
+          "Des couleurs douces et un peu vintage, qui évoquent le propre et le soin du linge sans tomber dans le bleu clinique habituel.",
         ],
-        images: [
-          { src: "/img/projets/az-4.webp", alt: "Mise en situation du logo Azur Eco sur une étiquette", width: 1000, height: 1250, narrow: true },
+        palette: [
+          { name: "Crème", hex: "#F7F4E8", role: "Le fond, la mascotte" },
+          { name: "Sauge", hex: "#85BCA4", role: "AZUR ECO, le chapeau" },
+          { name: "Bleu nuit", hex: "#114057", role: "Le trait, l'emblème", dark: true },
+          { name: "Gris bleu", hex: "#6F8D95", role: "PRESSING, les fonds", dark: true },
         ],
       },
       {
         type: "chapter",
         num: "05",
+        label: "Mises en situation",
+        heading: "La mascotte dans le quartier.",
+        paragraphs: [
+          "Pour voir le logo vivre, je l'ai posé sur les objets d'un pressing&nbsp;: l'étiquette accrochée au vêtement, et le ticket de dépôt avec son talon, en ouverture de cette page.",
+          "Ce sont des mises en situation&nbsp;: des scènes composées pour vérifier que le logo reste lisible et reconnaissable, en grand comme en petit.",
+        ],
+        images: [
+          { src: "/img/realisations/pressing-azur-eco/etiquette-dessin.webp", alt: "L'étiquette : la mascotte debout sur l'emblème", width: 1080, height: 1350 },
+          { src: "/img/realisations/pressing-azur-eco/etiquette-photo.webp", alt: "L'étiquette imprimée, accrochée par une ficelle, posée sur une table claire", width: 1080, height: 1350 },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "06",
         label: "Le résultat",
         heading: "Un visage qu'on reconnaît d'un coup d'<span class=\"oe\">œ</span>il.",
         paragraphs: [
-          "Une mascotte malicieuse pour le pressing, dans une palette sauge, bleu nuit et crème.",
-          "Une mascotte donne un visage à l'enseigne. C'est ce que je cherche en <a href=\"/identite-de-marque\">création d'identité</a> pour un commerce : une image qu'on reconnaît d'un coup d'œil et qui se décline ensuite sur tous les supports, de l'étiquette au site internet, le jour où le commerce en a besoin.",
+          "Une mascotte malicieuse, un alphabet à elle et un emblème pour les petits formats, dans une palette crème, sauge et bleu nuit.",
+          "Une mascotte donne un visage à l'enseigne. C'est ce que je cherche en <a href=\"/identite-de-marque\">création d'identité</a> pour un commerce&nbsp;: une image qu'on reconnaît d'un coup d'œil et qui se décline ensuite sur tous les supports, de l'étiquette au site internet, le jour où le commerce en a besoin.",
         ],
       },
     ],
