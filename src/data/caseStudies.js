@@ -1226,6 +1226,136 @@ export const caseStudies = [
     kicker: "Étude de cas · Logo et mascotte",
   },
   {
+    slug: "freres-dencre",
+    seo: {
+      title: "Vidéo d'événement à Nice : Frères d'Encre | Diurn Studio",
+      description: "Trois films verticaux pour Frères d'Encre, salon de tatouage à Nice : le portrait de l'équipe, une soirée flash au PAM et l'événement au Mama Shelter.",
+      ogImage: "https://www.diurnstudio.fr/img/og/realisation-freres-dencre.jpg",
+      canonical: "https://www.diurnstudio.fr/realisations/freres-dencre",
+    },
+    breadcrumb: "Frères d'Encre",
+    cat: "Vidéo · Réseaux sociaux",
+    kicker: "Étude de cas · Vidéo d'événement · 2026",
+    h1: "Frères d'Encre : trois films d'événement pour un salon de tatouage à Nice",
+    intro: "Un salon de tatouage vit autant de ses soirées que de ses rendez-vous. Pour Frères d'Encre, rue Arson à Nice, j'ai filmé et monté trois vidéos verticales&nbsp;: le portrait de l'équipe, une soirée flash au PAM et l'événement de début d'année au Mama Shelter. Des films courts, pensés pour Instagram, qui montrent les artistes au travail.",
+    hero: {
+      src: "/img/realisations/freres-dencre/triptyque.webp",
+      alt: "Trois films côte à côte : un tatoueur en noir et blanc, un tatouage en cours pendant la soirée flash, un cocktail servi au bar du Mama Shelter",
+      width: 1518,
+      height: 900,
+      video: "/img/realisations/freres-dencre/triptyque.mp4",
+      poster: "/img/realisations/freres-dencre/triptyque.webp",
+      videoWidth: 1518,
+      videoHeight: 900,
+      videoAlt: "Extraits des trois films Frères d'Encre, côte à côte : le portrait de l'équipe, la soirée flash au PAM et l'événement au Mama Shelter",
+    },
+    facts: [
+      { label: "Client", value: "Frères d'Encre" },
+      { label: "Secteur", value: "Salon de tatouage, Nice" },
+      { label: "Prestations", value: "Tournage · Montage · Publication Instagram" },
+      { label: "Année", value: "2026" },
+    ],
+    sections: [
+      {
+        type: "brief",
+        label: "Le projet en bref",
+        panels: [
+          {
+            title: "Informations",
+            paragraphs: [
+              "Frères d'Encre réunit plusieurs artistes tatoueurs, rue Arson à Nice. Le salon organise des soirées hors les murs&nbsp;: des flashs, des rencontres, des événements avec d'autres lieux de la ville.",
+              "L'objectif&nbsp;: garder une trace de ces soirées et les faire vivre sur les réseaux, avec des films courts, au format du téléphone.",
+            ],
+          },
+          {
+            title: "Ce que j'ai fait",
+            list: ["Tournage", "Montage", "Format vertical 9:16", "Publication sur Instagram"],
+            note: "Filmé et monté par Jérémy Bendenoun, fondateur de Diurn Studio.",
+          },
+          {
+            title: "En chiffres",
+            figures: [
+              { value: "3 films", label: "l'équipe, une soirée flash et un événement" },
+              { value: "2 min 08", label: "de montage au total" },
+            ],
+          },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "01",
+        label: "La team",
+        heading: "Un portrait de l'équipe en treize secondes.",
+        paragraphs: [
+          "Un film court en noir et blanc, tourné au grand angle devant le salon&nbsp;: un plan par artiste, des mouvements rapides, une image qui accroche dès la première seconde.",
+        ],
+        images: [
+          { src: "/img/realisations/freres-dencre/film-la-team.webp", video: "/img/realisations/freres-dencre/film-la-team.mp4", display: 400, alt: "Film en noir et blanc : les artistes de Frères d'Encre filmés au grand angle devant le salon", width: 720, height: 1280 },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "02",
+        label: "La soirée flash",
+        heading: "Une soirée flash au PAM.",
+        paragraphs: [
+          "Pendant une soirée flash, les artistes tatouent des motifs dessinés à l'avance, l'un après l'autre. J'étais là pour tout capturer&nbsp;: les mains, les machines, les dessins qui apparaissent sur la peau, l'ambiance de la salle.",
+          "Le montage suit le rythme de la soirée, de l'arrivée jusqu'aux derniers tatouages.",
+        ],
+        images: [
+          { src: "/img/realisations/freres-dencre/film-soiree-flash-pam.webp", video: "/img/realisations/freres-dencre/film-soiree-flash-pam.mp4", display: 400, alt: "Film de la soirée flash au PAM : les tatoueurs de Frères d'Encre au travail, les motifs sur la peau", width: 720, height: 1280 },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "03",
+        label: "Le Mama Shelter",
+        heading: "L'événement de début d'année.",
+        paragraphs: [
+          "L'équipe a ouvert l'année à l'hôtel Mama Shelter, à Nice. Le film commence dans la rue, entre dans le hall, puis s'attarde au bar&nbsp;: les cocktails, la salle, les artistes ensemble.",
+        ],
+        images: [
+          { src: "/img/realisations/freres-dencre/film-mama-shelter.webp", video: "/img/realisations/freres-dencre/film-mama-shelter.mp4", display: 400, alt: "Film de l'événement au Mama Shelter : l'arrivée, le bar, les cocktails et l'équipe Frères d'Encre", width: 720, height: 1280 },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "04",
+        label: "Les images",
+        heading: "Des images qui tiennent seules.",
+        paragraphs: [
+          "Chaque film est publié en Reel sur Instagram, avec le salon et les artistes identifiés&nbsp;: il touche leur public autant que le mien. Arrêtés sur une image, les plans tiennent seuls.",
+        ],
+        images: [
+          { src: "/img/realisations/freres-dencre/image-pam-artiste.webp", alt: "Un tatoueur de Frères d'Encre au travail pendant la soirée flash", width: 720, height: 1280 },
+          { src: "/img/realisations/freres-dencre/image-pam-flash.webp", alt: "Un motif de flash tout juste tatoué sur un avant-bras", width: 720, height: 1280 },
+          { src: "/img/realisations/freres-dencre/image-mama-bar.webp", alt: "Un cocktail levé au bar du Mama Shelter, sous les guirlandes lumineuses", width: 720, height: 1280 },
+          { src: "/img/realisations/freres-dencre/image-mama-cocktail.webp", alt: "Une feuille de menthe posée sur un cocktail au Mama Shelter", width: 720, height: 1280 },
+        ],
+      },
+      {
+        type: "chapter",
+        num: "05",
+        label: "Le résultat",
+        heading: "La vie du salon, au format du téléphone.",
+        paragraphs: [
+          "Trois films courts qui montrent l'équipe au travail et les soirées du salon, prêts pour les réseaux.",
+          "La vidéo prolonge une marque&nbsp;: elle montre les gens et l'ambiance qu'un logo ne peut pas dire. C'est ce que je propose aussi aux commerces et aux événements de Nice, à côté de l'<a href=\"/identite-de-marque\">identité de marque</a> et du site.",
+        ],
+      },
+    ],
+    related: [
+      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
+      { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
+    ],
+    cta: {
+      heading: "Vous organisez un événement à Nice ?",
+      text: "Je filme et je monte la vidéo, au format des réseaux, pour que votre soirée vive après la soirée. Parlons-en lors d'un court appel.",
+    },
+    layout: "editorial",
+  },
+  {
     slug: "tournoi-judo-monaco",
     seo: {
       title: "Affiche du Tournoi de Judo de Monaco | Diurn Studio",
