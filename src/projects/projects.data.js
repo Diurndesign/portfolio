@@ -234,11 +234,11 @@ export const projects = [
       height: 900,
     },
     detail: {
-      stack: ["Tournage", "Montage", "Format vertical", "Instagram"],
+      stack: ["Tournage", "Montage", "Format vertical", "Carrousel", "Instagram"],
       sections: [
         { heading: "Contexte", text: "Frères d'Encre, salon de tatouage rue Arson à Nice, organise des soirées hors les murs : des flashs, des rencontres, des événements." },
         { heading: "Objectifs", text: "Garder une trace de ces soirées et les faire vivre sur les réseaux, avec des films courts au format du téléphone." },
-        { heading: "Ce que j'ai réalisé", text: "Le tournage et le montage de trois films verticaux : le portrait de l'équipe, la soirée flash au PAM et l'événement de début d'année au Mama Shelter, publiés en Reels sur Instagram." },
+        { heading: "Ce que j'ai réalisé", text: "Le tournage et le montage de trois films verticaux : le portrait de l'équipe, la soirée flash au PAM et l'événement de début d'année au Mama Shelter, publiés en Reels sur Instagram. Et les carrousels de présentation de deux tatoueurs du salon, Shadow et Hominum." },
         { heading: "Résultat", text: "Trois films courts qui montrent l'équipe au travail et la vie du salon, prêts pour les réseaux." },
       ],
       gallery: {
