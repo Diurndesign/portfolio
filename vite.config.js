@@ -151,6 +151,7 @@ export default defineConfig(() => ({
         diagnosticGratuit: resolve(root, "diagnostic-site-gratuit.html"),
         services: resolve(root, "services.html"),
         mentionsLegales: resolve(root, "mentions-legales.html"),
+        faq: resolve(root, "faq.html"),
         refonteNice: resolve(root, "refonte-site-internet-nice.html"),
         refonteCharte: resolve(root, "refonte-charte-graphique.html"),
         identiteMarque: resolve(root, "identite-de-marque.html"),

@@ -10,6 +10,7 @@
 //   ├── Services ─ identité de marque, sites internet, prix
 //   ├── Journal ─ articles
 //   ├── Tester votre site (hors menu et hors Google, pour la prospection)
+//   ├── Questions fréquentes (puis le contact)
 //   └── Mentions légales
 
 import { caseStudies } from "../data/caseStudies.js";
@@ -22,6 +23,7 @@ export const NODES = {
   "/services": ["Services", "/"],
   "/blog": ["Journal", "/"],
   "/diagnostic-site-gratuit": ["Tester votre site", "/"],
+  "/faq": ["Questions fréquentes", "/"],
   "/mentions-legales": ["Mentions légales", "/"],
 
   // Services : identité de marque

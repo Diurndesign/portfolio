@@ -258,6 +258,12 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     translate: none;
   }
 
+  // Le corps du gypaète est à droite de son image (la queue part à
+  // gauche) : on le décale pour que l'oiseau paraisse centré sous le nom.
+  .feuille__oiseau {
+    translate: calc(var(--u) * -150) 0;
+  }
+
   .feuille__coin--hg {
     order: 3;
     position: static;
