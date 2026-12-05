@@ -131,10 +131,18 @@ $pad-footer: clamp(2.5rem, 6vh, 4rem); // haut du pied de page
   @include fade-in-from(--s-dark);
 }
 
-// contact (principal) -> pied de page (sombre)
+// contact (principal) -> pied de page (sombre) : un long fondu flou
+// Le dégradé va jusqu'au sombre plein, le pied de page commence donc
+// exactement de la même couleur.
 #contact.section--contact::after {
-  height: $pad-section;
-  @include fade-out-to(--s-dark);
+  height: calc(#{$pad-section} * 1.4);
+  @include fade-to(--s-dark);
+}
+
+// Après le contact, le pied de page reprend exactement le sombre où le
+// fondu s'arrête : pas de voile bleu en plus, donc pas de ligne visible.
+main:has(> #contact.section--contact:last-child) + .site-footer::before {
+  display: none;
 }
 
 .site-footer::before {

@@ -187,7 +187,7 @@ export const projects = [
     tags: ["identite"],
     tone: "creme",
     img: {
-      src: "/img/projets-mosaique/az-5-creme-hd.webp",
+      src: "/img/projets-mosaique/az-5-creme-hd-v2.webp",
       alt: "Emblème du Pressing Azur Eco",
       width: 2400,
       height: 1200,
@@ -222,14 +222,14 @@ export const projects = [
     tags: ["video"],
     tone: "bleu",
     img: {
-      src: "/img/realisations/freres-dencre/tuile-freres-dencre.webp",
+      src: "/img/realisations/freres-dencre/tuile-freres-dencre-nb.webp",
       alt: "Trois plans des films Frères d'Encre côte à côte : un tatoueur, un tatouage en cours, un cocktail au Mama Shelter",
       width: 1200,
       height: 900,
     },
     video: {
-      src: "/img/realisations/freres-dencre/tuile-freres-dencre.mp4",
-      poster: "/img/realisations/freres-dencre/tuile-freres-dencre.webp",
+      src: "/img/realisations/freres-dencre/tuile-freres-dencre-nb.mp4",
+      poster: "/img/realisations/freres-dencre/tuile-freres-dencre-nb.webp",
       width: 1200,
       height: 900,
     },
