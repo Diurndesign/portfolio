@@ -18,10 +18,11 @@ import {
   existsSync,
   rmSync,
   readdirSync,
+  unlinkSync,
 } from "fs";
 import { resolve } from "path";
 import { caseStudies } from "../data/caseStudies.js";
-import { renderCaseStudy, renderCaseStudyIndex } from "./render.js";
+import { renderCaseStudy } from "./render.js";
 
 export function generateCaseStudies(root) {
   const dir = resolve(root, "realisations");
@@ -50,10 +51,10 @@ export function generateCaseStudies(root) {
     input[`caseStudy_${entry.slug.replace(/[^a-z0-9]/gi, "_")}`] = target;
   }
 
-  // Page index /realisations (realisations/index.html).
+  // Plus de page index /realisations : la grille des projets de l'accueil
+  // la remplace (redirection dans vercel.json). On efface l'ancien fichier.
   const indexFile = resolve(dir, "index.html");
-  writeIfChanged(indexFile, renderCaseStudyIndex(caseStudies));
-  input.caseStudyIndex = indexFile;
+  if (existsSync(indexFile)) unlinkSync(indexFile);
 
   return { input, fingerprints };
 }

@@ -772,7 +772,7 @@ export function renderCaseStudy(entry, allEntries) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE}/` },
-      { "@type": "ListItem", position: 2, name: "Réalisations", item: INDEX_URL },
+      { "@type": "ListItem", position: 2, name: "Projets", item: `${SITE}/#projets` },
       { "@type": "ListItem", position: 3, name: entry.breadcrumb, item: seo.canonical },
     ],
   };
@@ -868,8 +868,8 @@ ${renderRelated(entry)}
             <a class="btn-reserve" href="/#contact">Demander un devis</a>
           </div>
           <p class="case-study__back-bottom">
-            <a class="case-study__back" href="/realisations">
-              <span class="case-study__back-arrow" aria-hidden="true">←</span> Toutes les réalisations
+            <a class="case-study__back" href="/#projets">
+              <span class="case-study__back-arrow" aria-hidden="true">←</span> Tous les projets
             </a>
           </p>
         </section>

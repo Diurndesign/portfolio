@@ -98,8 +98,13 @@
     },
     {
       "source": "/realisations/atelier",
-      "destination": "/realisations",
+      "destination": "/#projets",
       "permanent": false
+    },
+    {
+      "source": "/realisations",
+      "destination": "/#projets",
+      "permanent": true
     }
   ],
   "headers": [

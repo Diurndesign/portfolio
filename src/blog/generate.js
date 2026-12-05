@@ -159,14 +159,14 @@ const GUIDES = [
 // chaque article mène à l'étape suivante.
 const NEXT_STEPS = [
   { href: "/creation-site-internet-nice", kicker: "Le service", title: "Création de site internet à Nice", desc: "Un site dessiné et codé par la même personne, dès 1&nbsp;500&nbsp;€." },
-  { href: "/realisations", kicker: "Les réalisations", title: "Identités et sites réalisés", desc: "Duova, The Beauty Corner, Gdunan, Ewa FLR et les autres projets du studio." },
+  { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Duova, The Beauty Corner, Gdunan, Ewa FLR et les autres projets du studio." },
   { href: "/combien-coute-site-internet-nice", kicker: "Le prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Les tarifs, et ce qui les fait varier." },
 ];
 
 // Articles sur la marque : on renvoie vers l'identité plutôt que vers le site.
 const NEXT_STEPS_IDENTITE = [
   { href: "/identite-de-marque", kicker: "Le service", title: "Création d'identité de marque", desc: "Du positionnement au logo et à la charte, dès 1&nbsp;500&nbsp;€." },
-  { href: "/realisations", kicker: "Les réalisations", title: "Identités et sites réalisés", desc: "Gdunan, Ewa FLR, Elo Ab, Duova et les autres projets du studio." },
+  { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Gdunan, Ewa FLR, Elo Ab, Duova et les autres projets du studio." },
   { href: "/refonte-charte-graphique", kicker: "La refonte", title: "Refonte de charte graphique", desc: "Faire évoluer une identité sans perdre ce que vos clients reconnaissent." },
 ];
 
