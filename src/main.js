@@ -2,7 +2,6 @@
 import "./scss/main.scss";
 import "./modules/modal.js";
 import "./modules/nav-toggle.js";
-import "./modules/scroll-nav.js";
 import "./modules/consent.js";
 import "./modules/contact-form.js";
 import "./modules/about-photo.js";
@@ -12,7 +11,6 @@ import "./modules/calendly.js";
 import "./modules/article-toc.js";
 import "./modules/caps.js";
 import "./modules/compare.js";
-import "./modules/scroll-hide.js";
 import "./modules/oiseau.js";
 import "./modules/simulator.js";
 import "./modules/diagnostic.js";

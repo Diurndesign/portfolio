@@ -5,7 +5,7 @@
 // avec une marge tout autour et une ombre légère. Petits textes en police
 // à chasse fixe dans les coins, le nom « DiUrN » en relief ton sur ton et
 // le gypaète posé au centre. Quand il sort de l'écran, il réapparaît en
-// petit dans une barre en haut (.oiseau-nav, modules/oiseau.js).
+// petit dans le bandeau du haut (layout/_navbar.scss, modules/oiseau.js).
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -37,22 +37,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 // Sur l'accueil, la feuille porte son propre menu : l'en-tête fixe du site
 // est retiré, l'oiseau sert de logo, et la barre du bas (Projets, Contact)
 // reste affichée dès qu'on a quitté la feuille, même en remontant.
-.page-accueil {
-  .nav__top {
-    display: none;
-  }
-
-  .nav__bar {
-    z-index: 45;
-  }
-}
-
-.is-scrolled.nav-revealed .page-accueil .nav__bar {
-  translate: -50% 0;
-  visibility: visible;
-  transition: translate 0.4s $ease, visibility 0s;
-}
-
 .feuille {
   position: relative;
   height: calc(100vh - 2 * var(--cadre));
@@ -223,66 +207,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 // ------------------------------------------------------------
 // Cachée au-dessus de l'écran tant que le gypaète de la feuille est
 // visible ; elle descend dès qu'il en sort (classe is-visible).
-.oiseau-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 40;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 76px;
-  background: #fff;
-  box-shadow: 0 1px 0 rgba(1, 13, 148, 0.08);
-  translate: 0 -100%;
-  visibility: hidden;
-  transition: translate 0.35s $ease, visibility 0s linear 0.35s;
-
-  &.is-visible {
-    translate: 0 0;
-    visibility: visible;
-    transition: translate 0.35s $ease, visibility 0s;
-  }
-
-  @include until($bp-md) {
-    height: 64px;
-  }
-}
-
-.oiseau-nav__lien {
-  display: block;
-  height: 54px;
-
-  img {
-    display: block;
-    width: auto;
-    height: 100%;
-    transition: transform 0.3s $ease;
-  }
-
-  &:hover img,
-  &:focus-visible img {
-    transform: scale(1.06);
-  }
-
-  &:focus-visible {
-    outline: 2px solid rgb(var(--c-blue));
-    outline-offset: 4px;
-  }
-
-  @include until($bp-md) {
-    height: 46px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .oiseau-nav,
-  .oiseau-nav.is-visible {
-    transition: visibility 0s;
-  }
-}
-
 // ------------------------------------------------------------
 //  Téléphone : une seule colonne, rien qui déborde
 // ------------------------------------------------------------

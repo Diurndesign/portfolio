@@ -1,5 +1,5 @@
 // ============================================================
-//  En-tête : page courante dans le menu + hauteur réservée
+//  Bandeau du haut : page courante dans le menu
 // ============================================================
 
 function initNav() {
@@ -25,15 +25,6 @@ function initNav() {
     if (target === here) a.setAttribute("aria-current", "page");
     else if (target === section) a.setAttribute("aria-current", "true");
   });
-
-  // Hauteur réelle de l'en-tête (--nav-h) : le haut de chaque page
-  // s'arrête juste dessous, même si le menu passe sur deux lignes.
-  const top = nav.querySelector(".nav__top");
-  if (top && "ResizeObserver" in window) {
-    new ResizeObserver(() => {
-      document.documentElement.style.setProperty("--nav-h", `${Math.ceil(top.offsetHeight)}px`);
-    }).observe(top);
-  }
 }
 
 if (document.readyState === "loading") {
