@@ -71,8 +71,6 @@
 
 // Hauteurs des marges intérieures (mêmes valeurs que les sections)
 $pad-section: clamp(5rem, 12vh, 9rem); // à propos, contact
-$pad-faq: 6rem; // .section (4rem sur mobile)
-$pad-faq-mobile: 4rem;
 $pad-footer: clamp(2.5rem, 6vh, 4rem); // haut du pied de page
 
 // --- Sections sombres : texte blanc ---
@@ -85,14 +83,6 @@ $pad-footer: clamp(2.5rem, 6vh, 4rem); // haut du pied de page
   background: rgb(var(--s-dark));
 }
 
-// --- Section claire : FAQ (texte encre) ---
-#faq {
-  --c-fg: var(--c-ink);
-  --a-muted: 0.7;
-  --a-soft: 0.86;
-  background: rgb(var(--c-cream));
-}
-
 // --- Dégradés entre les sections (la couleur glisse vers la suivante) ---
 // hero (principal) -> projets (clair) : .hero__fade
 // projets (clair) -> à propos (sombre) ; :root pour passer devant le
@@ -101,18 +91,16 @@ $pad-footer: clamp(2.5rem, 6vh, 4rem); // haut du pied de page
   @include fade-to(--s-dark);
 }
 
-// Jonctions à propos -> FAQ -> contact -> pied de page
+// Jonctions à propos -> contact -> pied de page (la FAQ est dans le pied
+// de page, layout/_footer.scss)
 #a-propos,
-#faq,
 #contact.section--contact,
 .site-footer {
   position: relative;
 }
 
 #a-propos::after,
-#faq::after,
 #contact.section--contact::after,
-#faq::before,
 #contact.section--contact::before,
 .site-footer::before {
   content: "";
@@ -123,45 +111,24 @@ $pad-footer: clamp(2.5rem, 6vh, 4rem); // haut du pied de page
 }
 
 #a-propos::after,
-#faq::after,
 #contact.section--contact::after {
   bottom: 0;
 }
 
-#faq::before,
 #contact.section--contact::before,
 .site-footer::before {
   top: 0;
 }
 
-// à propos (sombre) -> FAQ (clair)
+// à propos (sombre) -> contact (principal)
 #a-propos::after {
   height: $pad-section;
-  @include fade-out-to(--c-cream);
-}
-
-#faq::before {
-  height: $pad-faq;
-  @include fade-in-from(--s-dark);
-
-  @include until($bp-md) {
-    height: $pad-faq-mobile;
-  }
-}
-
-// FAQ (clair) -> contact (principal)
-#faq::after {
-  height: $pad-faq;
   @include fade-out-to(--c-blue);
-
-  @include until($bp-md) {
-    height: $pad-faq-mobile;
-  }
 }
 
 #contact.section--contact::before {
   height: $pad-section;
-  @include fade-in-from(--c-cream);
+  @include fade-in-from(--s-dark);
 }
 
 // contact (principal) -> pied de page (sombre)
