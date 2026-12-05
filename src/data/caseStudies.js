@@ -765,7 +765,7 @@ export const caseStudies = [
           "Deux lettres réduites à l'essentiel, assez simples pour être lisibles en petit sur un écran de téléphone et assez fortes pour tenir seules sur un support imprimé.",
         ],
         images: [
-          { src: "/img/projets/gd-avant-apres-v2.webp", alt: "Avant et après : l'ancien logo rond de Gdunan à côté du nouveau monogramme GD imprimé en blanc sur une carte de visite noire", width: 1600, height: 900, full: true },
+          { src: "/img/projets/gd-avant-apres-v2.webp", alt: "Avant et après : l'ancien logo rond de Gdunan à côté du nouveau monogramme GD, blanc sur noir", width: 1600, height: 900, full: true },
           { src: "/img/projets/gd-monogramme-construction.webp", alt: "Construction du monogramme GD : la barre, la jambe et le bas du G forment aussi le D, qui mesure à peu près la moitié de la hauteur du G", width: 1600, height: 1067, full: true },
           { src: "/img/projets/gd-monogramme-declinaisons.webp", alt: "Le monogramme GD noir sur crème, blanc sur noir, blanc sur une photo de marbre, puis de 240 à 16 pixels, en icône d'application et dans un onglet de navigateur", width: 1600, height: 1067, full: true },
         ],
