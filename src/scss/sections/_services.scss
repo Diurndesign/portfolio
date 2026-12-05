@@ -1,0 +1,350 @@
+// ============================================================
+//  SERVICES — quatre métiers, la direction artistique de Diurn
+// ============================================================
+// En haut, le bleu de la feuille et le gypaète blanc. Puis un métier par
+// section sur le crème : numéro en Plex Mono, nom en Hello Paris, une
+// phrase, un texte court, une liste, et les images des vrais projets en
+// grand. Pas de prix ici : ils sont sur la page « Combien coûte un site ».
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+$mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+.svx {
+  background: $color-cream;
+  color: $color-ink;
+  overflow-x: clip;
+}
+
+.svx-wrap {
+  width: min(100% - 2.5rem, 1240px);
+  margin-inline: auto;
+}
+
+.svx-num {
+  font-family: $mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+// --- Haut de page : le bleu et le gypaète -------------------------
+.svx-hero {
+  position: relative;
+  background-color: $color-blue;
+  // la même texture de papier que la feuille de l'accueil
+  background-image: url("/img/hero/papier-grain.webp");
+  background-size: 512px;
+  background-blend-mode: overlay;
+  color: $white;
+  padding: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)) 0 clamp(2.5rem, 6vw, 4.5rem);
+
+  > .svx-wrap {
+    position: relative;
+  }
+
+  .crumbs,
+  .crumbs a {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.svx-hero__eyebrow {
+  font-family: $mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0 1rem;
+  opacity: 0.85;
+
+  @include until($bp-md) {
+    max-width: 15rem;
+  }
+}
+
+.svx-hero__titre {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 6.2vw, 5.4rem);
+  line-height: 1.02;
+  margin: 0;
+  max-width: 15ch;
+  position: relative;
+  z-index: 1;
+}
+
+.svx-hero__lede {
+  max-width: 34rem;
+  margin: 1.4rem 0 0;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+  position: relative;
+  z-index: 1;
+}
+
+.svx-hero__oiseau {
+  // dans la largeur du texte, à droite du titre
+  position: absolute;
+  right: 0;
+  top: clamp(3.5rem, 7vw, 5.5rem);
+  height: clamp(16rem, 30vw, 27rem);
+  width: auto;
+  pointer-events: none;
+
+  @include until($bp-md) {
+    top: 2.4rem;
+    height: 7.2rem;
+  }
+}
+
+// Sommaire des quatre métiers
+.svx-index {
+  list-style: none;
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+
+  li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+    padding: 1.05rem 0;
+    color: $white;
+    text-decoration: none;
+    transition: padding 0.3s ease, opacity 0.3s ease;
+
+    @include from($bp-md) {
+      grid-template-columns: 4rem 1fr auto;
+    }
+
+    &:hover,
+    &:focus-visible {
+      padding-left: 0.6rem;
+    }
+  }
+
+  .svx-num {
+    opacity: 0.75;
+  }
+}
+
+.svx-index__nom {
+  font-family: $font-display;
+  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.svx-index__phrase {
+  grid-column: 2;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+
+  @include from($bp-md) {
+    grid-column: 3;
+  }
+}
+
+// --- Un métier ------------------------------------------------------
+.svx-metier {
+  width: min(100% - 2.5rem, 1240px);
+  margin-inline: auto;
+  padding: clamp(3rem, 8vw, 6.5rem) 0 0;
+  display: grid;
+  gap: 2rem;
+  scroll-margin-top: var(--nav-h);
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  & + & {
+    border-top: 1px solid rgba(var(--c-ink), 0.14);
+    margin-top: clamp(3rem, 8vw, 6.5rem);
+  }
+}
+
+.svx-metier__texte {
+  @include from($bp-lg) {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+  }
+
+  .svx-num {
+    color: $color-blue;
+  }
+}
+
+.svx-metier__nom {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.05;
+  color: $color-blue;
+  margin: 0.8rem 0 0;
+}
+
+.svx-metier__phrase {
+  font-weight: 600;
+  margin: 1.1rem 0 0;
+  font-size: 1.05rem;
+}
+
+.svx-metier__corps {
+  margin: 0.7rem 0 0;
+  line-height: 1.7;
+  color: $color-ink-muted;
+}
+
+.svx-liste {
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 0;
+  border-top: 1px solid rgba(var(--c-ink), 0.14);
+
+  li {
+    font-family: $mono;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(var(--c-ink), 0.14);
+  }
+}
+
+.svx-projets {
+  margin: 1.2rem 0 0;
+  font-size: 0.92rem;
+
+  span {
+    color: $color-ink-muted;
+  }
+
+  a {
+    color: $color-blue;
+    text-underline-offset: 0.2em;
+  }
+}
+
+// Les images : une grande, puis deux côte à côte, à la même hauteur
+.svx-metier__images {
+  display: grid;
+  gap: clamp(0.6rem, 1.2vw, 1rem);
+}
+
+.svx-fig {
+  position: relative;
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(var(--c-ink), 0.06);
+
+  img,
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.svx-duo {
+  display: flex;
+  gap: clamp(0.6rem, 1.2vw, 1rem);
+  align-items: flex-start;
+
+  .svx-fig {
+    min-width: 0;
+  }
+}
+
+// --- La méthode, sur l'encre ----------------------------------------
+.svx-methode {
+  margin-top: clamp(4rem, 10vw, 8rem);
+  background: $color-ink;
+  color: $white;
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  scroll-margin-top: var(--nav-h);
+
+  > .svx-wrap > .svx-num {
+    opacity: 0.7;
+  }
+}
+
+.svx-methode__titre {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4vw, 3.3rem);
+  line-height: 1.08;
+  margin: 1rem 0 0;
+  max-width: 20ch;
+}
+
+.svx-etapes {
+  list-style: none;
+  padding: 0;
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  display: grid;
+  gap: 1.5rem;
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from($bp-lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  li {
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 1rem;
+  }
+
+  .svx-num {
+    opacity: 0.65;
+  }
+
+  h3 {
+    font-family: $font-display;
+    font-weight: 400;
+    font-size: 1.55rem;
+    margin: 0.6rem 0 0;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.95rem;
+  }
+}
+
+.svx-methode__liens {
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.72);
+
+  a {
+    color: $white;
+    text-underline-offset: 0.2em;
+  }
+}
+
+// Le contact garde son bleu (la page est crème)
+.svx #contact.section--contact {
+  background: $color-blue;
+  color: $color-white;
+}
+
+// L'encre de la méthode passe au bleu du contact sans ligne
+.svx #contact.section--contact::before {
+  height: clamp(5rem, 12vh, 9rem);
+  background: linear-gradient(to bottom, rgb(var(--c-ink)) 0%, rgba(var(--c-ink), 0.55) 35%, rgba(var(--c-ink), 0) 100%);
+}

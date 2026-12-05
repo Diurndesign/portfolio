@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Google Analytics (G-FGQXLJR38H) est chargé après consentement, voir /src/modules/consent.js -->
 
-    <meta name="description" content="Les trois offres de Diurn Studio à Nice : l'identité de marque, la marque et le site dessinés et codés d'une même main, ou un site pour une marque existante." />
+    <meta name="description" content="Diurn Studio, studio de design à Nice : stratégie de marque, identité visuelle, site internet codé sur mesure, image et mouvement, d'une même main." />
     <title>Services : identité de marque et site internet | Diurn Studio</title>
 
     <!-- Favicon (carré bleu de marque) -->
@@ -17,14 +17,14 @@
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:url" content="https://www.diurnstudio.fr/services" />
     <meta property="og:title" content="Services : identité de marque et site internet | Diurn Studio" />
-    <meta property="og:description" content="Les trois offres de Diurn Studio à Nice : l'identité de marque, la marque et le site dessinés et codés d'une même main, ou un site pour une marque existante." />
+    <meta property="og:description" content="Diurn Studio, studio de design à Nice : stratégie de marque, identité visuelle, site internet codé sur mesure, image et mouvement, d'une même main." />
     <meta property="og:image" content="https://www.diurnstudio.fr/img/og-cover.png" />
     <meta property="og:image:alt" content="Diurn Studio, studio de design à Nice" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Services : identité de marque et site internet | Diurn Studio" />
-    <meta name="twitter:description" content="Les trois offres de Diurn Studio à Nice : l'identité de marque, la marque et le site dessinés et codés d'une même main, ou un site pour une marque existante." />
+    <meta name="twitter:description" content="Diurn Studio, studio de design à Nice : stratégie de marque, identité visuelle, site internet codé sur mesure, image et mouvement, d'une même main." />
     <meta name="twitter:image" content="https://www.diurnstudio.fr/img/og-cover.png" />
 
     <link rel="canonical" href="https://www.diurnstudio.fr/services" />
@@ -36,9 +36,10 @@
         "@type": "ItemList",
         "name": "Services de Diurn Studio",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Identité de marque", "url": "https://www.diurnstudio.fr/identite-de-marque" },
-          { "@type": "ListItem", "position": 2, "name": "La marque et le site", "url": "https://www.diurnstudio.fr/services#marque-et-site" },
-          { "@type": "ListItem", "position": 3, "name": "Un site pour une marque existante", "url": "https://www.diurnstudio.fr/creation-site-internet-nice" }
+          { "@type": "ListItem", "position": 1, "name": "Stratégie de marque", "url": "https://www.diurnstudio.fr/services#strategie" },
+          { "@type": "ListItem", "position": 2, "name": "Identité visuelle", "url": "https://www.diurnstudio.fr/services#identite" },
+          { "@type": "ListItem", "position": 3, "name": "Site internet", "url": "https://www.diurnstudio.fr/services#site" },
+          { "@type": "ListItem", "position": 4, "name": "Image et mouvement", "url": "https://www.diurnstudio.fr/services#image" }
         ]
       }
     </script>
@@ -47,129 +48,249 @@
     <!-- ===================== NAVBAR ===================== -->
     <!--#include partials/nav.html-->
 
-    <!-- ===================== HUB : Services ===================== -->
-    <main class="article-page" id="main">
-      <article>
-        <header class="article-hero">
-          <div class="article-wrap">
-            <!--#crumbs-->
-            <h1 class="article-hero__title">Services&nbsp;: identité de marque et site internet à Nice</h1>
-            <p class="article-hero__lede">La marque d'abord. Je dessine votre identité, puis je code le site qui la porte&nbsp;: un seul interlocuteur, du premier échange à la mise en ligne. Trois façons de travailler ensemble, selon l'endroit d'où part votre marque.</p>
-            <div class="article-hero__actions">
-              <a class="hero-btn hero-btn--primary" href="https://calendly.com/diurnstudio/appel-decouvert" target="_blank" rel="noopener" data-calendly>Réserver un appel de 15&nbsp;min</a>
-              <a class="hero-btn" href="/realisations">Voir les projets</a>
+    <!-- ===================== SERVICES ===================== -->
+    <main class="svx" id="main">
+      <header class="svx-hero">
+        <div class="svx-wrap">
+          <!--#crumbs-->
+          <p class="svx-hero__eyebrow">Services · Studio de design à Nice</p>
+          <h1 class="svx-hero__titre">Je dessine votre marque, puis le site qui la fait vivre.</h1>
+          <p class="svx-hero__lede">L'identité et le site viennent de la même main, et le site est codé sur mesure&nbsp;: vous avez un seul interlocuteur, de la première idée à la mise en ligne.</p>
+          <img class="svx-hero__oiseau" src="/img/gypaete-blanc-v1.webp" alt="" width="773" height="811" />
+          <ol class="svx-index" role="list"><li><a href="#strategie"><span class="svx-num">01</span><span class="svx-index__nom">Stratégie de marque</span><span class="svx-index__phrase">Comprendre avant de dessiner.</span></a></li><li><a href="#identite"><span class="svx-num">02</span><span class="svx-index__nom">Identité visuelle</span><span class="svx-index__phrase">Aucun trait n'est là par hasard.</span></a></li><li><a href="#site"><span class="svx-num">03</span><span class="svx-index__nom">Site internet</span><span class="svx-index__phrase">Codé, pas assemblé.</span></a></li><li><a href="#image"><span class="svx-num">04</span><span class="svx-index__nom">Image et mouvement</span><span class="svx-index__phrase">Donner du mouvement à la marque.</span></a></li></ol>
+        </div>
+      </header>
+
+      <section class="svx-metier" id="strategie" aria-labelledby="strategie-titre">
+        <div class="svx-metier__texte">
+          <p class="svx-num">01 / 04</p>
+          <h2 class="svx-metier__nom" id="strategie-titre">Stratégie de marque</h2>
+          <p class="svx-metier__phrase">Comprendre avant de dessiner.</p>
+          <p class="svx-metier__corps">Avant le premier trait, je cherche ce que votre maison doit faire ressentir&nbsp;: votre histoire, vos clients, ce qui vous distingue de l'adresse d'à côté. On en tire une plateforme courte et claire, puis un nom et des mots quand il en faut. Pour Diurn, tout est parti d'une idée simple&nbsp;: la course du jour.</p>
+          <ul class="svx-liste" role="list"><li>Atelier découverte</li><li>Positionnement</li><li>Plateforme de marque</li><li>Nom et ton de voix</li></ul>
+          <p class="svx-projets"><span>Voir&nbsp;:</span> <a href="/realisations/diurn-studio">Diurn Studio</a> · <a href="/realisations/gdunan">Gdunan</a></p>
+        </div>
+        <div class="svx-metier__images">
+          <figure class="svx-fig svx-fig--main"><img src="/img/realisations/diurn-studio/planche-nom-v2.webp" alt="Planche du nom Diurn : la définition du mot et la course du soleil, sur le bleu de la marque" width="1800" height="1273" loading="lazy" decoding="async" /></figure>
+          <div class="svx-duo"><figure style="flex:1.4140 1 0" class="svx-fig "><img src="/img/realisations/diurn-studio/planche-embleme-v3.webp" alt="Planche « Pourquoi un gypaète » : le rapace dessiné et les raisons du choix" width="1800" height="1273" loading="lazy" decoding="async" /></figure><figure style="flex:1.4995 1 0" class="svx-fig "><img src="/img/projets/gd-monogramme-construction.webp" alt="Construction du monogramme Gdunan : le G et le D tracés sur leurs repères" width="1600" height="1067" loading="lazy" decoding="async" /></figure></div>
+        </div>
+      </section>
+      <section class="svx-metier" id="identite" aria-labelledby="identite-titre">
+        <div class="svx-metier__texte">
+          <p class="svx-num">02 / 04</p>
+          <h2 class="svx-metier__nom" id="identite-titre">Identité visuelle</h2>
+          <p class="svx-metier__phrase">Aucun trait n'est là par hasard.</p>
+          <p class="svx-metier__corps">Le logo, les couleurs, les typographies et la façon de composer une page&nbsp;: tout ce qui fait qu'on vous reconnaît sans lire votre nom. Une mascotte pour un pressing de quartier, des lettres cousues pour une couturière, un monogramme gravé sans encre pour un architecte. Chaque identité part du métier, jamais d'une tendance.</p>
+          <ul class="svx-liste" role="list"><li>Logo et direction artistique</li><li>Couleurs et typographies</li><li>Charte graphique</li><li>Papeterie et supports imprimés</li></ul>
+          <p class="svx-projets"><span>Voir&nbsp;:</span> <a href="/realisations/pressing-azur-eco">Azur Eco</a> · <a href="/realisations/elo-ab">Elo Ab</a> · <a href="/realisations/gdunan">Gdunan</a></p>
+        </div>
+        <div class="svx-metier__images">
+          <figure class="svx-fig svx-fig--main"><img src="/img/realisations/pressing-azur-eco/tickets-de-depot-v2.webp" alt="Deux tickets de dépôt Azur Eco sur fond sauge : le logo-mascotte et l'emblème" width="2304" height="1536" loading="lazy" decoding="async" /></figure>
+          <div class="svx-duo"><figure style="flex:0.7974 1 0" class="svx-fig "><img src="/img/projets/elo-3.webp" alt="Le logotype Elo Ab entre des fleurs séchées" width="1000" height="1254" loading="lazy" decoding="async" /></figure><figure style="flex:0.8000 1 0" class="svx-fig "><img src="/img/projets/gd-1.webp" alt="Le monogramme Gdunan imprimé en relief sur un disque sombre" width="1000" height="1250" loading="lazy" decoding="async" /></figure></div>
+        </div>
+      </section>
+      <section class="svx-metier" id="site" aria-labelledby="site-titre">
+        <div class="svx-metier__texte">
+          <p class="svx-num">03 / 04</p>
+          <h2 class="svx-metier__nom" id="site-titre">Site internet</h2>
+          <p class="svx-metier__phrase">Codé, pas assemblé.</p>
+          <p class="svx-metier__corps">Je dessine votre site, puis je le code moi-même&nbsp;: pas de thème, pas d'outil no-code. Il est pensé d'abord pour le téléphone, rapide, et prêt à être trouvé sur Google à Nice. Vous gardez la main sur vos textes et vos photos, comme Alexandra pour The Beauty Corner, et le site vous appartient.</p>
+          <ul class="svx-liste" role="list"><li>Webdesign</li><li>Développement sur mesure</li><li>Espace d'administration</li><li>Référencement local</li></ul>
+          <p class="svx-projets"><span>Voir&nbsp;:</span> <a href="/realisations/duova">Duova</a> · <a href="/realisations/beauty-corner">Beauty Corner</a> · <a href="/realisations/diurn-studio">Diurn Studio</a></p>
+        </div>
+        <div class="svx-metier__images">
+          <figure class="svx-fig svx-fig--main"><img src="/img/realisations/duova/landing.webp" alt="La page d'accueil de Duova sur ordinateur et téléphone : « Vous proposez. Le client valide. »" width="1800" height="1181" loading="lazy" decoding="async" /></figure>
+          <div class="svx-duo"><figure style="flex:1.0000 1 0" class="svx-fig "><img src="/img/projets/bcorner-mockup.webp" alt="Le site The Beauty Corner sur ordinateur et téléphone" width="1080" height="1080" loading="lazy" decoding="async" /></figure><figure style="flex:1.4540 1 0" class="svx-fig "><img src="/img/realisations/diurn-studio/site-bureau-accueil.webp" alt="L'accueil du site Diurn Studio : le gypaète entre DiUrN et STudio sur le bleu" width="1800" height="1238" loading="lazy" decoding="async" /></figure></div>
+        </div>
+      </section>
+      <section class="svx-metier" id="image" aria-labelledby="image-titre">
+        <div class="svx-metier__texte">
+          <p class="svx-num">04 / 04</p>
+          <h2 class="svx-metier__nom" id="image-titre">Image et mouvement</h2>
+          <p class="svx-metier__phrase">Donner du mouvement à la marque.</p>
+          <p class="svx-metier__corps">Une marque se voit aussi en photo et en vidéo. Je filme et je monte des films courts pour les réseaux, je photographie la matière d'un projet, j'anime un logo. Pour Frères d'Encre, trois films verticaux&nbsp;; pour le Tournoi International de Judo de Monaco, une affiche jusqu'au Stade Louis&nbsp;II.</p>
+          <ul class="svx-liste" role="list"><li>Films courts et montage</li><li>Photographie</li><li>Logo animé</li><li>Affiches et campagnes</li></ul>
+          <p class="svx-projets"><span>Voir&nbsp;:</span> <a href="/realisations/freres-dencre">Frères d'Encre</a> · <a href="/realisations/tournoi-judo-monaco">TIJM</a></p>
+        </div>
+        <div class="svx-metier__images">
+          <figure class="svx-fig svx-fig--video svx-fig--main"><video src="/img/realisations/freres-dencre/triptyque.mp4" poster="/img/realisations/freres-dencre/triptyque.webp" width="1518" height="900" muted loop playsinline preload="none" data-autoplay aria-label="Trois plans des films Frères d'Encre côte à côte"></video><button class="cs-fig__toggle" type="button" data-video-toggle aria-label="Mettre la vidéo en pause">Pause</button></figure>
+          <div class="svx-duo"><figure style="flex:1.0000 1 0" class="svx-fig "><img src="/img/realisations/tournoi-judo-monaco/affiche-portrait.webp" alt="L'affiche du Tournoi International de Judo de Monaco" width="1080" height="1080" loading="lazy" decoding="async" /></figure><figure style="flex:1.0000 1 0" class="svx-fig "><img src="/img/projets/gd-4.webp" alt="Une carte Gdunan dans l'ombre, le monogramme gravé sans encre" width="1000" height="1000" loading="lazy" decoding="async" /></figure></div>
+        </div>
+      </section>
+      <section class="svx-methode" id="marque-et-site" aria-labelledby="methode-titre">
+        <div class="svx-wrap">
+          <p class="svx-num">La marque et le site</p>
+          <h2 class="svx-methode__titre" id="methode-titre">Une seule main, du premier mot à la mise en ligne.</h2>
+          <ol class="svx-etapes" role="list"><li><span class="svx-num">01</span><h3>Écouter</h3><p>Un appel de quinze minutes, puis un atelier pour comprendre votre maison, vos clients et ce que vous voulez faire ressentir.</p></li><li><span class="svx-num">02</span><h3>Dessiner</h3><p>Des pistes, une direction choisie ensemble, puis l'identité complète et sa charte.</p></li><li><span class="svx-num">03</span><h3>Coder</h3><p>Le site, dessiné dans la même main et codé sur mesure, testé sur téléphone avant tout.</p></li><li><span class="svx-num">04</span><h3>Transmettre</h3><p>Les fichiers, la charte, l'accès à votre site. Vous suivez chaque étape sur Duova, votre espace projet.</p></li></ol>
+          <p class="svx-methode__liens"><a href="/combien-coute-site-internet-nice">Combien coûte un site internet à Nice&nbsp;?</a> · <a href="/faq">Questions fréquentes</a></p>
+        </div>
+      </section>
+
+      <section id="contact" class="section section--contact">
+        <div class="contact">
+          <div class="contact__grid">
+            <div class="contact__main">
+              <p class="contact__kicker">Me contacter</p>
+              <h2 class="contact__headline">Parlons de votre projet.</h2>
+
+              <div class="contact__body">
+                <p class="contact__intro">
+                  Une idée à concrétiser, une question, ou juste l'envie
+                  d'échanger&nbsp;?
+                  <strong>Je réponds à chaque message.</strong>
+                </p>
+
+                <form
+                  class="contact__form"
+                  id="contact-form"
+                  action="https://api.web3forms.com/submit"
+                  method="POST"
+                >
+                  <input type="hidden" name="access_key" value="e5c89c34-54c5-4f3a-8c1f-6a8d4c359c75" />
+                  <input type="hidden" name="from_name" value="Formulaire diurnstudio.fr" />
+                  <!-- Anti-spam (pot de miel) : masqué, ne doit jamais être coché -->
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    class="contact__botcheck"
+                    tabindex="-1"
+                    autocomplete="off"
+                    aria-hidden="true"
+                    aria-label="Ne pas remplir ce champ anti-spam"
+                  />
+
+                  <div class="contact__field">
+                    <label for="cf-name">Nom et prénom</label>
+                    <input type="text" id="cf-name" name="name" required autocomplete="name" />
+                  </div>
+                  <div class="contact__field">
+                    <label for="cf-email">Email</label>
+                    <input
+                      type="email"
+                      id="cf-email"
+                      name="email"
+                      required
+                      autocomplete="email"
+                    />
+                  </div>
+                  <div class="contact__field">
+                    <label for="cf-subject">Objet</label>
+                    <input
+                      type="text"
+                      id="cf-subject"
+                      name="subject"
+                      required
+                      placeholder="Ex. : création d'un site vitrine"
+                    />
+                  </div>
+                  <div class="contact__field">
+                    <label for="cf-message">Votre projet en quelques mots</label>
+                    <textarea id="cf-message" name="message" rows="5" required></textarea>
+                  </div>
+
+                  <button type="submit" class="contact__submit">
+                    Envoyer le message
+                  </button>
+                  <p class="contact__status" role="status" aria-live="polite"></p>
+                  <p class="contact__privacy">
+                    Vos informations servent uniquement à vous répondre et ne
+                    sont jamais revendues.
+                  </p>
+                </form>
+              </div>
+            </div>
+
+            <!-- La carte de visite (à retourner pour voir les coordonnées),
+                 puis les avis clients -->
+            <div class="contact__aside">
+              <div class="contact__card">
+                <!-- Carte de visite à retourner : recto « Diurn Studio » gaufré,
+                     verso les coordonnées. Le texte du verso reste dans le HTML
+                     (lu par Google et les lecteurs d'écran). -->
+                <div class="hero__card">
+                  <div class="hero__card-inner">
+                    <div class="hero__card-flipper">
+                      <!-- Tranches : l'épaisseur de la carte, visible quand elle tourne -->
+                      <span class="hero__card-edge" style="--i: 1" aria-hidden="true"></span>
+                      <span class="hero__card-edge" style="--i: 2" aria-hidden="true"></span>
+                      <span class="hero__card-edge" style="--i: 3" aria-hidden="true"></span>
+                      <span class="hero__card-edge" style="--i: 4" aria-hidden="true"></span>
+                      <span class="hero__card-edge" style="--i: 5" aria-hidden="true"></span>
+                      <span class="hero__card-edge" style="--i: 6" aria-hidden="true"></span>
+                      <span class="hero__card-edge" style="--i: 7" aria-hidden="true"></span>
+                      <div class="hero__card-face hero__card-face--front">
+                        <!-- Nom gaufré : le vrai logotype (DiUrN / STudio serrés), le nom
+                             lisible reste dans le titre pour Google et les lecteurs d'écran -->
+                        <p class="hero__title">
+                          <span class="sr-only">Diurn Studio</span>
+                          <span class="logo-nom" aria-hidden="true"></span>
+                        </p>
+                        <svg class="hero__card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <button class="hero__card-flip" type="button" aria-pressed="false">
+                          <span class="sr-only">Retourner la carte pour voir mes coordonnées</span>
+                        </button>
+                      </div>
+                      <!-- Verso : présentation à gauche, contact à droite, comme une
+                           carte de visite. Un clic hors des liens retourne la carte. -->
+                      <div class="hero__card-face hero__card-face--back" inert>
+                        <button class="hero__card-back" type="button">
+                          <span class="sr-only">Retourner la carte côté recto</span>
+                        </button>
+                        <!-- Verso : une vraie carte de visite. Coordonnées à droite,
+                             et une fiche contact à enregistrer dans le téléphone. -->
+                        <div class="hero__card-body">
+                        <div class="hero__card-text">
+                          <!-- Logotype, même dessin qu'au recto (lettres décoratives,
+                               le nom lisible reste pour les lecteurs d'écran) -->
+                          <p class="hero__card-logo">
+                            <span class="sr-only">Diurn Studio</span>
+                            <span class="logo-nom" aria-hidden="true"></span>
+                          </p>
+                          <p class="hero__card-name">Jérémy Bendenoun</p>
+                          <p class="hero__card-role">Designer et développeur front-end</p>
+                          <p class="hero__card-place">Nice · Côte d'Azur</p>
+                        </div>
+                        <div class="hero__card-actions hero__card-contact">
+                          <a class="hero__card-line" href="tel:+33650949615">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z" /></svg>
+                            06&nbsp;50&nbsp;94&nbsp;96&nbsp;15
+                          </a>
+                          <a class="hero__card-line" href="mailto:hello@diurnstudio.fr">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg>
+                            hello@diurnstudio.fr
+                          </a>
+                          <a class="hero__card-action hero__card-action--save" href="/jeremy-bendenoun.vcf" data-cta>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z" /></svg>
+                            Ajouter à mes contacts
+                          </a>
+                        </div>
+                        </div>
+                        <svg class="hero__card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <aside class="proof" aria-label="Avis clients">
+                <div class="proof__head">
+                  <span class="proof__score">5,0</span>
+                  <span class="proof__stars" aria-hidden="true">★★★★★</span>
+                  <a class="proof__source" href="https://www.google.com/search?kgmid=/g/11z4t_zzhk" target="_blank" rel="noopener">5 avis Google</a>
+                </div>
+                <figure class="proof__item">
+                  <blockquote>Une personne très professionnelle, sérieuse et amicale&nbsp;!</blockquote>
+                  <figcaption>Aurélien</figcaption>
+                </figure>
+                <figure class="proof__item">
+                  <blockquote>[…] Je lui fais confiance à 100&nbsp;% il est très professionnel […] et prend le temps de comprendre votre vision. Merci énormément&nbsp;! Je recommande</blockquote>
+                  <figcaption>Le Ben</figcaption>
+                </figure>
+              </aside>
+
             </div>
           </div>
-          <div class="article-hero__fade" aria-hidden="true"></div>
-        </header>
-
-        <div class="article-body" data-nav-light>
-          <div class="svc-wrap">
-            <ol class="svc" role="list">
-              <li class="svc__item" id="identite">
-                <div class="svc__head">
-                  <span class="svc__num">01</span>
-                  <h2 class="svc__name">Identité de marque</h2>
-                </div>
-                <ul class="svc__list" role="list" aria-label="Identité de marque&nbsp;: ce qui est compris">
-                  <li><a href="/identite-de-marque">Plateforme de marque</a></li>
-                  <li>Nom de marque</li>
-                  <li>Logo</li>
-                  <li>Couleurs et typographies</li>
-                  <li>Charte graphique</li>
-                  <li>Mascotte et illustration</li>
-                  <li>Supports imprimés</li>
-                  <li><a href="/refonte-charte-graphique">Refonte d'identité</a></li>
-                </ul>
-                <div class="svc__media">
-                  <figure class="svc__fig"><img src="/img/projets/elo-3.webp" alt="Logotype Elo Ab entre des fleurs séchées" width="1000" height="1254" loading="lazy" decoding="async" /></figure>
-                  <figure class="svc__fig"><img src="/img/projets/ewa-1.webp" alt="Identité Ewa FLR : la cheffe et le logotype vertical" width="1000" height="1250" loading="lazy" decoding="async" /></figure>
-                  <figure class="svc__fig"><img src="/img/realisations/pressing-azur-eco/mascotte.webp" alt="La mascotte du Pressing Azur Eco, chapeau et nœud papillon" width="1024" height="1024" loading="lazy" decoding="async" /></figure>
-                </div>
-                <div class="svc__text">
-                  <h3 class="svc__tag">Une marque qui fait ressentir quelque chose.</h3>
-                  <p>Tout commence par votre métier, vos clients, ce qui vous distingue. Je dessine ensuite le logo, les couleurs, les typographies et les règles qui les tiennent ensemble, jusqu'à l'étiquette ou la carte de visite. Comme une œuvre, une identité ne se juge pas à sa beauté, mais à ce qu'elle transmet. Dès 1&nbsp;500&nbsp;€&nbsp;; l'identité complète, avec atelier, plateforme et charte détaillée, se fait sur devis.</p>
-                </div>
-              </li>
-              <li class="svc__item" id="marque-et-site">
-                <div class="svc__head">
-                  <span class="svc__num">02</span>
-                  <h2 class="svc__name">La marque et le site</h2>
-                </div>
-                <ul class="svc__list" role="list" aria-label="La marque et le site&nbsp;: ce qui est compris">
-                  <li>Offre signature du studio</li>
-                  <li>L'identité complète</li>
-                  <li>Le site dessiné pour elle</li>
-                  <li>Le code, écrit à la main</li>
-                  <li>Référencement local</li>
-                  <li>Logo animé et films</li>
-                </ul>
-                <div class="svc__media">
-                  <figure class="svc__fig"><img src="/img/projets/gd-4.webp" alt="Carte de visite noire gaufrée du monogramme Gdunan" width="1000" height="1000" loading="lazy" decoding="async" /></figure>
-                  <figure class="svc__fig"><img src="/img/projets/gd-3.webp" alt="Site Gdunan sur un téléphone, dans la main" width="1000" height="563" loading="lazy" decoding="async" /></figure>
-                  <figure class="svc__fig svc__fig--video">
-                    <video src="/img/realisations/duova/tuile-duova.mp4" poster="/img/realisations/duova/tuile-duova-poster.webp" width="1200" height="900" muted loop playsinline preload="none" data-autoplay aria-label="Le logo Duova animé"></video>
-                    <button class="cs-fig__toggle svc__toggle" type="button" data-video-toggle aria-label="Lire la vidéo">Lecture</button>
-                  </figure>
-                </div>
-                <div class="svc__text">
-                  <h3 class="svc__tag">Dessinés et codés d'une même main.</h3>
-                  <p>C'est l'offre signature du studio. Je dessine d'abord votre identité, puis le site qui la porte, sans passer le relais à personne&nbsp;: ce que vous validez en maquette est ce qui est mis en ligne. Le mouvement en fait partie, du logo animé au film de présentation. Sur devis.</p>
-                </div>
-              </li>
-              <li class="svc__item" id="site">
-                <div class="svc__head">
-                  <span class="svc__num">03</span>
-                  <h2 class="svc__name">Un site pour votre marque</h2>
-                </div>
-                <ul class="svc__list" role="list" aria-label="Un site pour votre marque&nbsp;: ce qui est compris">
-                  <li>Site d'une page</li>
-                  <li><a href="/creation-site-internet-nice">Site vitrine</a></li>
-                  <li><a href="/refonte-site-internet-nice">Refonte de site</a></li>
-                  <li>Boutique en ligne, en option</li>
-                  <li>Référencement local</li>
-                </ul>
-                <div class="svc__media">
-                  <figure class="svc__fig"><img src="/img/projets/bcorner-mockup.webp" alt="Site The Beauty Corner sur ordinateur et téléphone" width="1080" height="1080" loading="lazy" decoding="async" /></figure>
-                  <figure class="svc__fig"><img src="/img/realisations/duova/dash.webp" alt="Interface de Duova, le tableau de bord du studio" width="1800" height="1181" loading="lazy" decoding="async" /></figure>
-                  <figure class="svc__fig"><img src="/img/projets/atelier-chaux-galerie.webp" alt="Atelier Chaux : galerie de projets d'architecture intérieure" width="1440" height="950" loading="lazy" decoding="async" /></figure>
-                </div>
-                <div class="svc__text">
-                  <h3 class="svc__tag">Votre marque existe, le site lui fait honneur.</h3>
-                  <p>Vous avez déjà une identité. Je dessine chaque page à partir d'elle, puis je la code moi-même&nbsp;: le site est rapide, bien référencé à Nice, et vous le mettez à jour sans moi. Une boutique en ligne s'ajoute en option. Dès 1&nbsp;500&nbsp;€.</p>
-                </div>
-              </li>
-            </ol>
-            <p class="svc__more">Sur toute la Côte d'Azur, de Nice à Monaco, et à distance partout en France.</p>
-          </div>
-          <div class="article-wrap">
-            <section class="article-related" aria-labelledby="methode-titre">
-              <h2 class="article-related__title" id="methode-titre">Pendant le projet</h2>
-              <!--#include partials/espace-duova.html-->
-            </section>
-
-            <section class="article-related" aria-labelledby="repere-titre">
-              <h2 class="article-related__title" id="repere-titre">Avant de choisir</h2>
-              <ul class="cs-related__list" role="list">
-                <li><a class="cs-related__link" href="/combien-coute-site-internet-nice"><span class="cs-related__kicker">Le prix</span><span class="cs-related__title">Combien coûte un site internet à Nice&nbsp;?</span></a></li>
-                <li><a class="cs-related__link" href="/refonte-charte-graphique"><span class="cs-related__kicker">La refonte</span><span class="cs-related__title">Refaire une identité sans perdre ce que vos clients reconnaissent</span></a></li>
-              </ul>
-            </section>
-
-            <aside class="article-cta" aria-labelledby="cta-titre">
-              <div>
-                <h2 class="article-cta__title" id="cta-titre">Parlons de votre projet</h2>
-                <p class="article-cta__text">Quinze minutes pour comprendre votre besoin, puis une proposition claire et détaillée.</p>
-              </div>
-              <div class="article-cta__actions">
-                <a class="article-cta__btn" href="https://calendly.com/diurnstudio/appel-decouvert" target="_blank" rel="noopener" data-calendly>Réserver un appel de 15&nbsp;min</a>
-                <a class="article-cta__btn article-cta__btn--ghost" href="/#contact">Demander un devis</a>
-              </div>
-            </aside>
-          </div>
-          <div class="article-end" aria-hidden="true"></div>
         </div>
-      </article>
+      </section>
     </main>
 
     <!-- ===================== FOOTER ===================== -->
