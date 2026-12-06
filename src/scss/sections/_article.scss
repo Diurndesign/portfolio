@@ -784,6 +784,29 @@ $article-max: 1180px;
   );
 }
 
+// Page 404 : l'en-tête bleu est le dernier bloc ; le fondu le prolonge
+// (même grain de papier) jusqu'au bleu nuit du pied de page
+.article-end--bleu {
+  margin-top: 0;
+  background-color: rgb(var(--c-blue));
+  background-image: linear-gradient(
+      to bottom,
+      rgba(var(--s-dark), 0) 0%,
+      rgba(var(--s-dark), 0.03) 16%,
+      rgba(var(--s-dark), 0.1) 30%,
+      rgba(var(--s-dark), 0.22) 43%,
+      rgba(var(--s-dark), 0.38) 55%,
+      rgba(var(--s-dark), 0.56) 66%,
+      rgba(var(--s-dark), 0.74) 77%,
+      rgba(var(--s-dark), 0.89) 88%,
+      rgba(var(--s-dark), 0.97) 95%,
+      rgb(var(--s-dark)) 100%
+    ),
+    url("/img/hero/papier-grain.webp");
+  background-size: auto, 512px;
+  background-blend-mode: normal, overlay;
+}
+
 // Le pied de page suit déjà un fondu : pas de second dégradé en haut
 .article-page ~ .site-footer::before {
   display: none;
