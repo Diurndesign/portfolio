@@ -348,9 +348,9 @@ export const caseStudies = [
       },
     ],
     related: [
-      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le studio", title: "Les services du studio", href: "/services" },
-      { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
+      { kicker: "Le métier", title: "Stratégie de marque", href: "/services#strategie" },
+      { kicker: "Le métier", title: "Identité visuelle", href: "/services#identite" },
+      { kicker: "Le métier", title: "Site internet", href: "/services#site" },
     ],
     cta: {
       heading: "Votre marque mérite d'être pensée jusqu'au bout ?",
@@ -570,9 +570,9 @@ export const caseStudies = [
       },
     ],
     related: [
-      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le studio", title: "Les services du studio", href: "/services" },
-      { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
+      { kicker: "Le métier", title: "Stratégie de marque", href: "/services#strategie" },
+      { kicker: "Le métier", title: "Identité visuelle", href: "/services#identite" },
+      { kicker: "Le métier", title: "Site internet", href: "/services#site" },
     ],
     cta: {
       heading: "Votre marque a une histoire à raconter ?",
@@ -719,9 +719,9 @@ export const caseStudies = [
       },
     ],
     related: [
-      { kicker: "Le service", title: "Création de site internet à Nice", href: "/creation-site-internet-nice" },
-      { kicker: "Le guide", title: "Prix d'un site internet à Nice", href: "/combien-coute-site-internet-nice" },
-      { kicker: "La refonte", title: "Refonte de site internet", href: "/refonte-site-internet-nice" },
+      { kicker: "Le métier", title: "Site internet", href: "/services#site" },
+      { kicker: "Le métier", title: "Identité visuelle", href: "/services#identite" },
+      { kicker: "Les questions", title: "Devis, délais, budget", href: "/faq" },
     ],
     cta: {
       heading: "Vous tenez un institut ou un commerce à Nice ?",
@@ -840,9 +840,9 @@ export const caseStudies = [
       },
     ],
     related: [
-      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le service", title: "Création de site internet à Nice", href: "/creation-site-internet-nice" },
-      { kicker: "Le service", title: "Refonte d'identité", href: "/refonte-charte-graphique" },
+      { kicker: "Le métier", title: "Identité visuelle", href: "/services#identite" },
+      { kicker: "Le métier", title: "Site internet", href: "/services#site" },
+      { kicker: "Le journal", title: "Votre identité tiendra-t-elle 10&nbsp;ans&nbsp;?", href: "/blog/votre-identite-tiendra-t-elle-10-ans" },
     ],
     cta: {
       heading: "Votre marque mérite la même cohérence ?",
@@ -959,8 +959,8 @@ export const caseStudies = [
       },
     ],
     related: [
-      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le service", title: "La marque et le site", href: "/services#marque-et-site" },
+      { kicker: "Le métier", title: "Identité visuelle", href: "/services#identite" },
+      { kicker: "Le journal", title: "Votre identité tiendra-t-elle 10&nbsp;ans&nbsp;?", href: "/blog/votre-identite-tiendra-t-elle-10-ans" },
       { kicker: "Le studio", title: "Les services du studio", href: "/services" },
     ],
     cta: {
@@ -1072,8 +1072,8 @@ export const caseStudies = [
       },
     ],
     related: [
-      { kicker: "Le service", title: "Refonte de charte graphique", href: "/refonte-charte-graphique" },
-      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
+      { kicker: "Le métier", title: "Identité visuelle", href: "/services#identite" },
+      { kicker: "Le journal", title: "Votre identité tiendra-t-elle 10&nbsp;ans&nbsp;?", href: "/blog/votre-identite-tiendra-t-elle-10-ans" },
       { kicker: "Le studio", title: "Les services du studio", href: "/services" },
     ],
     cta: {
@@ -1209,14 +1209,14 @@ export const caseStudies = [
         heading: "Un visage qu'on reconnaît d'un coup d'<span class=\"oe\">œ</span>il.",
         paragraphs: [
           "Une mascotte malicieuse, un alphabet à elle et un emblème pour les petits formats, dans une palette crème, sauge et bleu nuit.",
-          "Une mascotte donne un visage à l'enseigne. C'est ce que je cherche en <a href=\"/identite-de-marque\">création d'identité</a> pour un commerce&nbsp;: une image qu'on reconnaît d'un coup d'œil et qui se décline ensuite sur tous les supports, de l'étiquette au site internet, le jour où le commerce en a besoin.",
+          "Une mascotte donne un visage à l'enseigne. C'est ce que je cherche en <a href=\"/services#identite\">création d'identité</a> pour un commerce&nbsp;: une image qu'on reconnaît d'un coup d'œil et qui se décline ensuite sur tous les supports, de l'étiquette au site internet, le jour où le commerce en a besoin.",
         ],
       },
     ],
     related: [
-      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
+      { kicker: "Le métier", title: "Identité visuelle", href: "/services#identite" },
+      { kicker: "Le journal", title: "Votre identité tiendra-t-elle 10&nbsp;ans&nbsp;?", href: "/blog/votre-identite-tiendra-t-elle-10-ans" },
       { kicker: "Le studio", title: "Les services du studio", href: "/services" },
-      { kicker: "Le service", title: "La marque et le site", href: "/services#marque-et-site" },
     ],
     cta: {
       heading: "Votre commerce mérite une image qu'on retient ?",
@@ -1355,14 +1355,14 @@ export const caseStudies = [
         heading: "La vie du salon, au format du téléphone.",
         paragraphs: [
           "Trois films courts et deux carrousels qui montrent l'équipe au travail, les soirées du salon et les artistes, chacun dans son univers, prêts pour les réseaux.",
-          "La vidéo prolonge une marque&nbsp;: elle montre les gens et l'ambiance qu'un logo ne peut pas dire. C'est ce que je propose aussi aux commerces et aux événements de Nice, à côté de l'<a href=\"/identite-de-marque\">identité de marque</a> et du site.",
+          "La vidéo prolonge une marque&nbsp;: elle montre les gens et l'ambiance qu'un logo ne peut pas dire. C'est ce que je propose aussi aux commerces et aux événements de Nice, à côté de l'<a href=\"/services#identite\">identité de marque</a> et du site.",
         ],
       },
     ],
     related: [
+      { kicker: "Le métier", title: "Image et mouvement", href: "/services#image" },
+      { kicker: "Le métier", title: "Identité visuelle", href: "/services#identite" },
       { kicker: "Le studio", title: "Les services du studio", href: "/services" },
-      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
     ],
     cta: {
       heading: "Vous organisez un événement à Nice ?",
@@ -1495,13 +1495,13 @@ export const caseStudies = [
         heading: "Une même identité, de l'affiche au magazine.",
         paragraphs: [
           "Une affiche, une invitation et un magazine qui parlent d'une seule voix, menés jusqu'au bon à tirer.",
-          "Un événement impose une date qui ne bouge pas et des supports très différents à tenir ensemble. C'est la même méthode que j'applique en <a href=\"/creation-site-internet-nice\">création de site internet</a>, à Monaco comme sur toute la Côte d'Azur, quand un site doit être en ligne pour un lancement.",
+          "Un événement impose une date qui ne bouge pas et des supports très différents à tenir ensemble. C'est la même méthode que j'applique en <a href=\"/services#site\">création de site internet</a>, à Monaco comme sur toute la Côte d'Azur, quand un site doit être en ligne pour un lancement.",
         ],
       },
     ],
     related: [
-      { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
+      { kicker: "Le métier", title: "Image et mouvement", href: "/services#image" },
+      { kicker: "Le métier", title: "Identité visuelle", href: "/services#identite" },
       { kicker: "Le studio", title: "Les services du studio", href: "/services" },
     ],
     cta: {

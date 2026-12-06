@@ -10,7 +10,7 @@ function initNav() {
   // plutôt que de le coder en dur page par page : impossible à désynchroniser.
   const here = location.pathname.replace(/\/$/, "") || "/";
   // Rubrique de la page (2e étape du fil d'Ariane) : « Services » reste
-  // allumé sur /identite-de-marque, « Journal » sur un article.
+  // allumé sur /services, « Journal » sur un article.
   const sectionLink = document.querySelector(".crumbs li:nth-child(2) a");
   const section = sectionLink ? new URL(sectionLink.href).pathname.replace(/\/$/, "") : null;
   nav.querySelectorAll(".nav__link").forEach((a) => {

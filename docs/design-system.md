@@ -23,21 +23,13 @@ projet », « Tester votre site » ou « Réserver un appel ».
 ### Arborescence
 
 ```
-/                                   Accueil (une seule page, ancres)
-├── #accueil                        Hero : accroche, CTA, portrait
-├── #projets                        Grille filtrable (React) → fiches en modale
-├── #a-propos                       Présentation, compétences (photo), approche
-├── #faq                            Questions fréquentes + avis clients
-└── #contact                        Formulaire, téléphone, Calendly, réseaux
-/realisations/beauty-corner         Étude de cas détaillée
-/guides                             Hub des guides
-├── /combien-coute-site-internet-nice
-├── /site-sur-mesure-ou-wix-squarespace
-├── /site-avec-ia-ou-developpeur
-└── /refonte-site-et-charte-graphique
-/diagnostic-site-gratuit            Diagnostic en 1 minute (offre d'appel)
-/creation-site-internet-{nice,cannes,antibes,monaco}   Pages SEO locales
-(pages SEO métier retirées : redirections dans vercel.json)
+/                     Accueil : hero, grille des projets, métiers, à propos, contact
+/realisations/<slug>  9 études de cas
+/services             Les 4 métiers (stratégie, identité, site, image) et la méthode
+/blog                 Journal, un article par mois
+/faq                  Questions fréquentes, puis le contact
+/mentions-legales
+(anciennes pages : redirections dans vercel.json)
 ```
 
 ### Correspondance avec la navigation suggérée par le brief

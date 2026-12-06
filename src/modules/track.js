@@ -37,12 +37,6 @@ function initTracking() {
       return;
     }
 
-    // Clic vers le diagnostic gratuit (menu, boutons, liens dans le texte)
-    if (/^\/diagnostic-site-gratuit/.test(href)) {
-      track("click_diagnostic", { page_path: location.pathname });
-      return;
-    }
-
     // Clic vers une section contact (#contact, sur la page ou l'accueil)
     if (/#contact$/.test(href)) {
       track("click_contact", { page_path: location.pathname });

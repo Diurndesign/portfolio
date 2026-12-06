@@ -145,15 +145,9 @@ export default defineConfig(() => ({
     rollupOptions: {
       input: {
         main: resolve(root, "index.html"),
-        creationNice: resolve(root, "creation-site-internet-nice.html"),
-        coutSiteNice: resolve(root, "combien-coute-site-internet-nice.html"),
-        diagnosticGratuit: resolve(root, "diagnostic-site-gratuit.html"),
         services: resolve(root, "services.html"),
         mentionsLegales: resolve(root, "mentions-legales.html"),
         faq: resolve(root, "faq.html"),
-        refonteNice: resolve(root, "refonte-site-internet-nice.html"),
-        refonteCharte: resolve(root, "refonte-charte-graphique.html"),
-        identiteMarque: resolve(root, "identite-de-marque.html"),
         notFound: resolve(root, "404.html"),
         // Pages d'études de cas générées depuis src/data/caseStudies.js
         ...caseStudyInput,

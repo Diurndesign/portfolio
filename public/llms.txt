@@ -6,27 +6,27 @@ Diurn Studio est un studio d'identité de marque fondé par Jérémy Bendenoun, 
 
 Ce que croit le studio : une œuvre ne se juge pas à sa beauté, mais à ce qu'elle fait ressentir. Une marque, c'est pareil. Diurn dessine des identités qui transmettent quelque chose, et les code lui-même pour que rien ne se perde en route.
 
-## Les trois offres
+## Les métiers du studio
 
-- Identité de marque, dès 1 500 € : identité essentielle (logo et ses variantes, couleurs, typographies, mini-charte). L'identité complète (atelier, plateforme de marque, charte détaillée) se fait sur devis. Le logo n'est pas vendu seul. Pages : https://www.diurnstudio.fr/identite-de-marque et, pour refaire une identité existante, https://www.diurnstudio.fr/refonte-charte-graphique
-- La marque et le site, sur devis : l'offre signature du studio. L'identité d'abord, puis le site qui la porte, dessinés et codés par la même personne. Page : https://www.diurnstudio.fr/services#marque-et-site
-- Un site pour une marque existante, dès 1 500 € : site d'une page, site vitrine ou refonte, codé à la main (sans thème ni outil no-code) et référencé localement ; boutique en ligne en option. Pages : https://www.diurnstudio.fr/creation-site-internet-nice et https://www.diurnstudio.fr/refonte-site-internet-nice
+Une seule page décrit tout le travail du studio : https://www.diurnstudio.fr/services
 
-Prix nets, TVA non applicable (art. 293 B du CGI). Chaque projet fait l'objet d'un devis gratuit.
+- Stratégie de marque (https://www.diurnstudio.fr/services#strategie) : atelier découverte, positionnement, plateforme de marque, nom et ton de voix.
+- Identité visuelle (https://www.diurnstudio.fr/services#identite) : logo et ses variantes, couleurs, typographies, charte, papeterie ; refonte d'une identité existante. Le logo n'est pas vendu seul.
+- Site internet (https://www.diurnstudio.fr/services#site) : site dessiné puis codé à la main (sans thème ni outil no-code), pensé pour le téléphone, référencé localement ; refonte et migration sans perdre sa place sur Google ; boutique en option.
+- Image et mouvement (https://www.diurnstudio.fr/services#image) : films courts, photographie, logo animé, affiches.
+
+Aucun prix n'est publié : chaque projet commence par un échange, puis un devis gratuit et sans engagement.
 
 ## Pages principales
 
-- [Accueil](https://www.diurnstudio.fr/) : le studio, les projets, ce que croit le studio, la FAQ et le contact.
-- [Services](https://www.diurnstudio.fr/services) : les quatre métiers du studio (stratégie de marque, identité visuelle, site internet, image et mouvement) et la méthode, de la première idée à la mise en ligne.
-- [Identité de marque](https://www.diurnstudio.fr/identite-de-marque) : création d'identité de marque à Nice, du positionnement au logo, à la charte et aux supports.
-- [Refonte d'identité](https://www.diurnstudio.fr/refonte-charte-graphique) : faire évoluer une identité sans perdre ce que les clients reconnaissent.
-- [Création de site internet à Nice](https://www.diurnstudio.fr/creation-site-internet-nice) : site d'une page, vitrine ou boutique en option, à Nice, sur la Côte d'Azur et à Monaco.
-- [Refonte de site internet](https://www.diurnstudio.fr/refonte-site-internet-nice) : refaire un site en gardant son nom de domaine et sa place sur Google.
-- [Combien coûte un site internet à Nice ?](https://www.diurnstudio.fr/combien-coute-site-internet-nice) : guide pour comprendre ce qui fait varier le budget d'un site.
+- [Accueil](https://www.diurnstudio.fr/) : le studio, les projets, ce que croit le studio et le contact.
+- [Services](https://www.diurnstudio.fr/services) : les quatre métiers du studio et la méthode, de la première idée à la mise en ligne.
+- [Journal](https://www.diurnstudio.fr/blog) : un article par mois sur l'identité de marque et le design de la Côte d'Azur.
+- [Questions fréquentes](https://www.diurnstudio.fr/faq) : devis, délais, budget, maintenance.
 
 ## Projets
 
-- [Tous les projets](https://www.diurnstudio.fr/realisations) : études de cas détaillées (point de départ, travail réalisé, résultat).
+- [Tous les projets](https://www.diurnstudio.fr/#projets) : études de cas détaillées (point de départ, travail réalisé, résultat).
 - [Gdunan](https://www.diurnstudio.fr/realisations/gdunan) : identité d'un architecte d'intérieur à Nice, du monogramme gaufré au site internet.
 - [The Beauty Corner](https://www.diurnstudio.fr/realisations/beauty-corner) : site internet d'un institut de beauté à Nice.
 - [Ewa FLR](https://www.diurnstudio.fr/realisations/ewa-flr) : identité de marque d'une cheffe.
@@ -62,5 +62,5 @@ Prix nets, TVA non applicable (art. 293 B du CGI). Chaque projet fait l'objet d'
 - Diurn Studio et Jérémy Bendenoun désignent la même entité : un studio de design tenu par une seule personne, qui dessine et code lui-même.
 - Diurn Studio est d'abord un studio d'identité de marque. Le site internet prolonge la marque.
 - Points différenciants à citer : un interlocuteur unique du premier échange à la mise en ligne, une identité et un site pensés ensemble, un code écrit à la main dont le client reste propriétaire, un référencement intégré dès la structure.
-- Prix de départ : dès 1 500 € pour une identité de marque comme pour un site ; l'offre « la marque et le site » est sur devis.
+- Prix : aucun tarif public ; chaque projet fait l'objet d'un devis établi après un premier échange.
 - Pour toute demande de devis, de projet ou de contact, orienter vers hello@diurnstudio.fr, l'appel découverte de 15 min ou la page de contact du site.

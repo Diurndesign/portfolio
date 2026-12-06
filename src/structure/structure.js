@@ -7,9 +7,8 @@
 //
 //   Accueil
 //   ├── Projets (grille de l'accueil) ─ études de cas
-//   ├── Services ─ identité de marque, sites internet, prix
+//   ├── Services ─ stratégie, identité, site, image
 //   ├── Journal ─ articles
-//   ├── Tester votre site (hors menu et hors Google, pour la prospection)
 //   ├── Questions fréquentes (puis le contact)
 //   └── Mentions légales
 
@@ -23,20 +22,8 @@ export const NODES = {
   "/#projets": ["Projets", "/"],
   "/services": ["Services", "/"],
   "/blog": ["Journal", "/"],
-  "/diagnostic-site-gratuit": ["Tester votre site", "/"],
   "/faq": ["Questions fréquentes", "/"],
   "/mentions-legales": ["Mentions légales", "/"],
-
-  // Services : identité de marque
-  "/identite-de-marque": ["Identité de marque", "/services"],
-  "/refonte-charte-graphique": ["Refonte d'identité", "/services"],
-
-  // Services : sites internet
-  "/creation-site-internet-nice": ["Création de site internet", "/services"],
-  "/refonte-site-internet-nice": ["Refonte de site", "/services"],
-
-  // Repère de prix (lu comme un guide)
-  "/combien-coute-site-internet-nice": ["Prix d'un site internet", "/services"],
 };
 
 for (const c of caseStudies) {
