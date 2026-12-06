@@ -114,12 +114,13 @@
   padding: 1.1rem 0;
   border-top: 1px solid rgba(var(--c-ink), 0.16);
 
+  // 12 px et 0,78 d'opacité : contraste d'environ 7:1 sur le beige (WAVE)
   dt {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(var(--c-ink), 0.6);
+    color: rgba(var(--c-ink), 0.78);
   }
 
   dd {
@@ -200,13 +201,17 @@
   }
 }
 
+// Titre de chaque section (h2 depuis le 6 déc., pour les lecteurs d'écran) :
+// même rendu qu'avant, quel que soit le style par défaut des titres.
 .cs-col__lead {
+  margin: 0 0 0.9rem;
   font-family: $font-display;
   font-weight: 300;
   font-size: 1.35rem;
   line-height: 1.25;
+  letter-spacing: normal;
+  text-transform: none;
   color: $color-ink;
-  margin-bottom: 0.9rem;
 }
 
 .cs-col__list {
