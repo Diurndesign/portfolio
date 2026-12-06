@@ -551,11 +551,20 @@ ${images
   .map((im) => {
     const style = ` style="flex:${(im.width / im.height).toFixed(4)} 1 0"`;
     // carte3d : une image fixe (le poster) que modules/carte-3d.js remplace
-    // par la carte en 3D ; pas d'agrandissement au clic
-    if (im.carte3d)
-      return `                <figure class="cs-col__fig cs-col__fig--pair carte-3d"${style} role="img" aria-label="${im.alt}" data-carte-3d="${im.carte3d}">
-                  <img src="${im.src}" alt="" loading="lazy" decoding="async" width="${im.width}" height="${im.height}" />
+    // par la carte en 3D ; un clic l'ouvre en grand (sans data-zoom)
+    if (im.carte3d) {
+      // les informations de la vue en grand (modules/carte-3d.js)
+      const i = im.carte3dInfos || {};
+      const infos = `<template class="carte-3d__infos">
+                    <p class="carte-3d-grand__haut"><span>${i.kicker || ""}</span><span>${i.matiere || ""}</span></p>
+                    <h2 class="carte-3d-grand__titre" id="carte-3d-grand-titre">${i.titre || ""}</h2>
+                    <p class="carte-3d-grand__texte">${i.texte || ""}</p>
+                  </template>`;
+      return `                <figure class="cs-col__fig cs-col__fig--pair carte-3d"${style} data-carte-3d="${im.carte3d}">
+                  <img src="${im.src}" alt="${im.alt}" loading="lazy" decoding="async" width="${im.width}" height="${im.height}" />
+                  ${infos}
                 </figure>`;
+    }
     return `                <figure class="cs-col__fig cs-col__fig--pair"${style}>
                   <img src="${im.src}" alt="${im.alt}" loading="lazy" decoding="async" width="${im.width}" height="${im.height}" data-zoom />
                 </figure>`;
