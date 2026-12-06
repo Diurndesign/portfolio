@@ -151,23 +151,24 @@ const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.
 // Les guides du site (pages écrites à la main), repris sous chaque article
 // et sur la page du blog : un lecteur arrivé par un article trouve la suite.
 const GUIDES = [
-  { href: "/combien-coute-site-internet-nice", kicker: "Prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Ce qui fait vraiment varier le tarif, et comment obtenir un devis clair." },
-  { href: "/identite-de-marque", kicker: "Le service", title: "Création d'identité de marque", desc: "Du positionnement au logo et à la charte, puis le site qui la porte." },
+  { href: "/identite-de-marque", kicker: "Le service", title: "Création d'identité de marque", desc: "Du positionnement au logo et à la charte, puis le site qui la porte.", img: "/img/projets/ewa-5.webp", alt: "Identité Ewa FLR déclinée sur un tablier et un menu" },
+  { href: "/creation-site-internet-nice", kicker: "Le service", title: "Création de site internet à Nice", desc: "Un site dessiné et codé par la même main, pensé d'abord pour le téléphone.", img: "/img/projets/gd-ordinateur-mobile.webp", alt: "Le site Gdunan sur ordinateur et téléphone" },
+  { href: "/combien-coute-site-internet-nice", kicker: "Le prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Ce qui fait vraiment varier le tarif, et comment obtenir un devis clair.", img: "/img/projets/bcorner-mockup.webp", alt: "Le site The Beauty Corner sur ordinateur et téléphone" },
 ];
 
 // Sous chaque article : le service, les réalisations et le prix, pour que
 // chaque article mène à l'étape suivante.
 const NEXT_STEPS = [
-  { href: "/creation-site-internet-nice", kicker: "Le service", title: "Création de site internet à Nice", desc: "Un site dessiné et codé par la même personne, dès 1&nbsp;500&nbsp;€." },
-  { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Duova, The Beauty Corner, Gdunan, Ewa FLR et les autres projets du studio." },
-  { href: "/combien-coute-site-internet-nice", kicker: "Le prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Les tarifs, et ce qui les fait varier." },
+  { href: "/creation-site-internet-nice", kicker: "Le service", title: "Création de site internet à Nice", desc: "Un site dessiné et codé par la même personne, dès 1&nbsp;500&nbsp;€.", img: "/img/projets/gd-ordinateur-mobile.webp", alt: "Le site Gdunan sur ordinateur et téléphone" },
+  { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Duova, The Beauty Corner, Gdunan, Ewa FLR et les autres projets du studio.", img: "/img/realisations/diurn-studio/planche-declinaisons-v4.webp", alt: "Les déclinaisons du logo Diurn Studio" },
+  { href: "/combien-coute-site-internet-nice", kicker: "Le prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Les tarifs, et ce qui les fait varier.", img: "/img/projets/bcorner-mockup.webp", alt: "Le site The Beauty Corner sur ordinateur et téléphone" },
 ];
 
 // Articles sur la marque : on renvoie vers l'identité plutôt que vers le site.
 const NEXT_STEPS_IDENTITE = [
-  { href: "/identite-de-marque", kicker: "Le service", title: "Création d'identité de marque", desc: "Du positionnement au logo et à la charte, dès 1&nbsp;500&nbsp;€." },
-  { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Gdunan, Ewa FLR, Elo Ab, Duova et les autres projets du studio." },
-  { href: "/refonte-charte-graphique", kicker: "La refonte", title: "Refonte de charte graphique", desc: "Faire évoluer une identité sans perdre ce que vos clients reconnaissent." },
+  { href: "/identite-de-marque", kicker: "Le service", title: "Création d'identité de marque", desc: "Du positionnement au logo et à la charte, dès 1&nbsp;500&nbsp;€.", img: "/img/projets/ewa-5.webp", alt: "Identité Ewa FLR déclinée sur un tablier et un menu" },
+  { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Gdunan, Ewa FLR, Elo Ab, Duova et les autres projets du studio.", img: "/img/projets/gd-monogramme-declinaisons.webp", alt: "Le monogramme Gdunan décliné" },
+  { href: "/refonte-charte-graphique", kicker: "La refonte", title: "Refonte d'identité", desc: "Faire évoluer une identité sans perdre ce que vos clients reconnaissent.", img: "/img/projets/elo-2.webp", alt: "Le logo Elo Ab" },
 ];
 
 const nextStepsFor = (a) => (/identit|logo|charte|marque/i.test(a.category) ? NEXT_STEPS_IDENTITE : NEXT_STEPS);
@@ -177,7 +178,7 @@ function linkCards(items) {
     .map(
       (c) => `                <li>
                   <a class="article-card" href="${c.href}">
-                    <span class="article-card__kicker">${c.kicker}</span>
+${c.img ? `                    <span class="article-card__media"><img src="${c.img}" alt="${c.alt}" loading="lazy" /></span>\n` : ""}                    <span class="article-card__kicker">${c.kicker}</span>
                     <h3 class="article-card__title">${c.title}</h3>
                     <p class="article-card__desc">${c.desc}</p>
                     <p class="article-card__more">Lire</p>
@@ -213,7 +214,7 @@ export function renderArticle(a) {
         <header class="article-hero">
           <div class="article-wrap">
             <!--#crumbs-->
-            <p class="article-hero__meta"><span>Publié le <time datetime="${isoDay(a.date)}">${frDate(a.date)}</time></span></p>
+            <p class="article-hero__eyebrow">Journal · ${esc(a.category)} · <time datetime="${isoDay(a.date)}">${frDate(a.date)}</time></p>
             <h1 class="article-hero__title">${esc(a.title)}</h1>
 ${a.description ? `            <p class="article-hero__lede">${esc(a.description)}</p>\n` : ""}            ${byline}
           </div>
@@ -275,6 +276,7 @@ ${a.image ? `                    <span class="article-card__media"><img src="${e
         <header class="article-hero">
           <div class="article-wrap">
             <!--#crumbs-->
+            <p class="article-hero__eyebrow">Journal · Un article par mois</p>
             <h1 class="article-hero__title">Le journal de Diurn Studio</h1>
             <p class="article-hero__lede">${esc(description)}</p>
           </div>
@@ -283,7 +285,7 @@ ${a.image ? `                    <span class="article-card__media"><img src="${e
 
         <div class="article-body" data-nav-light>
           <div class="article-wrap">
-            <section class="article-related article-related--guides" aria-labelledby="blog-liste-titre">
+            <section class="article-related article-related--une" aria-labelledby="blog-liste-titre">
               <h2 class="article-related__title" id="blog-liste-titre">Les articles</h2>
 ${list}
             </section>
