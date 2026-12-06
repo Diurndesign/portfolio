@@ -109,7 +109,7 @@ export const caseStudies = [
           { src: "/img/realisations/duova/logo.webp", alt: "Le logo Duova en crème sur le bleu roi", width: 1800, height: 1125, full: true },
           {
             src: "/img/realisations/duova/dash.webp",
-            alt: "Le tableau de bord de Duova sur ordinateur : la semaine, l'avancement des projets et ce qui attend le studio",
+            alt: "Le tableau de bord de Duova sur ordinateur : la semaine et l'avancement des projets",
             width: 1800,
             height: 1181,
             full: true,
@@ -341,7 +341,7 @@ export const caseStudies = [
         label: "Le résultat",
         heading: "En ligne, en bêta ouverte, et au service des clients du studio.",
         paragraphs: [
-          "Duova est en ligne sur <a href=\"https://duova.fr\" target=\"_blank\" rel=\"noopener\">duova.fr</a> depuis le 26 septembre 2026, en bêta ouverte et gratuite pendant le lancement. N'importe quel studio peut y créer son espace.",
+          "Duova est en ligne sur duova.fr depuis le 26 septembre 2026, en bêta ouverte et gratuite pendant le lancement. N'importe quel studio peut y créer son espace.",
           "Chaque nouveau client de Diurn Studio aura son espace Duova&nbsp;: les pistes à valider, le devis à signer, les étapes du projet, au même endroit.",
           "C'est aussi ce que Duova montre de la méthode du studio&nbsp;: un nom réfléchi, un symbole construit, une palette tenue, et un produit pensé jusqu'au dernier écran.",
         ],
@@ -373,7 +373,7 @@ export const caseStudies = [
     intro: "De 2018 à 2026, j'ai travaillé comme graphiste indépendant, en parallèle d'un autre emploi. En lançant Diurn Studio pour en faire mon métier, il fallait une marque à la hauteur de ce que je propose aux autres&nbsp;: une marque qui fait ressentir quelque chose. J'ai tout repris&nbsp;: le nom, l'emblème, la lettre, le bleu et la matière. Voici pourquoi chacun est là.",
     hero: {
       src: "/img/realisations/diurn-studio/hero-v3.webp",
-      alt: "Deux cartes de visite en papier coton bleu : le gypaète et Diurn Studio imprimés en crème au recto, les coordonnées au verso",
+      alt: "Deux cartes de visite Diurn Studio en papier coton bleu, imprimées en crème, recto et verso",
       width: 1536,
       height: 1024,
     },
@@ -420,8 +420,8 @@ export const caseStudies = [
           },
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-couverture-v4.webp", alt: "Planche de couverture de la direction artistique : le gypaète et le nom Diurn Studio en crème sur le bleu papier", width: 1800, height: 1273, full: true },
-          { src: "/img/realisations/diurn-studio/planche-declinaisons-v4.webp", alt: "Les déclinaisons du logo : principale, claire, nuit, horizontale, logo court, emblème seul, nom seul, gravure, avatar et favicon", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-couverture-v4.webp", alt: "Couverture de la direction artistique : le gypaète et Diurn Studio en crème sur le bleu", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-declinaisons-v4.webp", alt: "Les déclinaisons du logo Diurn Studio, de la version principale au favicon", width: 1800, height: 1273, full: true },
         ],
       },
       {
@@ -448,7 +448,7 @@ export const caseStudies = [
           "Diurn est le nom court&nbsp;; Diurn Studio, le nom complet. Un studio qui travaille au grand jour, d'une même main du dessin jusqu'au code.",
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/planche-nom-v2.webp", alt: "Planche du nom : Diurn en Hello Paris, la définition de diurne et la course du soleil sur une journée", width: 1800, height: 1273, full: true },
+          { src: "/img/realisations/diurn-studio/planche-nom-v2.webp", alt: "Planche du nom : Diurn, la définition de diurne et la course du soleil sur une journée", width: 1800, height: 1273, full: true },
         ],
       },
       {
@@ -533,7 +533,7 @@ export const caseStudies = [
           "Ce sont des mises en situation&nbsp;: des scènes composées pour montrer la marque en usage, avant que chaque objet existe.",
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/situation-plaque-v3.webp", alt: "Plaque en laiton gravée du logo horizontal, le gypaète et le nom remplis d'émail bleu, sur un mur en pierre à Nice", width: 1536, height: 1024, full: true },
+          { src: "/img/realisations/diurn-studio/situation-plaque-v3.webp", alt: "Plaque en laiton gravée du logo Diurn Studio, émail bleu, sur un mur en pierre à Nice", width: 1536, height: 1024, full: true },
           { src: "/img/realisations/diurn-studio/situation-papeterie-v3.webp", alt: "Papier à en-tête et enveloppe crème au logo bleu, carnet bleu gaufré du gypaète", width: 1536, height: 1024, full: true },
           { src: "/img/realisations/diurn-studio/situation-affiche-v3.webp", alt: "Affiche Diurn Studio avec le gypaète sur un mur ocre d'une ruelle du Vieux Nice", width: 1024, height: 1280 },
           { src: "/img/realisations/diurn-studio/situation-tote-v3.webp", alt: "Tote bag en coton écru imprimé du gypaète et du nom en bleu", width: 1024, height: 1280 },
@@ -552,9 +552,9 @@ export const caseStudies = [
           "Le site est codé à la main, sans modèle&nbsp;: la marque y est en usage, pas seulement montrée.",
         ],
         images: [
-          { src: "/img/realisations/diurn-studio/situation-telephone-v3.webp", alt: "Deux iPhone sur un papier crème : l'accueil de diurnstudio.fr, DiUrN, le gypaète et STudio sur la feuille bleue, et la grille des projets sous le bandeau blanc au gypaète", width: 1024, height: 1280 },
+          { src: "/img/realisations/diurn-studio/situation-telephone-v3.webp", alt: "Le site diurnstudio.fr sur deux téléphones : l'accueil sur la feuille bleue et la grille des projets", width: 1024, height: 1280 },
           { src: "/img/realisations/diurn-studio/site-bureau-accueil.webp", alt: "L'accueil de diurnstudio.fr sur ordinateur : le gypaète entre DiUrN et STudio, sur la feuille bleue", width: 1800, height: 1238 },
-          { src: "/img/realisations/diurn-studio/site-bureau-etude.webp", alt: "Une étude de cas sur ordinateur, sous le bandeau blanc : Projets, À propos, le gypaète au centre, Contact", width: 1800, height: 1238 },
+          { src: "/img/realisations/diurn-studio/site-bureau-etude.webp", alt: "Une étude de cas du site sur ordinateur, sous le bandeau blanc au gypaète", width: 1800, height: 1238 },
         ],
       },
       {
@@ -634,7 +634,7 @@ export const caseStudies = [
         images: [
           {
             src: "/img/projets/bcorner-accueil.webp",
-            alt: "Page d'accueil du site The Beauty Corner by Alex, institut de beauté à Nice, avec la note Google et le bouton de réservation",
+            alt: "Accueil du site The Beauty Corner, institut de beauté à Nice, avec le bouton de réservation",
             width: 1552,
             height: 703,
             full: true,
@@ -659,7 +659,7 @@ export const caseStudies = [
         images: [
           {
             src: "/img/projets/bcorner-avant-apres.webp",
-            alt: "Comparateur avant/après du site The Beauty Corner : onglets par prestation et curseur à faire glisser sur une dermopigmentation des sourcils",
+            alt: "Comparateur avant/après du site The Beauty Corner, sur une dermopigmentation des sourcils",
             width: 974,
             height: 784,
             full: true,
@@ -676,7 +676,7 @@ export const caseStudies = [
           "Alexandra garde son outil de réservation habituel. Le site y envoie directement, sans étape en plus pour la cliente.",
         ],
         images: [
-          { src: "/img/projets/bcorner-reservation.webp", alt: "Le site The Beauty Corner sur téléphone : l'accueil avec le bouton Prendre rendez-vous et la page contact qui renvoie vers Planity", width: 2000, height: 1500 },
+          { src: "/img/projets/bcorner-reservation.webp", alt: "Le site The Beauty Corner sur téléphone : l'accueil et la page contact reliée à Planity", width: 2000, height: 1500 },
         ],
       },
       {
@@ -688,7 +688,7 @@ export const caseStudies = [
           "Les avis de ses clientes sont affichés sur le site, là où une nouvelle cliente hésite encore.",
         ],
         images: [
-          { src: "/img/projets/bcorner-avis.webp", alt: "La section des avis clients du site The Beauty Corner, sur ordinateur et sur téléphone : note 5,0 sur Google et Planity", width: 2000, height: 1500 },
+          { src: "/img/projets/bcorner-avis.webp", alt: "Les avis clients du site The Beauty Corner, sur ordinateur et sur téléphone", width: 2000, height: 1500 },
         ],
       },
       {
@@ -698,7 +698,7 @@ export const caseStudies = [
         heading: "Un espace d'administration sur Supabase.",
         paragraphs: ["Elle ajoute et change ses photos elle-même, sans passer par un développeur."],
         images: [
-          { src: "/img/projets/bcorner-admin.webp", alt: "L'espace d'administration du site sur téléphone : lien de réservation, photos et textes modifiables par Alexandra", width: 2000, height: 1500 },
+          { src: "/img/projets/bcorner-admin.webp", alt: "L'espace d'administration sur téléphone : Alexandra modifie elle-même photos et textes", width: 2000, height: 1500 },
         ],
       },
       {
@@ -782,8 +782,8 @@ export const caseStudies = [
         ],
         images: [
           { src: "/img/projets/gd-avant-apres-v2.webp", alt: "Avant et après : l'ancien logo rond de Gdunan à côté du nouveau monogramme GD, blanc sur noir", width: 1600, height: 900, full: true },
-          { src: "/img/projets/gd-monogramme-construction.webp", alt: "Construction du monogramme GD : la barre, la jambe et le bas du G forment aussi le D, qui mesure à peu près la moitié de la hauteur du G", width: 1600, height: 1067, full: true },
-          { src: "/img/projets/gd-monogramme-declinaisons.webp", alt: "Le monogramme GD noir sur crème, blanc sur noir, blanc sur une photo de marbre, puis de 240 à 16 pixels, en icône d'application et dans un onglet de navigateur", width: 1600, height: 1067, full: true },
+          { src: "/img/projets/gd-monogramme-construction.webp", alt: "Construction du monogramme GD : les traits du G forment aussi le D", width: 1600, height: 1067, full: true },
+          { src: "/img/projets/gd-monogramme-declinaisons.webp", alt: "Le monogramme GD sur plusieurs fonds, puis de 240 à 16 pixels, jusqu'à l'onglet du navigateur", width: 1600, height: 1067, full: true },
         ],
       },
       {
@@ -796,7 +796,7 @@ export const caseStudies = [
           "Le site s'ouvrait sur une page d'accueil en sections&nbsp;: une vidéo des pièces en marbre, le mobilier, les projets, le contact et les collaborateurs. Chaque pièce de mobilier avait sa page, et les six projets d'architecture suivaient la même trame&nbsp;: une image d'en-tête, une galerie, puis la fiche du projet.",
         ],
         images: [
-          { src: "/img/projets/gd-plan-du-site.webp", alt: "Plan du site Gdunan : la page d'accueil et ses six sections, reliées aux pages produits L 001 et S 001 et aux six pages projets", width: 1600, height: 1167, full: true },
+          { src: "/img/projets/gd-plan-du-site.webp", alt: "Plan du site Gdunan : l'accueil relié aux pages produits et aux six pages projets", width: 1600, height: 1167, full: true },
           { src: "/img/projets/gd-parcours-accueil.webp", alt: "La page d'accueil Gdunan sur mobile, de haut en bas, en six écrans", width: 1600, height: 833, full: true },
           { src: "/img/projets/gd-navigation-mobile.webp", alt: "Navigation mobile du site Gdunan : le menu ouvert, la section Projets, puis une page projet", width: 1600, height: 1067, full: true },
           { src: "/img/projets/gd-pages-projets.webp", alt: "Les six pages projets du site Gdunan sur mobile", width: 1600, height: 840, full: true },
@@ -1095,7 +1095,7 @@ export const caseStudies = [
     cat: "Logo · Mascotte",
     h1: "Pressing Azur Eco : un logo-mascotte rétro pour un pressing à Nice",
     intro: "Un pressing de quartier, on le choisit parce qu'on s'en souvient. Pour Pressing Azur Eco, à Nice, j'ai créé une mascotte rétro, dans le style «&nbsp;rubber hose&nbsp;» des dessins animés des années 30, un alphabet dessiné pour elle et un emblème pour les petits formats&nbsp;: un visage qu'on retrouve sur chaque étiquette.",
-    hero: { src: "/img/realisations/pressing-azur-eco/tickets-de-depot-v2.webp", alt: "Deux tickets de dépôt sur un fond sauge : le logo et le numéro 0427 sur le crème, l'emblème sur le bleu nuit", width: 2304, height: 1536 },
+    hero: { src: "/img/realisations/pressing-azur-eco/tickets-de-depot-v2.webp", alt: "Deux tickets de dépôt Azur Eco sur fond sauge, l'un crème, l'autre bleu nuit", width: 2304, height: 1536 },
     facts: [
       { label: "Client", value: "Pressing Azur Eco" },
       { label: "Secteur", value: "Pressing, Nice" },
@@ -1154,7 +1154,7 @@ export const caseStudies = [
           "Une recherche typographique pour dessiner des lettres qui vont avec la mascotte, au lieu de poser une police du commerce à côté d'elle. Les lettres ont les mêmes rondeurs que le personnage&nbsp;: PRESSING en arc au-dessus de lui, AZUR et ECO de chaque côté.",
         ],
         images: [
-          { src: "/img/realisations/pressing-azur-eco/planche.webp", display: 720, alt: "Planche Azur Eco : l'alphabet de A à Z, l'emblème en trois couleurs, la palette, la mascotte et l'étiquette", width: 1080, height: 1350 },
+          { src: "/img/realisations/pressing-azur-eco/planche.webp", display: 720, alt: "Planche Azur Eco : l'alphabet, l'emblème, la palette, la mascotte et l'étiquette", width: 1080, height: 1350 },
         ],
       },
       {
@@ -1185,7 +1185,7 @@ export const caseStudies = [
           { name: "Crème", hex: "#F7F4E8", role: "Le fond, la mascotte" },
           { name: "Sauge", hex: "#85BCA4", role: "AZUR ECO, le chapeau" },
           { name: "Bleu nuit", hex: "#114057", role: "Le trait, l'emblème", dark: true },
-          { name: "Gris bleu", hex: "#6F8D95", role: "PRESSING, les fonds", dark: true },
+          { name: "Gris bleu", hex: "#6F8D95", role: "PRESSING, les fonds" },
         ],
       },
       {
@@ -1344,7 +1344,7 @@ export const caseStudies = [
         images: [
           { src: "/img/realisations/freres-dencre/image-pam-artiste.webp", alt: "Un tatoueur de Frères d'Encre au travail pendant la soirée flash", width: 720, height: 1280 },
           { src: "/img/realisations/freres-dencre/image-pam-flash.webp", alt: "Un motif de flash tout juste tatoué sur un avant-bras", width: 720, height: 1280 },
-          { src: "/img/realisations/freres-dencre/image-mama-tshirt.webp", alt: "Un artiste de Frères d'Encre au bar du Mama Shelter, le t-shirt du salon dans le dos, sous le plafond peint et les guirlandes", width: 720, height: 1280 },
+          { src: "/img/realisations/freres-dencre/image-mama-tshirt.webp", alt: "Un artiste de Frères d'Encre au bar du Mama Shelter, le t-shirt du salon dans le dos", width: 720, height: 1280 },
           { src: "/img/realisations/freres-dencre/image-mama-shaker.webp", alt: "Un barman du Mama Shelter verse un cocktail du shaker dans un verre ciselé", width: 720, height: 1280 },
         ],
       },

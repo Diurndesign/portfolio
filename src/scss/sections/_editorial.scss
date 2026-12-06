@@ -81,10 +81,11 @@ $ligne: rgba(var(--c-ink), 0.14);
   .article-figure figcaption {
     @include etiquette;
     margin-top: 0.8rem;
+    font-size: 0.75rem; // 12 px au moins (WAVE)
     line-height: 1.6;
     letter-spacing: 0.08em;
     text-transform: none;
-    color: rgba(var(--c-ink), 0.62);
+    color: rgba(var(--c-ink), 0.78);
   }
 
   // --- « L'essentiel » et les repères : des lignes, pas des tuiles ----

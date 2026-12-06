@@ -19,7 +19,9 @@ import { filters, projects } from "./projects.data.js";
 // Vidéo d'une tuile (ex. le film de Duova) : muette, en boucle, lancée
 // seulement quand la tuile est à l'écran. Avec « réduire les animations »,
 // elle reste sur son image fixe.
-function TileVideo({ video, alt }) {
+// Décorative : le titre de la tuile dit déjà le projet, la vidéo est
+// cachée aux lecteurs d'écran (WAVE).
+function TileVideo({ video }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -47,7 +49,8 @@ function TileVideo({ video, alt }) {
       loop
       playsInline
       preload="metadata"
-      aria-label={alt}
+      aria-hidden="true"
+      tabIndex={-1}
       width={video.width}
       height={video.height}
     />
@@ -58,7 +61,7 @@ function Card({ project }) {
   const media = (
     <span className="card__media">
       {project.video ? (
-        <TileVideo video={project.video} alt={project.img.alt} />
+        <TileVideo video={project.video} />
       ) : (
         <img
           src={project.img.src}

@@ -101,7 +101,7 @@ export const projects = [
       gallery: {
         screens: false,
         images: [
-          { src: "/img/realisations/diurn-studio/hero-v3.webp", alt: "Deux cartes de visite en papier coton bleu : le gypaète et Diurn Studio imprimés en crème au recto, les coordonnées au verso", width: 1536, height: 1024 },
+          { src: "/img/realisations/diurn-studio/hero-v3.webp", alt: "Deux cartes de visite Diurn Studio en papier coton bleu, imprimées en crème, recto et verso", width: 1536, height: 1024 },
           { src: "/img/realisations/diurn-studio/situation-plaque-v3.webp", alt: "Plaque en laiton gravée du logo Diurn Studio, le gypaète et le nom", width: 1536, height: 1024 },
         ],
       },
@@ -223,7 +223,7 @@ export const projects = [
     tone: "bleu",
     img: {
       src: "/img/realisations/freres-dencre/tuile-freres-dencre-nb.webp",
-      alt: "Trois plans des films Frères d'Encre côte à côte : un tatoueur, un tatouage en cours, un cocktail au Mama Shelter",
+      alt: "Trois plans des films Frères d'Encre : un tatoueur, un tatouage en cours, un cocktail",
       width: 1200,
       height: 900,
     },

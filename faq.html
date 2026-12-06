@@ -228,10 +228,9 @@
                       <span class="hero__card-edge" style="--i: 7" aria-hidden="true"></span>
                       <div class="hero__card-face hero__card-face--front">
                         <!-- Nom gaufré : le vrai logotype (DiUrN / STudio serrés), le nom
-                             lisible reste dans le titre pour Google et les lecteurs d'écran -->
+                             est donné par aria-label (WAVE : plus de texte caché) -->
                         <p class="hero__title">
-                          <span class="sr-only">Diurn Studio</span>
-                          <span class="logo-nom" aria-hidden="true"></span>
+                          <span class="logo-nom" role="img" aria-label="Diurn Studio"></span>
                         </p>
                         <svg class="hero__card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         <button class="hero__card-flip" type="button" aria-pressed="false">
@@ -251,8 +250,7 @@
                           <!-- Logotype, même dessin qu'au recto (lettres décoratives,
                                le nom lisible reste pour les lecteurs d'écran) -->
                           <p class="hero__card-logo">
-                            <span class="sr-only">Diurn Studio</span>
-                            <span class="logo-nom" aria-hidden="true"></span>
+                            <span class="logo-nom" role="img" aria-label="Diurn Studio"></span>
                           </p>
                           <p class="hero__card-name">Jérémy Bendenoun</p>
                           <p class="hero__card-role">Designer et développeur front-end</p>

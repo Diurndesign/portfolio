@@ -502,7 +502,7 @@ function renderOthers(entry) {
   const cards = others
     .map((pr) => {
       const media = pr.video
-        ? `<video src="${pr.video.src}" poster="${pr.video.poster}" width="${pr.video.width}" height="${pr.video.height}" muted loop playsinline preload="none" data-autoplay aria-label="${pr.img.alt}"></video>`
+        ? `<video src="${pr.video.src}" poster="${pr.video.poster}" width="${pr.video.width}" height="${pr.video.height}" muted loop playsinline preload="none" data-autoplay aria-hidden="true" tabindex="-1"></video>`
         : `<img src="${pr.img.src}" alt="${pr.img.alt}" loading="lazy" decoding="async" width="${pr.img.width}" height="${pr.img.height}" />`;
       return `            <li class="card card--${pr.tone || "bleu"}">
               <a class="card__btn" href="${pr.cardHref}">
@@ -687,7 +687,7 @@ ${colPanelBody(pa)}
       items.push(`            <details class="cs-col__item" id="${s.id || ""}"${open()}${media}>
               <summary><span class="cs-col__num">${s.num}</span> ${s.label}</summary>
               <div class="cs-col__body">
-                <p class="cs-col__lead">${s.heading}</p>
+                <h2 class="cs-col__lead">${s.heading}</h2>
 ${body}
               </div>
             </details>`);
