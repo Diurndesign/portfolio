@@ -234,8 +234,8 @@
         </p>
       </div>
     </header>
-    <!-- Ouverture « La carte » : pose l'état de départ (une carte bleue sur la
-         tête du gypaète) AVANT le premier affichage, pour éviter un flash de la
+    <!-- Ouverture « La carte » : pose l'état de départ (une carte bleue au centre,
+         la tête du gypaète en gros plan dedans) AVANT le premier affichage, pour éviter un flash de la
          feuille entière. modules/ouverture.js joue ensuite l'animation.
          Une fois par visite, jamais sur une ancre ni avec « animations réduites ».
          Sans JS, ou si le module ne répond pas en 4 s, la feuille s'affiche normalement. -->
@@ -252,9 +252,13 @@
           var F = f.getBoundingClientRect(), O = o.getBoundingClientRect(), W = F.width, H = F.height;
           var cw = W < 760 ? Math.min(150, W * 0.42) : Math.min(210, W * 0.16), ch = cw * 1.36;
           var hx = O.left - F.left + O.width * 0.84, hy = O.top - F.top + O.height * 0.09;
-          var l = Math.min(Math.max(hx - cw / 2, 16), W - cw - 16), t = Math.min(Math.max(hy - ch / 2, 16), H - ch - 60);
+          // la carte au centre de la feuille ; le gros plan est décalé pour que
+          // la tête du gypaète tombe au milieu de la carte
+          var l = (W - cw) / 2, t = (H - ch) / 2;
           var carte = "inset(" + t + "px " + (W - cw - l) + "px " + (H - ch - t) + "px " + l + "px)";
           f.style.setProperty("--ouverture-carte", carte);
+          f.style.setProperty("--ouverture-dx", (l + cw / 2 - hx) + "px");
+          f.style.setProperty("--ouverture-dy", (t + ch / 2 - hy) + "px");
           var cap = document.createElement("p");
           cap.className = "ouverture-legende";
           cap.setAttribute("aria-hidden", "true");

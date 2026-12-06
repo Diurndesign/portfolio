@@ -1,8 +1,9 @@
 // ============================================================
 //  Accueil : ouverture « La carte »
 // ============================================================
-// Une carte bleue posée sur la tête du gypaète s'agrandit jusqu'à la
-// feuille entière (≈ 2,9 s) : l'oiseau recule de ×2,6 à ×1, DiUrN et
+// Une carte bleue au centre, la tête du gypaète en gros plan dedans,
+// s'agrandit jusqu'à la feuille entière (≈ 2,9 s) : l'oiseau recule de
+// ×2,6 à ×1 en glissant jusqu'à sa place, DiUrN et
 // STudio sortent de derrière lui, puis les coins, le menu et la phrase
 // apparaissent. Choix de Jérémy (6 déc. 2026), maquette « La carte ».
 //
@@ -30,6 +31,9 @@ if (hero && racine.classList.contains("ouverture")) {
   const legende = hero.querySelector(".ouverture-legende");
   const fondus = hero.querySelectorAll(".feuille__coin, .feuille__phrase");
   const carte = getComputedStyle(feuille).getPropertyValue("--ouverture-carte").trim() || "inset(50%)";
+  const css = getComputedStyle(feuille);
+  const dx = css.getPropertyValue("--ouverture-dx").trim() || "0px";
+  const dy = css.getPropertyValue("--ouverture-dy").trim() || "0px";
 
   // opacité finale de chaque texte (un coin est à 0,8 sur téléphone)
   racine.classList.remove("ouverture");
@@ -44,8 +48,8 @@ if (hero && racine.classList.contains("ouverture")) {
     feuille.animate([{ clipPath: carte }, { clipPath: "inset(0px 0px 0px 0px)" }], opts(500, 1500, EXPO_IN_OUT)),
     oiseau.animate(
       [
-        { transform: "scale(2.6)", transformOrigin: "84% 9%" },
-        { transform: "scale(1)", transformOrigin: "84% 9%" },
+        { transform: `translate(${dx}, ${dy}) scale(2.6)`, transformOrigin: "84% 9%" },
+        { transform: "translate(0px, 0px) scale(1)", transformOrigin: "84% 9%" },
       ],
       opts(450, 1700, EXPO_IN_OUT),
     ),

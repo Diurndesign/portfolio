@@ -338,8 +338,9 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     clip-path: var(--ouverture-carte, inset(50%));
   }
 
+  // décalé pour que sa tête soit au centre de la carte, et grossi sur sa tête
   .feuille__oiseau {
-    transform: scale(2.6);
+    transform: translate(var(--ouverture-dx, 0px), var(--ouverture-dy, 0px)) scale(2.6);
     transform-origin: 84% 9%;
   }
 
