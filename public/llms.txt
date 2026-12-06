@@ -17,10 +17,9 @@ Prix nets, TVA non applicable (art. 293 B du CGI). Chaque projet fait l'objet d'
 ## Pages principales
 
 - [Accueil](https://www.diurnstudio.fr/) : le studio, les projets, ce que croit le studio, la FAQ et le contact.
-- [Services](https://www.diurnstudio.fr/services) : les trois offres, avec ce qui est compris dans chacune.
+- [Services](https://www.diurnstudio.fr/services) : les quatre métiers du studio (stratégie de marque, identité visuelle, site internet, image et mouvement) et la méthode, de la première idée à la mise en ligne.
 - [Identité de marque](https://www.diurnstudio.fr/identite-de-marque) : création d'identité de marque à Nice, du positionnement au logo, à la charte et aux supports.
 - [Refonte d'identité](https://www.diurnstudio.fr/refonte-charte-graphique) : faire évoluer une identité sans perdre ce que les clients reconnaissent.
-- [Studio de design à Nice](https://www.diurnstudio.fr/studio-design-nice) : la marque et le site pensés comme un seul système.
 - [Création de site internet à Nice](https://www.diurnstudio.fr/creation-site-internet-nice) : site d'une page, vitrine ou boutique en option, à Nice, sur la Côte d'Azur et à Monaco.
 - [Refonte de site internet](https://www.diurnstudio.fr/refonte-site-internet-nice) : refaire un site en gardant son nom de domaine et sa place sur Google.
 - [Combien coûte un site internet à Nice ?](https://www.diurnstudio.fr/combien-coute-site-internet-nice) : guide pour comprendre ce qui fait varier le budget d'un site.
