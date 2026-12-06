@@ -105,6 +105,11 @@
       "source": "/realisations",
       "destination": "/#projets",
       "permanent": true
+    },
+    {
+      "source": "/studio-design-nice",
+      "destination": "/services",
+      "permanent": true
     }
   ],
   "headers": [

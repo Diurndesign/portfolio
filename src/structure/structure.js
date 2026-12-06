@@ -30,7 +30,6 @@ export const NODES = {
   // Services : identité de marque
   "/identite-de-marque": ["Identité de marque", "/services"],
   "/refonte-charte-graphique": ["Refonte d'identité", "/services"],
-  "/studio-design-nice": ["Studio de design", "/services"],
 
   // Services : sites internet
   "/creation-site-internet-nice": ["Création de site internet", "/services"],

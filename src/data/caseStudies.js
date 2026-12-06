@@ -349,7 +349,7 @@ export const caseStudies = [
     ],
     related: [
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+      { kicker: "Le studio", title: "Les services du studio", href: "/services" },
       { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
     ],
     cta: {
@@ -571,7 +571,7 @@ export const caseStudies = [
     ],
     related: [
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+      { kicker: "Le studio", title: "Les services du studio", href: "/services" },
       { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
     ],
     cta: {
@@ -961,7 +961,7 @@ export const caseStudies = [
     related: [
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
       { kicker: "Le service", title: "La marque et le site", href: "/services#marque-et-site" },
-      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+      { kicker: "Le studio", title: "Les services du studio", href: "/services" },
     ],
     cta: {
       heading: "Restaurant, traiteur ou chef à domicile ?",
@@ -1074,7 +1074,7 @@ export const caseStudies = [
     related: [
       { kicker: "Le service", title: "Refonte de charte graphique", href: "/refonte-charte-graphique" },
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+      { kicker: "Le studio", title: "Les services du studio", href: "/services" },
     ],
     cta: {
       heading: "Votre logo ne raconte pas votre métier ?",
@@ -1215,7 +1215,7 @@ export const caseStudies = [
     ],
     related: [
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
-      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+      { kicker: "Le studio", title: "Les services du studio", href: "/services" },
       { kicker: "Le service", title: "La marque et le site", href: "/services#marque-et-site" },
     ],
     cta: {
@@ -1360,7 +1360,7 @@ export const caseStudies = [
       },
     ],
     related: [
-      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+      { kicker: "Le studio", title: "Les services du studio", href: "/services" },
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
       { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
     ],
@@ -1502,7 +1502,7 @@ export const caseStudies = [
     related: [
       { kicker: "Le service", title: "Création d'identité de marque", href: "/identite-de-marque" },
       { kicker: "Le service", title: "Création de site internet", href: "/creation-site-internet-nice" },
-      { kicker: "Le studio", title: "Studio de design à Nice", href: "/studio-design-nice" },
+      { kicker: "Le studio", title: "Les services du studio", href: "/services" },
     ],
     cta: {
       heading: "Vous organisez un événement ?",
