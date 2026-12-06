@@ -13,6 +13,11 @@ const THREE = {
   Group, AmbientLight, DirectionalLight, SpotLight, Object3D, MathUtils,
 };
 
+// Teinte du papier : la photo de la vraie carte (gd-4) est plus sombre et
+// légèrement bleutée que la texture seule.
+const PAPIER = 0x387eba;
+const TRANCHE = 0x0d1215;
+
 // --- Courbes (mêmes formes que la maquette) ---------------------------
 const ease = {
   linear: (t) => t,
@@ -85,6 +90,7 @@ export function start(fig) {
     return t;
   };
   const paper = new THREE.MeshStandardMaterial({
+    color: PAPIER,
     map: tex("albedo.webp", true),
     roughnessMap: tex("rough.webp"),
     roughness: 1,
@@ -93,7 +99,7 @@ export function start(fig) {
     normalScale: new THREE.Vector2(1.15, 1.15),
   });
   // Tranches et verso : papier noir uni, sans texture
-  const edge = new THREE.MeshStandardMaterial({ color: 0x17181b, roughness: 0.95, metalness: 0 });
+  const edge = new THREE.MeshStandardMaterial({ color: TRANCHE, roughness: 0.95, metalness: 0 });
   const card = new THREE.Mesh(new THREE.BoxGeometry(W, H, T), [edge, edge, edge, edge, paper, edge]);
   const rig = new THREE.Group();
   rig.add(card);
