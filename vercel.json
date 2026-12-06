@@ -1,17 +1,6 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "functions": {
-    "api/prospects.js": {
-      "maxDuration": 60
-    }
-  },
-  "crons": [
-    {
-      "path": "/api/prospects",
-      "schedule": "0 5 * * 1-4"
-    }
-  ],
   "redirects": [
     {
       "source": "/parcours",
@@ -25,62 +14,62 @@
     },
     {
       "source": "/wix-ou-squarespace",
-      "destination": "/combien-coute-site-internet-nice",
+      "destination": "/faq",
       "permanent": true
     },
     {
       "source": "/webdesigner-nice",
-      "destination": "/creation-site-internet-nice",
+      "destination": "/services#site",
       "permanent": true
     },
     {
       "source": "/creation-site-internet-cannes",
-      "destination": "/creation-site-internet-nice",
+      "destination": "/services#site",
       "permanent": true
     },
     {
       "source": "/creation-site-internet-antibes",
-      "destination": "/creation-site-internet-nice",
+      "destination": "/services#site",
       "permanent": true
     },
     {
       "source": "/creation-logo-nice",
-      "destination": "/identite-de-marque",
+      "destination": "/services#identite",
       "permanent": true
     },
     {
       "source": "/graphiste-nice",
-      "destination": "/identite-de-marque",
+      "destination": "/services#identite",
       "permanent": true
     },
     {
       "source": "/site-one-page-nice",
-      "destination": "/creation-site-internet-nice",
+      "destination": "/services#site",
       "permanent": true
     },
     {
       "source": "/creation-site-e-commerce-nice",
-      "destination": "/creation-site-internet-nice",
+      "destination": "/services#site",
       "permanent": true
     },
     {
       "source": "/creation-site-internet-monaco",
-      "destination": "/creation-site-internet-nice",
+      "destination": "/services#site",
       "permanent": true
     },
     {
       "source": "/site-sur-mesure-ou-wix-squarespace",
-      "destination": "/combien-coute-site-internet-nice",
+      "destination": "/faq",
       "permanent": true
     },
     {
       "source": "/site-avec-ia-ou-developpeur",
-      "destination": "/creation-site-internet-nice",
+      "destination": "/services#site",
       "permanent": true
     },
     {
       "source": "/refonte-site-et-charte-graphique",
-      "destination": "/refonte-charte-graphique",
+      "destination": "/services#identite",
       "permanent": true
     },
     {
@@ -90,7 +79,7 @@
     },
     {
       "source": "/blog/creation-de-site-web-sur-mesure-que-change-t-elle-a-nice",
-      "destination": "/creation-site-internet-nice",
+      "destination": "/services#site",
       "permanent": true
     },
     {
@@ -111,6 +100,31 @@
     {
       "source": "/diagnostic-site-gratuit",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/identite-de-marque",
+      "destination": "/services#identite",
+      "permanent": true
+    },
+    {
+      "source": "/refonte-charte-graphique",
+      "destination": "/services#identite",
+      "permanent": true
+    },
+    {
+      "source": "/creation-site-internet-nice",
+      "destination": "/services#site",
+      "permanent": true
+    },
+    {
+      "source": "/refonte-site-internet-nice",
+      "destination": "/services#site",
+      "permanent": true
+    },
+    {
+      "source": "/combien-coute-site-internet-nice",
+      "destination": "/faq",
       "permanent": true
     }
   ],

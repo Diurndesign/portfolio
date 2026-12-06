@@ -151,24 +151,25 @@ const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.
 // Les guides du site (pages écrites à la main), repris sous chaque article
 // et sur la page du blog : un lecteur arrivé par un article trouve la suite.
 const GUIDES = [
-  { href: "/identite-de-marque", kicker: "Le service", title: "Création d'identité de marque", desc: "Du positionnement au logo et à la charte, puis le site qui la porte.", img: "/img/projets/ewa-5.webp", alt: "Identité Ewa FLR déclinée sur un tablier et un menu" },
-  { href: "/creation-site-internet-nice", kicker: "Le service", title: "Création de site internet à Nice", desc: "Un site dessiné et codé par la même main, pensé d'abord pour le téléphone.", img: "/img/projets/gd-ordinateur-mobile.webp", alt: "Le site Gdunan sur ordinateur et téléphone" },
-  { href: "/combien-coute-site-internet-nice", kicker: "Le prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Ce qui fait vraiment varier le tarif, et comment obtenir un devis clair.", img: "/img/projets/bcorner-mockup.webp", alt: "Le site The Beauty Corner sur ordinateur et téléphone" },
+  { href: "/services#identite", kicker: "Le métier", title: "Identité visuelle", desc: "Le logo, les couleurs, les typographies et la charte qui les rassemble.", img: "/img/projets/ewa-5.webp", alt: "Identité Ewa FLR déclinée sur un tablier et un menu" },
+  { href: "/services#site", kicker: "Le métier", title: "Site internet", desc: "Un site dessiné et codé par la même main, pensé d'abord pour le téléphone.", img: "/img/projets/gd-ordinateur-mobile.webp", alt: "Le site Gdunan sur ordinateur et téléphone" },
+  { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Duova, Gdunan, Elo Ab, Frères d'Encre et les autres projets du studio.", img: "/img/realisations/diurn-studio/planche-declinaisons-v4.webp", alt: "Les déclinaisons du logo Diurn Studio" },
 ];
 
 // Sous chaque article : le service, les réalisations et le prix, pour que
 // chaque article mène à l'étape suivante.
+// Sous chaque article : le métier, les projets et la suite logique.
 const NEXT_STEPS = [
-  { href: "/creation-site-internet-nice", kicker: "Le service", title: "Création de site internet à Nice", desc: "Un site dessiné et codé par la même personne, dès 1&nbsp;500&nbsp;€.", img: "/img/projets/gd-ordinateur-mobile.webp", alt: "Le site Gdunan sur ordinateur et téléphone" },
+  { href: "/services#site", kicker: "Le métier", title: "Site internet", desc: "Un site dessiné et codé par la même main, pensé d'abord pour le téléphone.", img: "/img/projets/gd-ordinateur-mobile.webp", alt: "Le site Gdunan sur ordinateur et téléphone" },
   { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Duova, The Beauty Corner, Gdunan, Ewa FLR et les autres projets du studio.", img: "/img/realisations/diurn-studio/planche-declinaisons-v4.webp", alt: "Les déclinaisons du logo Diurn Studio" },
-  { href: "/combien-coute-site-internet-nice", kicker: "Le prix", title: "Combien coûte un site internet à Nice&nbsp;?", desc: "Les tarifs, et ce qui les fait varier.", img: "/img/projets/bcorner-mockup.webp", alt: "Le site The Beauty Corner sur ordinateur et téléphone" },
+  { href: "/faq", kicker: "Les questions", title: "Devis, délais, budget", desc: "Les réponses aux questions qu'on me pose avant de commencer un projet.", img: "/img/projets/bcorner-mockup.webp", alt: "Le site The Beauty Corner sur ordinateur et téléphone" },
 ];
 
 // Articles sur la marque : on renvoie vers l'identité plutôt que vers le site.
 const NEXT_STEPS_IDENTITE = [
-  { href: "/identite-de-marque", kicker: "Le service", title: "Création d'identité de marque", desc: "Du positionnement au logo et à la charte, dès 1&nbsp;500&nbsp;€.", img: "/img/projets/ewa-5.webp", alt: "Identité Ewa FLR déclinée sur un tablier et un menu" },
+  { href: "/services#identite", kicker: "Le métier", title: "Identité visuelle", desc: "Le logo, les couleurs, les typographies et la charte, puis le site qui les porte.", img: "/img/projets/ewa-5.webp", alt: "Identité Ewa FLR déclinée sur un tablier et un menu" },
   { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Gdunan, Ewa FLR, Elo Ab, Duova et les autres projets du studio.", img: "/img/projets/gd-monogramme-declinaisons.webp", alt: "Le monogramme Gdunan décliné" },
-  { href: "/refonte-charte-graphique", kicker: "La refonte", title: "Refonte d'identité", desc: "Faire évoluer une identité sans perdre ce que vos clients reconnaissent.", img: "/img/projets/elo-2.webp", alt: "Le logo Elo Ab" },
+  { href: "/realisations/elo-ab", kicker: "Une refonte", title: "Elo Ab, couturière", desc: "Une identité qui existait déjà, refaite pour montrer enfin le métier.", img: "/img/projets/elo-2.webp", alt: "Le logo Elo Ab" },
 ];
 
 const nextStepsFor = (a) => (/identit|logo|charte|marque/i.test(a.category) ? NEXT_STEPS_IDENTITE : NEXT_STEPS);
