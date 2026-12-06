@@ -844,7 +844,7 @@ ${renderFaqJsonLd(entry)}
     <!--#include partials/nav.html-->
 
     <!-- ===================== ÉTUDE DE CAS ===================== -->
-    <!-- data-nav-light : page claire → la nav passe en encre (comme la section Projets) -->
+    <!-- data-nav-light : page claire, donc la nav passe en encre (comme la section Projets) -->
     <main class="landing case-study-page${editorial ? " case-study-page--colonne" : ""}" id="main" data-nav-light>
       <article class="landing__article case-study${editorial ? " case-study--colonne" : ""}">
 ${editorial ? "" : "        <!--#crumbs-->\n"}

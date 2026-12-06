@@ -86,6 +86,8 @@ function readArticles(root) {
       slug,
       raw,
       title: data.title,
+      // Titre Google plus court (60 caractères au plus), facultatif.
+      seoTitle: data.seoTitle || "",
       description: data.description || "",
       date,
       updated: toDate(data.updated),
@@ -146,7 +148,7 @@ const tail = `
 
 const absolute = (u) => (/^https?:\/\//.test(u) ? u : u ? SITE + (u.startsWith("/") ? u : "/" + u) : "");
 
-const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.webp" alt="" width="40" height="40" /><span>Par <strong>Jérémy Bendenoun</strong>, fondateur de Diurn Studio, studio de design à Nice</span></p>`;
+const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.webp" alt="Jérémy Bendenoun, fondateur de Diurn Studio" width="40" height="40" /><span>Par <strong>Jérémy Bendenoun</strong>, fondateur de Diurn Studio, studio de design à Nice</span></p>`;
 
 // Les guides du site (pages écrites à la main), repris sous chaque article
 // et sur la page du blog : un lecteur arrivé par un article trouve la suite.
@@ -199,14 +201,14 @@ export function renderArticle(a) {
     dateModified: isoDay(a.updated || a.date),
     mainEntityOfPage: canonical,
     author: { "@type": "Person", name: "Jérémy Bendenoun", jobTitle: "Fondateur, designer et développeur front-end", url: `${SITE}/#a-propos` },
-    publisher: { "@id": `${SITE}/#diurnstudio`, "@type": "Organization", name: "Diurn Studio", url: `${SITE}/` },
+    publisher: { "@id": `${SITE}/#diurnstudio`, "@type": "Organization", name: "Diurn Studio", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/img/logo-diurn-studio-carre.png`, width: 600, height: 600 } },
     ...(image ? { image } : {}),
   };
   const cover = a.image
     ? `            <figure class="article-cover"><img src="${esc(a.image)}" alt="${esc(a.imageAlt)}" loading="eager" /></figure>\n`
     : "";
   return (
-    head({ title: `${a.title} | Diurn Studio`, description: a.description, canonical, type: "article", image, imageAlt: a.imageAlt, jsonLd }) +
+    head({ title: a.seoTitle || `${a.title} | Diurn Studio`, description: a.description, canonical, type: "article", image, imageAlt: a.imageAlt, jsonLd }) +
     `
     <main class="article-page" id="main">
       <article>

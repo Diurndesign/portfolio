@@ -41,7 +41,7 @@ export const caseStudies = [
     slug: "duova",
     layout: "editorial",
     seo: {
-      title: "Duova : nom, identité, interface et code d'un logiciel | Diurn Studio",
+      title: "Duova, une marque et un logiciel | Diurn Studio",
       description: "Duova, l'espace client des studios créatifs : le nom, le logo, la palette, l'interface, les films et le code, conçus et développés par Diurn Studio à Nice.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-duova.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/duova",
@@ -361,8 +361,8 @@ export const caseStudies = [
     slug: "diurn-studio",
     layout: "editorial",
     seo: {
-      title: "La marque Diurn Studio : le nom, le gypaète et le bleu | Diurn Studio",
-      description: "Pourquoi Diurn Studio existe, pourquoi un gypaète, pourquoi ce bleu : l'identité du studio de design à Nice, dessinée et codée par son fondateur, Jérémy Bendenoun.",
+      title: "La marque du studio : nom, gypaète et bleu | Diurn Studio",
+      description: "Pourquoi un gypaète, pourquoi ce bleu : l'identité de Diurn Studio, studio de design à Nice, dessinée et codée par son fondateur, Jérémy Bendenoun.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-diurn-studio-v3.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/diurn-studio",
     },
@@ -733,7 +733,7 @@ export const caseStudies = [
   {
     slug: "gdunan",
     seo: {
-      title: "Identité visuelle d'architecte d'intérieur à Nice : Gdunan | Diurn Studio",
+      title: "Gdunan, identité d'architecte d'intérieur | Diurn Studio",
       description: "L'identité complète de Gdunan, architecte d'intérieur à Nice : monogramme GD, site internet, carte de visite gaufrée et shooting photo.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-gdunan.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/gdunan",
@@ -1229,7 +1229,7 @@ export const caseStudies = [
     slug: "freres-dencre",
     seo: {
       title: "Vidéo d'événement à Nice : Frères d'Encre | Diurn Studio",
-      description: "Trois films de présentation d'événements et deux carrousels Instagram pour Frères d'Encre, salon de tatouage à Nice : deux soirées au PAM, une au Mama Shelter, Shadow et Hominum.",
+      description: "Trois films d'événement et deux carrousels Instagram pour Frères d'Encre, salon de tatouage à Nice : deux soirées au PAM et une au Mama Shelter.",
       ogImage: "https://www.diurnstudio.fr/img/og/realisation-freres-dencre.jpg",
       canonical: "https://www.diurnstudio.fr/realisations/freres-dencre",
     },
