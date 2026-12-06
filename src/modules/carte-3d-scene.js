@@ -128,17 +128,28 @@ export function start(fig) {
   const tw = tweener();
   // liveAt : moment où l'arrivée se termine ; la respiration part de là, en douceur
   let live = false, played = false, visible = false, raf = 0, liveAt = 0;
+  // host : là où la carte est dessinée (la figure, ou la vue en grand)
+  let host = fig, grand = false;
 
   function size() {
-    const w = fig.clientWidth, h = fig.clientHeight;
+    const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     cam.aspect = w / h;
-    // la carte occupe environ 64 % de la hauteur, comme sur la photo voisine
     const tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
-    const dist = Math.max(H / 0.64 / 2 / tan, W / 0.5 / 2 / tan / cam.aspect);
-    cam.position.set(0, 0, dist);
-    cam.lookAt(0, 0, 0);
+    let dist, y = 0;
+    if (grand) {
+      // en grand, le cadrage de la maquette : sur un écran en hauteur, la
+      // carte remonte pour laisser la place au texte en bas
+      const portrait = w / h < 1;
+      dist = Math.max(H / (portrait ? 0.5 : 0.72) / 2 / tan, W / (w < 900 ? 0.62 : 0.5) / 2 / tan / cam.aspect);
+      if (portrait) y = -14;
+    } else {
+      // dans la page, la carte occupe environ 64 % de la hauteur, comme sur la photo voisine
+      dist = Math.max(H / 0.64 / 2 / tan, W / 0.5 / 2 / tan / cam.aspect);
+    }
+    cam.position.set(0, y, dist);
+    cam.lookAt(0, y, 0);
     cam.updateProjectionMatrix();
     if (!raf) draw(performance.now());
   }
@@ -163,18 +174,20 @@ export function start(fig) {
   function loop(now) {
     tw.step(now);
     draw(now);
-    raf = visible ? requestAnimationFrame(loop) : 0;
+    raf = visible || grand ? requestAnimationFrame(loop) : 0;
   }
   const run = () => {
-    if (!raf && visible) raf = requestAnimationFrame(loop);
+    if (!raf && (visible || grand)) raf = requestAnimationFrame(loop);
   };
 
-  // L'arrivée : une seule fois, quand la figure est à l'écran
+  // L'arrivée : une seule fois, quand la figure est à l'écran (ou à
+  // l'ouverture en grand, si elle n'a pas encore été jouée)
   function play() {
     if (played) return;
     played = true;
     const now = performance.now();
     fig.classList.add("is-3d");
+    canvas.classList.add("is-on");
     tw.add(S, { li: LAMP }, 0.1, 1.4, ease.out2, now);
     tw.add(S, { ry: -0.38, rx: -0.22, rz: 0.02 }, 0.2, 2.6, ease.expoInOut, now);
     tw.add(S, { lx: -40, ly: -30, lz: 20 }, 1.1, 1.1, ease.sineInOut, now);
@@ -190,15 +203,16 @@ export function start(fig) {
   }
 
   let ready = false;
-  const maybePlay = () => ready && visible && play();
+  const maybePlay = () => ready && (visible || grand) && play();
   manager.onLoad = () => {
     ready = true;
-    fig.appendChild(canvas);
+    host.appendChild(canvas);
     size();
     maybePlay();
   };
 
   new ResizeObserver(size).observe(fig);
+  addEventListener("resize", () => grand && size());
   new IntersectionObserver(
     ([e]) => {
       visible = e.isIntersecting;
@@ -210,11 +224,31 @@ export function start(fig) {
     { threshold: 0.35 }
   ).observe(fig);
 
+  // Vue en grand (modules/carte-3d.js) : la même carte change de place
+  fig.addEventListener("carte3d:ouvrir", (e) => {
+    host = e.detail.scene;
+    grand = true;
+    fig.classList.add("is-3d-loin");
+    if (ready) host.appendChild(canvas);
+    size();
+    maybePlay();
+    run();
+  });
+  fig.addEventListener("carte3d:fermer", () => {
+    host = fig;
+    grand = false;
+    fig.classList.remove("is-3d-loin");
+    if (ready) fig.appendChild(canvas);
+    size();
+  });
+
   // La souris tient la lampe ; glisser fait tourner la carte (le verso
-  // reste caché : ±60° au plus, avec l'inclinaison de la souris)
-  let drag = null;
+  // reste caché : ±60° au plus, avec l'inclinaison de la souris). Un clic
+  // sans glisser, dans la page, ouvre la carte en grand.
+  let drag = null, press = null;
   const clamp = (v, a) => Math.max(-a, Math.min(a, v));
   canvas.addEventListener("pointerdown", (e) => {
+    press = { x: e.clientX, y: e.clientY, t: performance.now() };
     if (!live) return;
     drag = { x: e.clientX, y: e.clientY, ry: user.ry, rx: user.rx };
     canvas.setPointerCapture(e.pointerId);
@@ -224,8 +258,16 @@ export function start(fig) {
     drag = null;
     canvas.classList.remove("is-drag");
   };
-  canvas.addEventListener("pointerup", stop);
-  canvas.addEventListener("pointercancel", stop);
+  canvas.addEventListener("pointerup", (e) => {
+    stop();
+    const clic = press && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 6 && performance.now() - press.t < 500;
+    press = null;
+    if (clic && !grand) fig.dispatchEvent(new CustomEvent("carte3d:clic"));
+  });
+  canvas.addEventListener("pointercancel", () => {
+    press = null;
+    stop();
+  });
   canvas.addEventListener("pointermove", (e) => {
     if (!live) return;
     const now = performance.now();
