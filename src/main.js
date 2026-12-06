@@ -11,6 +11,7 @@ import "./modules/calendly.js";
 import "./modules/article-toc.js";
 import "./modules/caps.js";
 import "./modules/oiseau.js";
+import "./modules/ouverture.js";
 import "./modules/case-video.js";
 import "./modules/case-story.js";
 import "./modules/case-colonne.js";

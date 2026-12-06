@@ -196,7 +196,7 @@
     </nav>
 
     <!-- ===================== HERO ===================== -->
-    <header class="hero hero--feuille" id="accueil">
+    <header class="hero hero--feuille" id="accueil" data-ouverture>
       <!-- Le hero comme une feuille de Canson bleue posée sur un fond blanc :
            petits textes en police à chasse fixe dans les coins, le nom en
            relief ton sur ton et le gypaète posé au centre. -->
@@ -234,6 +234,39 @@
         </p>
       </div>
     </header>
+    <!-- Ouverture « La carte » : pose l'état de départ (une carte bleue sur la
+         tête du gypaète) AVANT le premier affichage, pour éviter un flash de la
+         feuille entière. modules/ouverture.js joue ensuite l'animation.
+         Une fois par visite, jamais sur une ancre ni avec « animations réduites ».
+         Sans JS, ou si le module ne répond pas en 4 s, la feuille s'affiche normalement. -->
+    <script>
+      (function () {
+        try {
+          var cle = "diurn-ouverture", h = document.documentElement;
+          var vue = sessionStorage.getItem(cle);
+          sessionStorage.setItem(cle, "1");
+          if (vue || (location.hash && location.hash !== "#accueil") || window.scrollY > 10 ||
+              matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return;
+          var hero = document.querySelector("[data-ouverture]"), f = hero.querySelector(".feuille"),
+              o = hero.querySelector(".feuille__oiseau");
+          var F = f.getBoundingClientRect(), O = o.getBoundingClientRect(), W = F.width, H = F.height;
+          var cw = W < 760 ? Math.min(150, W * 0.42) : Math.min(210, W * 0.16), ch = cw * 1.36;
+          var hx = O.left - F.left + O.width * 0.84, hy = O.top - F.top + O.height * 0.09;
+          var l = Math.min(Math.max(hx - cw / 2, 16), W - cw - 16), t = Math.min(Math.max(hy - ch / 2, 16), H - ch - 60);
+          var carte = "inset(" + t + "px " + (W - cw - l) + "px " + (H - ch - t) + "px " + l + "px)";
+          f.style.setProperty("--ouverture-carte", carte);
+          var cap = document.createElement("p");
+          cap.className = "ouverture-legende";
+          cap.setAttribute("aria-hidden", "true");
+          cap.textContent = "Diurn Studio · Nice";
+          cap.style.left = (f.offsetLeft + l + cw / 2) + "px";
+          cap.style.top = (f.offsetTop + t + ch + 14) + "px";
+          hero.appendChild(cap);
+          h.classList.add("ouverture");
+          window.__ouverture = setTimeout(function () { h.classList.remove("ouverture"); cap.remove(); }, 4000);
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Barre du haut : dès que le gypaète de la feuille n'est plus à
          l'écran, il réapparaît ici, en petit (modules/oiseau.js). Un clic

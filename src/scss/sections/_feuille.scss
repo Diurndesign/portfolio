@@ -304,3 +304,57 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     right: 22px;
   }
 }
+
+// ============================================================
+//  Ouverture « La carte » (accueil, une fois par visite)
+// ============================================================
+// État de départ seulement : html.ouverture est posée par le petit script
+// qui suit le hero (index.html), avant le premier affichage. L'animation
+// elle-même est dans modules/ouverture.js (Web Animations API). Sans JS,
+// avec « animations réduites » ou à la deuxième visite de l'accueil, la
+// classe n'est jamais posée et la feuille s'affiche telle quelle.
+// L'oiseau n'est jamais masqué : c'est l'image principale de la page.
+.hero--feuille {
+  position: relative;
+}
+
+.ouverture-legende {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: $font-mono;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--c-blue));
+  pointer-events: none;
+}
+
+.ouverture {
+  .feuille {
+    clip-path: var(--ouverture-carte, inset(50%));
+  }
+
+  .feuille__oiseau {
+    transform: scale(2.6);
+    transform-origin: 84% 9%;
+  }
+
+  .feuille__mot--diurn {
+    clip-path: inset(0 0 0 100%);
+    transform: translateX(70px);
+  }
+
+  .feuille__mot--studio {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-70px);
+  }
+
+  .feuille__coin,
+  .feuille__phrase {
+    opacity: 0;
+  }
+}
