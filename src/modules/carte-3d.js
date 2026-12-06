@@ -36,8 +36,9 @@ if (fig && !matchMedia("(prefers-reduced-motion: reduce)").matches && webgl()) {
 }
 
 // --- La carte en grand ------------------------------------------------
-// Un clic sur la carte (sans la faire glisser) ou sur « Agrandir » l'ouvre en
-// plein écran avec ses informations (le <template> de la figure). La même
+// Un clic sur la carte (sans la faire glisser) l'ouvre en plein écran avec
+// ses informations. Au clavier, un bouton « Agrandir » apparaît au focus
+// (invisible sinon) (le <template> de la figure). La même
 // carte 3D y est déplacée ; sans 3D, c'est le poster qui s'affiche en grand.
 // Échap ou « Fermer » la referment et rendent la main au bouton.
 if (fig) {
@@ -103,4 +104,9 @@ if (fig) {
 
   bouton.addEventListener("click", ouvrir);
   fig.addEventListener("carte3d:clic", ouvrir);
+  // sans 3D (ou avant qu'elle n'arrive), un clic sur le poster ouvre aussi ;
+  // les clics sur la 3D passent par carte3d:clic (qui distingue du glissé)
+  fig.addEventListener("click", (e) => {
+    if (e.target === poster) ouvrir();
+  });
 }

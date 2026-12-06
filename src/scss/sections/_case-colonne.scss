@@ -468,7 +468,12 @@
   opacity: 1;
 }
 
-// Bouton « Agrandir » (un clic sur la carte fait la même chose)
+// Un clic sur la carte l'ouvre en grand ; le poster le montre au curseur
+.carte-3d img {
+  cursor: zoom-in;
+}
+
+// Bouton « Agrandir » : invisible, il n'apparaît qu'au clavier (focus)
 .carte-3d__agrandir {
   position: absolute;
   right: 0.6rem;
@@ -476,33 +481,22 @@
   z-index: 1;
   min-height: 32px;
   padding: 0 0.7rem;
-  border: 1px solid rgba(233, 230, 223, 0.35);
+  border: 1px solid #e9e6df;
   border-radius: 999px;
-  background: rgba(4, 4, 5, 0.55);
+  background: rgba(4, 4, 5, 0.75);
   color: #e9e6df;
   font: 400 10.5px/1 "IBM Plex Mono", ui-monospace, monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
-  opacity: 0.8;
-  transition: opacity 0.2s ease, border-color 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
 
-  &:hover,
   &:focus-visible {
     opacity: 1;
-    border-color: #e9e6df;
-  }
-
-  &:focus-visible {
+    pointer-events: auto;
     outline: 2px solid #f1dfbd;
     outline-offset: 2px;
-  }
-
-  @media (max-width: 479px) {
-    right: 0.4rem;
-    bottom: 0.4rem;
-    padding: 0 0.5rem;
-    font-size: 9.5px;
   }
 }
 
