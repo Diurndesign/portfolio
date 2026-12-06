@@ -156,8 +156,6 @@ const GUIDES = [
   { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Duova, Gdunan, Elo Ab, Frères d'Encre et les autres projets du studio.", img: "/img/realisations/diurn-studio/planche-declinaisons-v4.webp", alt: "Les déclinaisons du logo Diurn Studio" },
 ];
 
-// Sous chaque article : le service, les réalisations et le prix, pour que
-// chaque article mène à l'étape suivante.
 // Sous chaque article : le métier, les projets et la suite logique.
 const NEXT_STEPS = [
   { href: "/services#site", kicker: "Le métier", title: "Site internet", desc: "Un site dessiné et codé par la même main, pensé d'abord pour le téléphone.", img: "/img/projets/gd-ordinateur-mobile.webp", alt: "Le site Gdunan sur ordinateur et téléphone" },
