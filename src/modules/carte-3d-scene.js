@@ -126,7 +126,8 @@ export function start(fig) {
   const S = { ry: -1.38, rx: 0.12, rz: 0.06, lx: -70, ly: -40, lz: 30, li: 0 };
   const user = { ry: 0, rx: 0 };
   const tw = tweener();
-  let live = false, played = false, visible = false, raf = 0, t0 = performance.now();
+  // liveAt : moment où l'arrivée se termine ; la respiration part de là, en douceur
+  let live = false, played = false, visible = false, raf = 0, liveAt = 0;
 
   function size() {
     const w = fig.clientWidth, h = fig.clientHeight;
@@ -143,8 +144,10 @@ export function start(fig) {
   }
 
   function draw(now) {
-    const t = (now - t0) / 1000;
-    const b = live ? 1 : 0; // la carte « respire » une fois l'arrivée jouée
+    // la carte « respire » une fois l'arrivée jouée : l'amplitude monte en
+    // 1,5 s et les sinus partent de zéro, pour qu'il n'y ait aucun saut
+    const t = live ? (now - liveAt) / 1000 : 0;
+    const b = live ? ease.sineInOut(Math.min(1, t / 1.5)) : 0;
     rig.rotation.set(
       S.rx + user.rx + Math.sin(t * 0.6) * 0.025 * b,
       S.ry + user.ry + Math.sin(t * 0.45) * 0.04 * b,
@@ -179,7 +182,10 @@ export function start(fig) {
     tw.add(S, { lx: 36, ly: 44, lz: 20 }, 3.4, 1.1, ease.sineInOut, now);
     tw.add(S, { ry: REST.ry, rx: REST.rx, rz: REST.rz }, 2.9, 2.2, ease.inOut3, now);
     tw.add(S, { lx: REST.lx, ly: REST.ly, lz: REST.lz }, 4.5, 1.8, ease.inOut3, now);
-    setTimeout(() => (live = true), 6300);
+    setTimeout(() => {
+      liveAt = performance.now();
+      live = true;
+    }, 6300);
     run();
   }
 

@@ -459,9 +459,17 @@
   &.is-3d img {
     opacity: 0;
   }
+
+  // La 3D reste cachée tant que son arrivée n'a pas commencé : sinon la carte
+  // de profil s'affichait par-dessus le poster
+  &.is-3d .carte-3d__gl {
+    opacity: 1;
+  }
 }
 
 .carte-3d__gl {
+  opacity: 0;
+  transition: opacity 0.35s ease;
   position: absolute;
   inset: 0;
   width: 100%;
