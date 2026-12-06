@@ -202,6 +202,15 @@ $mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   margin: 0.7rem 0 0;
   line-height: 1.7;
   color: $color-ink-muted;
+
+  // Liens vers les études de cas, dans le texte : soulignés finement,
+  // pour qu'on les voie sans casser la lecture.
+  a {
+    color: $color-ink;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
 }
 
 .svx-liste {
