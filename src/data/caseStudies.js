@@ -825,7 +825,8 @@ export const caseStudies = [
           "Des images sombres et texturées, prises au plus près du travail de la matière, utilisées sur le site et dans la communication de la marque.",
         ],
         images: [
-          { src: "/img/projets/gd-pages-mobilier.webp", alt: "Les pages de l'applique L 001 et du tabouret S 001 sur trois téléphones, devant une photo d'atelier", width: 1600, height: 1067, full: true },
+          // La carte en 3D (modules/carte-3d.js), à côté de la photo de la carte
+          { src: "/img/projets/gd-carte-3d/poster.webp", carte3d: "/img/projets/gd-carte-3d/", alt: "Carte de visite noire de Gdunan, monogramme GD gaufré à froid, en 3D", width: 1000, height: 1000 },
         ],
       },
       {

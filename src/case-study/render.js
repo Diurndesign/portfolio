@@ -548,11 +548,18 @@ const natural = (im) => (im.width ? ` style="--w:${im.display || im.width}px"` :
 function colPair(images) {
   return `              <div class="cs-col__pair">
 ${images
-  .map(
-    (im) => `                <figure class="cs-col__fig cs-col__fig--pair" style="flex:${(im.width / im.height).toFixed(4)} 1 0">
+  .map((im) => {
+    const style = ` style="flex:${(im.width / im.height).toFixed(4)} 1 0"`;
+    // carte3d : une image fixe (le poster) que modules/carte-3d.js remplace
+    // par la carte en 3D ; pas d'agrandissement au clic
+    if (im.carte3d)
+      return `                <figure class="cs-col__fig cs-col__fig--pair carte-3d"${style} role="img" aria-label="${im.alt}" data-carte-3d="${im.carte3d}">
+                  <img src="${im.src}" alt="" loading="lazy" decoding="async" width="${im.width}" height="${im.height}" />
+                </figure>`;
+    return `                <figure class="cs-col__fig cs-col__fig--pair"${style}>
                   <img src="${im.src}" alt="${im.alt}" loading="lazy" decoding="async" width="${im.width}" height="${im.height}" data-zoom />
-                </figure>`
-  )
+                </figure>`;
+  })
   .join("\n")}
               </div>`;
 }
