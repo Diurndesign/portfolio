@@ -23,7 +23,6 @@ export const NODES = {
   "/#projets": ["Projets", "/"],
   "/services": ["Services", "/"],
   "/blog": ["Journal", "/"],
-  "/diagnostic-site-gratuit": ["Tester votre site", "/"],
   "/faq": ["Questions fréquentes", "/"],
   "/mentions-legales": ["Mentions légales", "/"],
 

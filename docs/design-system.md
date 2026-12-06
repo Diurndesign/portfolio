@@ -35,7 +35,6 @@ projet », « Tester votre site » ou « Réserver un appel ».
 ├── /site-sur-mesure-ou-wix-squarespace
 ├── /site-avec-ia-ou-developpeur
 └── /refonte-site-et-charte-graphique
-/diagnostic-site-gratuit            Diagnostic en 1 minute (offre d'appel)
 /creation-site-internet-{nice,cannes,antibes,monaco}   Pages SEO locales
 (pages SEO métier retirées : redirections dans vercel.json)
 ```

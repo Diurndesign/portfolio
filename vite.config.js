@@ -147,7 +147,6 @@ export default defineConfig(() => ({
         main: resolve(root, "index.html"),
         creationNice: resolve(root, "creation-site-internet-nice.html"),
         coutSiteNice: resolve(root, "combien-coute-site-internet-nice.html"),
-        diagnosticGratuit: resolve(root, "diagnostic-site-gratuit.html"),
         services: resolve(root, "services.html"),
         mentionsLegales: resolve(root, "mentions-legales.html"),
         faq: resolve(root, "faq.html"),

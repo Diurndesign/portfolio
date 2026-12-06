@@ -1,9 +1,9 @@
 // ============================================================
 //  Règles anti-robots, communes au navigateur et aux fonctions /api
 // ============================================================
-// Utilisées par le formulaire de contact, le simulateur et l'envoi du
-// diagnostic par e-mail (src/modules/*.js), puis revérifiées côté serveur
-// (api/demande.js, api/diagnostic.js) : un robot qui contourne la page
+// Utilisées par le formulaire de contact et le simulateur
+// (src/modules/*.js), puis revérifiées côté serveur
+// (api/demande.js) : un robot qui contourne la page
 // tombe quand même sur le contrôle du serveur.
 
 // Services d'adresses e-mail temporaires (« jetables ») : personne ne peut

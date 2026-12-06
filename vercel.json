@@ -4,9 +4,6 @@
   "functions": {
     "api/prospects.js": {
       "maxDuration": 60
-    },
-    "api/diagnostic.js": {
-      "maxDuration": 60
     }
   },
   "crons": [
@@ -23,7 +20,7 @@
     },
     {
       "source": "/audit-site-web-gratuit",
-      "destination": "/diagnostic-site-gratuit",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -109,6 +106,11 @@
     {
       "source": "/studio-design-nice",
       "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/diagnostic-site-gratuit",
+      "destination": "/",
       "permanent": true
     }
   ],

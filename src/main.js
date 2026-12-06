@@ -13,7 +13,6 @@ import "./modules/caps.js";
 import "./modules/compare.js";
 import "./modules/oiseau.js";
 import "./modules/simulator.js";
-import "./modules/diagnostic.js";
 import "./modules/case-video.js";
 import "./modules/case-story.js";
 import "./modules/case-colonne.js";
