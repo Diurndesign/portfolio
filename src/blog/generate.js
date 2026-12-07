@@ -200,7 +200,7 @@ export function renderArticle(a) {
     datePublished: isoDay(a.date),
     dateModified: isoDay(a.updated || a.date),
     mainEntityOfPage: canonical,
-    author: { "@type": "Person", name: "Jérémy Bendenoun", jobTitle: "Fondateur, designer et développeur front-end", url: `${SITE}/#a-propos` },
+    author: { "@type": "Person", name: "Jérémy Bendenoun", jobTitle: "Fondateur, designer et développeur front-end", url: `${SITE}/studio` },
     publisher: { "@id": `${SITE}/#diurnstudio`, "@type": "Organization", name: "Diurn Studio", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/img/logo-diurn-studio-carre.png`, width: 600, height: 600 } },
     ...(image ? { image } : {}),
   };

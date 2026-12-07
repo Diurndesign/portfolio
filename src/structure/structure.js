@@ -8,6 +8,7 @@
 //   Accueil
 //   ├── Projets (grille de l'accueil) ─ études de cas
 //   ├── Services ─ stratégie, identité, site, image
+//   ├── Le studio ─ pourquoi Diurn existe, le fondateur
 //   ├── Journal ─ articles
 //   ├── Questions fréquentes (puis le contact)
 //   └── Mentions légales
@@ -21,6 +22,7 @@ export const NODES = {
   // les projets vivent dans la grille de l'accueil (plus de page /realisations)
   "/#projets": ["Projets", "/"],
   "/services": ["Services", "/"],
+  "/studio": ["Le studio", "/"],
   "/blog": ["Journal", "/"],
   "/faq": ["Questions fréquentes", "/"],
   "/mentions-legales": ["Mentions légales", "/"],
