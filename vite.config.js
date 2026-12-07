@@ -110,10 +110,12 @@ function optimizeHtml() {
       // (182 jours) est expiré, le bandeau réapparaît.
       if (out.includes('id="cookie-consent"')) {
         const reveal =
-          '<script>try{var c=localStorage.getItem("diurn-cookie-consent");' +
+          // dans une fonction : c, d et b ne deviennent pas des variables
+          // globales de la page
+          '<script>(function(){try{var c=localStorage.getItem("diurn-cookie-consent");' +
           'var d=Number(localStorage.getItem("diurn-cookie-consent-date"));' +
           'if((c!=="granted"&&c!=="denied")||!d||Date.now()-d>15724800000){var b=document.getElementById("cookie-consent");' +
-          "if(b)b.classList.add(\"is-visible\");}}catch(e){}</script>";
+          "if(b)b.classList.add(\"is-visible\");}}catch(e){}})()</script>";
         out = out.replace(/<\/body>/i, reveal + "</body>");
       }
 
