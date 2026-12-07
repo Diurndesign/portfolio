@@ -813,6 +813,7 @@ export const caseStudies = [
           "<span class=\"cs-inspired\">Ce qui m'a inspiré</span>Pierre Soulages et Christian Boltanski. Le noir est là pour qu'on perçoive les formes autrement. La carte noire était faite pour qu'on l'agite&nbsp;: le monogramme apparaissait avec la lumière et son ombre. Comme une présence de l'absence.",
         ],
         images: [
+          { src: "/img/projets/gd-tube-etiquette.webp", alt: "Tube à plans en kraft avec une étiquette Gdunan : le monogramme GD, Guillaume Dunan Designer et une signature", width: 1600, height: 1200, full: true },
           { src: "/img/projets/gd-4.webp", alt: "Carte de visite gaufrée à froid avec le monogramme GD", width: 1000, height: 1000, narrow: true },
         ],
       },
