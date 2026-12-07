@@ -1,0 +1,224 @@
+// ============================================================
+//  LE STUDIO — ce qu'est Diurn et pourquoi il existe
+// ============================================================
+// Reprend la direction de la page Services (classes svx-*) : le bleu et
+// le gypaète en haut, puis des blocs sur le crème, un titre à gauche et
+// le texte ou l'image à droite. Le manifeste passe sur le bleu, la
+// méthode sur l'encre, juste avant le contact.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+$mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+.std-bloc {
+  width: min(100% - 2.5rem, 1240px);
+  margin-inline: auto;
+  padding: clamp(3rem, 8vw, 6.5rem) 0 0;
+  display: grid;
+  gap: 1.6rem;
+
+  @include from($bp-lg) {
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  & + & {
+    border-top: 1px solid rgba(var(--c-ink), 0.14);
+    margin-top: clamp(3rem, 8vw, 6.5rem);
+  }
+}
+
+.std-bloc__tete {
+  .svx-num {
+    color: $color-blue;
+  }
+
+  > p:not(.svx-num):not(.svx-projets) {
+    margin: 1rem 0 0;
+    line-height: 1.7;
+    color: $color-ink-muted;
+  }
+
+  @include from($bp-lg) {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+  }
+}
+
+.std-bloc__titre {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.05;
+  color: $color-blue;
+  margin: 0.8rem 0 0;
+}
+
+.std-bloc__corps {
+  > p {
+    margin: 1.1rem 0 0;
+    line-height: 1.7;
+    color: $color-ink-muted;
+    max-width: 40rem;
+  }
+}
+
+// La phrase qui ouvre un bloc : plus grande, à l'encre
+.std-chapeau {
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.4;
+
+  .std-bloc__corps > & {
+    margin-top: 0;
+    color: $color-ink;
+  }
+
+  @include from($bp-lg) {
+    padding-top: 2.1rem;
+  }
+}
+
+// Les trois convictions
+.std-principes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.6rem;
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include from($bp-lg) {
+    padding-top: 2.1rem;
+  }
+
+  li {
+    border-top: 1px solid rgba(var(--c-ink), 0.2);
+    padding-top: 1rem;
+  }
+
+  .svx-num {
+    color: $color-blue;
+  }
+
+  h3 {
+    font-family: $font-display;
+    font-weight: 400;
+    font-size: clamp(1.35rem, 1.9vw, 1.6rem);
+    line-height: 1.12;
+    color: $color-ink;
+    margin: 0.6rem 0 0;
+  }
+
+  p {
+    margin: 0.6rem 0 0;
+    line-height: 1.65;
+    color: $color-ink-muted;
+    font-size: 0.97rem;
+  }
+}
+
+// Le manifeste, sur le bleu de la feuille
+.std-manifeste {
+  margin-top: clamp(4rem, 10vw, 7.5rem);
+  background-color: $color-blue;
+  background-image: url("/img/hero/papier-grain.webp");
+  background-size: 512px;
+  background-blend-mode: overlay;
+  color: $white;
+  padding: clamp(3.5rem, 9vw, 7rem) 0;
+}
+
+.std-manifeste__texte {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4.4vw, 3.8rem);
+  line-height: 1.12;
+  margin: 0;
+  max-width: 22ch;
+}
+
+// Images
+.std-bloc--image .svx-fig,
+.std-portrait {
+  border-radius: 10px;
+}
+
+.std-portrait {
+  max-width: 26rem;
+
+  @include from($bp-lg) {
+    margin-left: auto;
+  }
+}
+
+// Le manifeste a déjà marqué la séparation : pas de filet au bloc suivant
+.std-manifeste + .std-bloc {
+  border-top: 0;
+}
+
+// Les marques accompagnées
+.std-marques {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid rgba(var(--c-ink), 0.2);
+
+  @include from($bp-lg) {
+    margin-top: 2.1rem;
+  }
+
+  li {
+    border-bottom: 1px solid rgba(var(--c-ink), 0.2);
+  }
+
+  a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3rem 1.5rem;
+    padding: 1rem 0;
+    color: $color-ink;
+    text-decoration: none;
+    transition: padding 0.3s ease, color 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+      padding-left: 0.6rem;
+      color: $color-blue;
+    }
+  }
+}
+
+.std-marques__nom {
+  font-family: $font-display;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  line-height: 1.1;
+}
+
+.std-marques__metier {
+  font-family: $mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-ink-muted;
+}
+
+.std-marques__studio {
+  font-size: 0.92rem;
+
+  a {
+    color: $color-blue;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .std-marques a {
+    transition: none;
+  }
+}

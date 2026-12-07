@@ -1,15 +1,15 @@
 {
   "https://www.diurnstudio.fr/": {
     "lastmod": "2026-12-07",
-    "hash": "85ca5df2be6d41cb"
+    "hash": "3eef633d10eeea77"
   },
   "https://www.diurnstudio.fr/blog": {
-    "lastmod": "2026-12-06",
-    "hash": "01d5dec7f8c00beb"
+    "lastmod": "2026-12-07",
+    "hash": "e24bdb08021e42ab"
   },
   "https://www.diurnstudio.fr/blog/votre-identite-tiendra-t-elle-10-ans": {
-    "lastmod": "2026-12-06",
-    "hash": "01d5dec7f8c00beb"
+    "lastmod": "2026-12-07",
+    "hash": "e24bdb08021e42ab"
   },
   "https://www.diurnstudio.fr/faq": {
     "lastmod": "2026-12-07",
@@ -58,5 +58,9 @@
   "https://www.diurnstudio.fr/services": {
     "lastmod": "2026-12-07",
     "hash": "839c17dd5e937143"
+  },
+  "https://www.diurnstudio.fr/studio": {
+    "lastmod": "2026-12-07",
+    "hash": "278c43b621ac2275"
   }
 }

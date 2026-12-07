@@ -148,6 +148,7 @@ export default defineConfig(() => ({
       input: {
         main: resolve(root, "index.html"),
         services: resolve(root, "services.html"),
+        studio: resolve(root, "studio.html"),
         mentionsLegales: resolve(root, "mentions-legales.html"),
         faq: resolve(root, "faq.html"),
         notFound: resolve(root, "404.html"),
