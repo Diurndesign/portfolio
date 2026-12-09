@@ -204,7 +204,7 @@ export const projects = [
       height: 900,
     },
     video: {
-      src: "/img/realisations/freres-dencre/tuile-freres-dencre-nb.mp4",
+      src: "/img/realisations/freres-dencre/tuile-freres-dencre-nb-v2.mp4",
       poster: "/img/realisations/freres-dencre/tuile-freres-dencre-nb.webp",
       width: 1200,
       height: 900,

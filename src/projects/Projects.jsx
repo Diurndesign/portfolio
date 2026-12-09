@@ -2,6 +2,25 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { filters, projects } from "./projects.data.js";
 
+const TILE_WIDTHS = {
+  "/img/projets-mosaique/duova-bleu-hd.webp": [800, 1200],
+  "/img/realisations/diurn-studio/tuile-v3.webp": [800],
+  "/img/projets-mosaique/bcorner-mockup-bleu-hd.webp": [800, 1200],
+  "/img/projets-mosaique/gd-2-nb-hd.webp": [800, 1200],
+  "/img/projets-mosaique/tijm-4-bleu-hd.webp": [800, 1200],
+  "/img/realisations/freres-dencre/tuile-freres-dencre-nb.webp": [800],
+  "/img/projets-mosaique/az-5-creme-hd-v2.webp": [800, 1200],
+  "/img/projets-mosaique/elo-2-creme-hd.webp": [800, 1200],
+  "/img/projets-mosaique/ewa-5-nb-hd.webp": [800, 1200],
+  "/img/projets-mosaique/atelier-chaux-bleu-hd.webp": [800, 1200],
+};
+
+function srcSetFor(img) {
+  const widths = TILE_WIDTHS[img.src] || [];
+  if (!widths.length) return undefined;
+  return [...widths.map((w) => `${img.src.replace(/\.webp$/, `-${w}.webp`)} ${w}w`), `${img.src} ${img.width}w`].join(", ");
+}
+
 function TileVideo({ video }) {
   const ref = useRef(null);
 
@@ -29,7 +48,7 @@ function TileVideo({ video }) {
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       aria-hidden="true"
       tabIndex={-1}
       width={video.width}
@@ -46,8 +65,11 @@ function Card({ project }) {
       ) : (
         <img
           src={project.img.src}
+          srcSet={srcSetFor(project.img)}
+          sizes={project.img.width / project.img.height > 1.7 ? "(min-width: 900px) 60vw, 92vw" : "(min-width: 900px) 30vw, 92vw"}
           alt={project.img.alt}
           loading="lazy"
+          decoding="async"
           width={project.img.width}
           height={project.img.height}
         />

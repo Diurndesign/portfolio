@@ -22,7 +22,7 @@ $ligne: rgba(var(--c-ink), 0.14);
 .article-page {
   .article-hero {
     background-color: rgb(var(--c-blue));
-    background-image: url("/img/hero/papier-grain.webp");
+    background-image: url("/img/hero/papier-grain-v2.webp");
     background-size: 512px;
     background-blend-mode: overlay;
   }
@@ -323,7 +323,7 @@ $ligne: rgba(var(--c-ink), 0.14);
     padding: clamp(1.4rem, 3vw, 2rem);
     border-radius: 10px;
     background-color: rgb(var(--c-blue));
-    background-image: url("/img/hero/papier-grain.webp");
+    background-image: url("/img/hero/papier-grain-v2.webp");
     background-size: 512px;
     background-blend-mode: overlay;
 

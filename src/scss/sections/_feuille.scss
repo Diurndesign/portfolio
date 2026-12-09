@@ -34,7 +34,7 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   border-radius: 2px;
   color: #fff;
   background-color: rgb(var(--c-blue));
-  background-image: url("/img/hero/papier-grain.webp");
+  background-image: url("/img/hero/papier-grain-v2.webp");
   background-size: 512px;
   background-blend-mode: overlay;
   box-shadow:
@@ -135,13 +135,13 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   translate: 0 calc(var(--u) * 90);
 
   &--diurn {
-    --mot: url("/img/logo-diurn-diurn-v2.png");
+    --mot: url("/img/logo-diurn-diurn-v3.webp");
     width: calc(var(--u) * 1239);
     aspect-ratio: 1239 / 445;
   }
 
   &--studio {
-    --mot: url("/img/logo-diurn-studio-v2.png");
+    --mot: url("/img/logo-diurn-studio-v3.webp");
     width: calc(var(--u) * 1175);
     aspect-ratio: 1175 / 459;
   }
