@@ -5,6 +5,39 @@ import { resolve } from "path";
 const SITE = "https://www.diurnstudio.fr";
 const SOURCE_DIR = "content/blog";
 
+function imageSize(src) {
+  try {
+    const b = readFileSync(resolve("public", src.replace(/^\//, "")));
+    if (b.toString("ascii", 1, 4) === "PNG") return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    if (b.toString("ascii", 0, 4) === "RIFF") {
+      const kind = b.toString("ascii", 12, 16);
+      if (kind === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+      if (kind === "VP8L") {
+        const n = b.readUInt32LE(21);
+        return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)];
+      }
+      if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    }
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i < b.length) {
+        const marker = b[i + 1];
+        const len = b.readUInt16BE(i + 2);
+        if (marker >= 0xc0 && marker <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+        i += 2 + len;
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+const sizeAttrs = (src) => {
+  const s = imageSize(src);
+  return s ? ` width="${s[0]}" height="${s[1]}"` : "";
+};
+
 const esc = (t) =>
   String(t ?? "")
     .replace(/&/g, "&amp;")
@@ -159,7 +192,7 @@ function linkCards(items) {
     .map(
       (c) => `                <li>
                   <a class="article-card" href="${c.href}">
-${c.img ? `                    <span class="article-card__media"><img src="${c.img}" alt="${c.alt}" loading="lazy" /></span>\n` : ""}                    <span class="article-card__kicker">${c.kicker}</span>
+${c.img ? `                    <span class="article-card__media"><img src="${c.img}" alt="${c.alt}"${sizeAttrs(c.img)} loading="lazy" /></span>\n` : ""}                    <span class="article-card__kicker">${c.kicker}</span>
                     <h3 class="article-card__title">${c.title}</h3>
                     <p class="article-card__desc">${c.desc}</p>
                     <p class="article-card__more">Lire</p>
@@ -185,7 +218,7 @@ export function renderArticle(a) {
     ...(image ? { image } : {}),
   };
   const cover = a.image
-    ? `            <figure class="article-cover"><img src="${esc(a.image)}" alt="${esc(a.imageAlt)}" loading="eager" /></figure>\n`
+    ? `            <figure class="article-cover"><img src="${esc(a.image)}" alt="${esc(a.imageAlt)}"${sizeAttrs(a.image)} loading="eager" /></figure>\n`
     : "";
   return (
     head({ title: a.seoTitle || `${a.title} | Diurn Studio`, description: a.description, canonical, type: "article", image, imageAlt: a.imageAlt, jsonLd }) +
@@ -238,7 +271,7 @@ export function renderIndex(articles) {
     .map(
       (a) => `                <li>
                   <a class="article-card" href="/blog/${a.slug}">
-${a.image ? `                    <span class="article-card__media"><img src="${esc(a.image)}" alt="${esc(a.imageAlt)}" loading="lazy" /></span>\n` : ""}                    <span class="article-card__kicker">${esc(a.category)}</span>
+${a.image ? `                    <span class="article-card__media"><img src="${esc(a.image)}" alt="${esc(a.imageAlt)}"${sizeAttrs(a.image)} loading="lazy" /></span>\n` : ""}                    <span class="article-card__kicker">${esc(a.category)}</span>
                     <h3 class="article-card__title">${esc(a.title)}</h3>
                     <p class="article-card__desc">${esc(a.description)}</p>
                     <p class="article-card__more">Lire l'article</p>
