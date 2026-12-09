@@ -1,11 +1,3 @@
-// ============================================================
-//  NAVBAR — le même bandeau blanc sur toutes les pages
-// ============================================================
-// Projets et À propos à gauche, le gypaète bleu au centre, Contact à
-// droite, dans la police à chasse fixe des coins de la feuille.
-// Sur l'accueil, le bandeau attend en haut, hors de l'écran, que le
-// gypaète de la feuille sorte de l'écran (html.oiseau-parti, posée par
-// modules/oiseau.js). Ailleurs, il est là dès l'arrivée sur la page.
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -17,14 +9,9 @@ $nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   left: 0;
   right: 0;
   z-index: 40;
-  // trois colonnes : les deux côtés de même largeur, l'oiseau pile au
-  // centre. La colonne du milieu a une largeur fixe (celle de l'oiseau) :
-  // Safari sur iPhone calculait mal une colonne « auto » et posait
-  // l'oiseau sur « Projets ».
   --logo-h: calc(var(--nav-h) - 22px);
   --logo-w: calc(var(--logo-h) * 773 / 811);
 
-  // sur mobile, un oiseau plus petit laisse de l'air entre les liens
   @include until($bp-md) {
     --logo-h: calc(var(--nav-h) - 34px);
   }
@@ -49,8 +36,6 @@ $nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// Accueil : caché tant que la feuille et son gypaète sont à l'écran.
-// Hors de l'écran, il est aussi masqué (visibility) : Tab ne s'y arrête pas.
 .page-accueil .nav__top {
   translate: 0 -100%;
   visibility: hidden;
@@ -81,11 +66,10 @@ $nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   grid-column: 3;
 }
 
-// --- Liens : petites capitales à chasse fixe, soulignées ----
 .nav__link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px; // zone de clic tactile
+  min-height: 44px;
   font-family: $nav-mono;
   font-size: 12px;
   letter-spacing: 0.06em;
@@ -94,7 +78,6 @@ $nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   white-space: nowrap;
   text-decoration: none;
 
-  // le trait sous le mot, comme sur la feuille de l'accueil
   background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 100% 1px no-repeat;
   background-color: transparent;
   opacity: 0.85;
@@ -121,9 +104,6 @@ $nav-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// ============================================================
-//  Le gypaète, au centre du bandeau
-// ============================================================
 .site-logo {
   display: block;
   grid-column: 2;

@@ -1,17 +1,8 @@
-// ============================================================
-//  Modal projets — ouverture/fermeture accessible
-// ============================================================
-// La fiche d'un projet est GÉNÉRÉE à partir des données (projects.data.js) :
-// ajouter un projet là-bas suffit, pas besoin de toucher au HTML.
-// Le seul contenu encore en <template> est « Mentions légales » (#detail-legal).
 
 import { track } from "./analytics.js";
 import { projects } from "../projects/projects.data.js";
 import { renderTech } from "../projects/tech-icons.js";
 
-// Construit le HTML d'une fiche projet à partir de son objet `detail`.
-// Mise en page « verre » : le texte à gauche (en-tête, fiche technique,
-// rubriques), les images et la démo à droite.
 function renderFiche(proj) {
   const d = proj.detail;
   const num = String(projects.indexOf(proj) + 1).padStart(2, "0");
@@ -19,7 +10,6 @@ function renderFiche(proj) {
   const title = d.title || proj.title || "";
   const tags = (d.stack || []).map((t) => `<li>${t}</li>`).join("");
   const techs = (d.tech || []).map(renderTech).join("");
-  // Fiche structurée (Contexte, Objectifs…) si `sections`, sinon paragraphes libres.
   const body = d.sections
     ? d.sections
         .map(
@@ -41,13 +31,11 @@ function renderFiche(proj) {
     ? g.images
         .map(
           (im) =>
-            // --r : proportions de l'image, pour répartir la galerie en rangées
             `<img src="${im.src}" alt="${im.alt}" loading="lazy" width="${im.width}" height="${im.height}" style="--r: ${(im.width / im.height).toFixed(3)}" />`
         )
         .join("")
     : "";
 
-  // Fiche technique, façon « spec sheet » : une ligne par information.
   const tools = techs
     ? `<ul class="project__techs" aria-label="Technologies utilisées">${techs}</ul>`
     : tags
@@ -59,8 +47,6 @@ function renderFiche(proj) {
       ${tools ? `<div class="project__spec-row"><dt>Outils</dt><dd>${tools}</dd></div>` : ""}
     </dl>`;
 
-  // Démo jouable (iframe) + QR code, pour les projets qui l'exposent (ex. Murmure).
-  // L'iframe n'est créée qu'à l'ouverture de la modale (pas au chargement de la page).
   const demo = d.demo
     ? `<div class="project__demo">
          <div class="project__phone">
@@ -103,10 +89,6 @@ function renderFiche(proj) {
     </article>`;
 }
 
-// Galerie en rangées équilibrées : les images sont réparties pour que
-// chaque rangée occupe toute la largeur à une hauteur proche de la cible,
-// sans dernière rangée à moitié vide. Dans une rangée, chaque image prend
-// une largeur proportionnelle à ses proportions (même hauteur pour toutes).
 function layoutGallery(gallery) {
   const width = gallery.clientWidth;
   if (!width || gallery._width === width) return;
@@ -116,9 +98,8 @@ function layoutGallery(gallery) {
   const gap = parseFloat(getComputedStyle(gallery).rowGap) || 0;
   const small = width < 560;
   const target = small ? 170 : Math.min(380, Math.max(240, innerHeight * 0.42));
-  const perRow = small ? 2 : 3; // images assez grandes pour être lues
+  const perRow = small ? 2 : 3;
 
-  // best[i] : meilleure répartition des images à partir de i
   const n = ratios.length;
   const best = new Array(n + 1).fill(null);
   best[n] = { cost: 0, next: n };
@@ -128,7 +109,6 @@ function layoutGallery(gallery) {
       sum += ratios[j];
       const h = (width - gap * (j - i)) / sum;
       const d = (h - target) / target;
-      // rangée trop haute (image seule en portrait) fortement pénalisée
       const cost = d * d * (h > target * 1.7 ? 6 : 1) + best[j + 1].cost;
       if (!best[i] || cost < best[i].cost) best[i] = { cost, next: j + 1 };
       if (j - i + 1 >= perRow) break;
@@ -156,7 +136,6 @@ function initModal() {
 
   const isOpen = () => modal.classList.contains("is-open");
 
-  // nouvelle répartition quand la largeur de la fenêtre change
   const galleryObserver =
     "ResizeObserver" in window
       ? new ResizeObserver((entries) => entries.forEach((e) => layoutGallery(e.target)))
@@ -170,24 +149,18 @@ function initModal() {
 
     body.innerHTML = "";
     if (tpl) {
-      // Contenu encore en <template> (ex. mentions légales)
       body.appendChild(tpl.content.cloneNode(true));
     } else {
-      // Fiche projet générée depuis les données
       body.innerHTML = renderFiche(proj);
     }
     body.scrollTop = 0;
 
-    // Nomme la fenêtre avec le titre du projet (accessibilité) ; l'attribut
-    // reste valide au chargement (aria-label statique dans le HTML).
     const titleEl = body.querySelector(".project__title, #modal-title");
     dialog.setAttribute(
       "aria-label",
       titleEl ? titleEl.textContent.trim() : "Détail du projet"
     );
 
-    // Fiche projet : habillage « verre » et page en noir et blanc derrière.
-    // Les autres contenus (mentions légales) gardent le panneau clair.
     modal.classList.toggle("modal--project", !tpl);
 
     lastFocused = document.activeElement;
@@ -201,7 +174,6 @@ function initModal() {
       galleryObserver.observe(gallery);
     }
 
-    // focus sur le bouton de fermeture
     closeBtn.focus();
     document.addEventListener("keydown", onKeydown);
   }
@@ -209,7 +181,6 @@ function initModal() {
   function close() {
     if (!isOpen()) return;
 
-    // Nettoie le deep-link (#projet-…) pour ne pas rouvrir au rechargement.
     if (/^#projet-/i.test(location.hash)) {
       history.replaceState(null, "", location.pathname + location.search);
     }
@@ -219,7 +190,6 @@ function initModal() {
     document.body.classList.remove("no-scroll");
     document.removeEventListener("keydown", onKeydown);
 
-    // on vide après la transition pour éviter un flash
     window.setTimeout(() => {
       if (!isOpen()) body.innerHTML = "";
     }, 300);
@@ -237,7 +207,6 @@ function initModal() {
     if (e.key === "Tab") trapFocus(e);
   }
 
-  // piège à focus basique à l'intérieur du dialog
   function trapFocus(e) {
     const focusables = dialog.querySelectorAll(
       'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
@@ -255,25 +224,18 @@ function initModal() {
     }
   }
 
-  // Ouverture depuis les cartes : délégation d'événement au niveau du
-  // document, afin que les cartes rendues dynamiquement (grille React
-  // filtrable) déclenchent le modal au même titre que le HTML statique.
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-project]");
     if (trigger) open(trigger.getAttribute("data-project"));
   });
 
-  // fermeture (croix + overlay)
   modal.querySelectorAll("[data-close]").forEach((el) => {
     el.addEventListener("click", close);
   });
 
-  // Deep-link : ouverture directe d'un projet via l'URL (#projet-<id>),
-  // utilisé par les cartes « réalisations » des pages landing.
   function openFromHash() {
     const m = location.hash.match(/^#projet-([a-z0-9-]+)$/i);
     if (!m) return;
-    // Projet qui a sa page d'étude de cas : on y va directement
     const proj = projects.find((p) => p.id === m[1]);
     if (proj && proj.cardHref) return location.replace(proj.cardHref);
     open(m[1]);

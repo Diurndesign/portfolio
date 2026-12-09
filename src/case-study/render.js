@@ -1,10 +1,3 @@
-// ============================================================
-//  Études de cas — gabarit de page (génère le HTML statique)
-// ============================================================
-// renderCaseStudy(entry, allEntries) renvoie le document HTML complet d'une
-// page /realisations/<slug>. Le contenu est inliné (indexable), et les
-// fragments partagés sont inclus via <!--#include partials/...--> (résolus
-// par le plugin html-partials de Vite, en dev comme au build).
 
 import { projects } from "../projects/projects.data.js";
 
@@ -35,8 +28,6 @@ ${live}
       </div>`;
 }
 
-// Texte brut d'une question ou d'une réponse (sans balises, espaces normaux),
-// pour que le JSON-LD reprenne exactement le texte affiché.
 const plainText = (t) =>
   t
     .replace(/<[^>]+>/g, "")
@@ -44,7 +35,6 @@ const plainText = (t) =>
     .replace(/\s+/g, " ")
     .trim();
 
-// JSON-LD FAQPage généré depuis la section « faq » de l'étude, s'il y en a une.
 function renderFaqJsonLd(entry) {
   const faq = (entry.sections || []).find((s) => s.type === "faq");
   if (!faq) return "";
@@ -58,14 +48,11 @@ function renderFaqJsonLd(entry) {
     })),
   };
   return `
-    <!-- Données structurées : questions fréquentes (FAQPage) -->
     <script type="application/ld+json">
 ${JSON.stringify(data, null, 2)}
     </script>`;
 }
 
-// Images et vidéos d'une mosaïque. full: true = toute la largeur ; une vidéo
-// joue en boucle, sans le son, avec un bouton pour la mettre en pause.
 function renderFigures(images) {
   return images
     .map((im) => {
@@ -84,7 +71,6 @@ function renderFigures(images) {
     .join("\n");
 }
 
-// Palette : de vraies couleurs (pas une image), avec leur code et leur rôle.
 function renderPalette(colors) {
   const items = colors
     .map(
@@ -172,13 +158,6 @@ ${items}
         </section>`;
   }
 
-
-  // --- Mise en page éditoriale (layout: "editorial") ----------------------
-  // Inspirée des études de cas des agences de branding : un panneau
-  // d'informations collant à gauche et une mosaïque d'images à droite, puis
-  // des chapitres numérotés, chacun avec une phrase forte et ses planches.
-
-  // Panneau « Informations / Ce que j'ai fait / En chiffres » + mosaïque.
   if (section.type === "brief") {
     const panels = section.panels
       .map((pa, i) => {
@@ -220,8 +199,6 @@ ${renderFigures(section.images)}
         </section>`;
   }
 
-  // Chapitre numéroté : numéro + titre court, une phrase forte, le texte,
-  // puis ses planches (images, vidéo, palette).
   if (section.type === "chapter") {
     const body = (section.paragraphs || []).map((t) => `              ${p(t)}`).join("\n");
     const palette = section.palette ? renderPalette(section.palette) : "";
@@ -241,7 +218,6 @@ ${body}
         </section>`;
   }
 
-  // Bande de chiffres (uniquement des faits vérifiables).
   if (section.type === "stats") {
     const items = section.items
       .map((it) => `            <div class="cs-stats__item"><dt>${it.value}</dt><dd>${it.label}</dd></div>`)
@@ -253,9 +229,6 @@ ${items}
         </section>`;
   }
 
-  // « Le système » : la planche de l'identité (logo, couleurs, typographies,
-  // déclinaisons). Images en pleine largeur par défaut (full: false pour
-  // une demi-largeur), légende facultative sous chaque image.
   if (section.type === "system") {
     const intro = section.intro ? `          ${p(section.intro)}\n` : "";
     const figs = section.images
@@ -279,15 +252,6 @@ ${figs}
   return "";
 }
 
-// ------------------------------------------------------------
-//  Trame commune des études de cas
-// ------------------------------------------------------------
-// Chaque étude suit la même trame : L'enjeu → Ce que j'ai fait → Le système
-// (planche) → Le résultat → Témoignage. Une partie sans contenu n'est PAS
-// affichée (aucun bloc vide en ligne) : le gabarit laisse à sa place un
-// commentaire HTML « À COMPLÉTER », invisible pour le visiteur, qui dit quoi
-// ajouter dans src/data/caseStudies.js. Rien n'est inventé ici : le contenu
-// vient uniquement des données.
 const PARTS = {
   enjeu: {
     heading: "L'enjeu",
@@ -307,8 +271,6 @@ const PARTS = {
   },
 };
 
-// Partie de la trame couverte par une section : champ « part » explicite,
-// sinon déduit du type ou du titre (« Le point de départ » = l'enjeu).
 function partOf(section) {
   if (section.part) return section.part;
   if (section.type === "system") return "systeme";
@@ -324,7 +286,6 @@ function partOf(section) {
   return null;
 }
 
-// Une section n'est affichée que si elle a du contenu.
 const filled = (t) => typeof t === "string" && t.trim() !== "";
 function hasContent(section) {
   switch (section.type) {
@@ -351,21 +312,9 @@ function hasContent(section) {
 
 const todoComment = (key) => `        <!-- À COMPLÉTER : ${PARTS[key].todo} -->`;
 
-// Sections de l'étude dans l'ordre des données, plus un commentaire
-// « À COMPLÉTER » pour chaque partie de la trame absente : l'enjeu en tête,
-// le système après « Ce que j'ai fait », le résultat et le témoignage à la fin.
-// ------------------------------------------------------------
-//  Récit défilant (mise en page éditoriale)
-// ------------------------------------------------------------
-// Les chapitres qui se suivent forment un récit : le texte reste à gauche,
-// les images défilent à droite, et le texte change avec elles. Chaque
-// « cadre » réunit un ou plusieurs chapitres et leurs images. Un chapitre
-// sans image prend une image du panneau d'informations (dans l'ordre) ;
-// s'il n'en reste plus, il rejoint le cadre précédent (ou le suivant).
-// Un récit sans aucune image garde la mise en page classique.
 function buildFrames(chapters, pool) {
   const frames = [];
-  let pending = []; // chapitres sans image, en attente d'un cadre
+  let pending = [];
   for (const ch of chapters) {
     let images = ch.images && ch.images.length ? ch.images : null;
     if (!images && pool.length) images = [pool.shift()];
@@ -428,9 +377,6 @@ function renderSections(entry) {
 
   if (!present.has("enjeu")) out.push(todoComment("enjeu"));
 
-  // Mise en page éditoriale : les images du panneau d'informations servent
-  // aux chapitres qui n'en ont pas, et les chapitres qui se suivent
-  // deviennent un récit défilant.
   let pool = [];
   let plan = null;
   let briefImages = null;
@@ -446,7 +392,6 @@ function renderSections(entry) {
     if (run.length) runs.push(run);
     plan = new Map();
     for (const r of runs) plan.set(r[0], buildFrames(r, pool));
-    // Ce qui reste du panneau d'informations y reste affiché
     briefImages = pool;
   }
 
@@ -473,8 +418,6 @@ function renderSections(entry) {
   return out.join("\n\n");
 }
 
-// « Pour aller plus loin » : le service qui correspond au projet et un guide,
-// pour qu'une étude de cas mène toujours à l'étape suivante.
 function renderRelated(entry) {
   if (!entry.related || !entry.related.length) return "";
   const items = entry.related
@@ -491,8 +434,6 @@ ${items}
 `;
 }
 
-// « Autres projets » : la même grille que sur l'accueil (image, nom, ligne
-// racontée), avec tous les projets clients sauf celui de la page.
 const nbsp = (t) => String(t || "").replace(/ ([:;?!])/g, "&nbsp;$1");
 
 function renderOthers(entry) {
@@ -526,34 +467,16 @@ ${cards}
         </section>`;
 }
 
-// ------------------------------------------------------------
-//  Mise en page en colonne (toutes les études de cas)
-// ------------------------------------------------------------
-// Comme les études de cas des studios de branding : à gauche, une colonne
-// fixe avec le titre, quelques lignes, les informations du projet et des
-// sections qui s'ouvrent (le détail reste lisible pour qui le cherche, et
-// pour Google) ; à droite, les images en grand, qui défilent. Ouvrir une
-// section amène ses images à l'écran (modules/case-colonne.js). Un clic
-// sur une image l'ouvre en grand.
 const isPortrait = (im) => im.height > im.width * 1.05;
 
-// Une image n'est jamais agrandie au-delà de sa taille réelle.
-// display : largeur d'affichage plus petite, pour une image qui doit rester
-// nette sur les écrans haute densité (Retina).
 const natural = (im) => (im.width ? ` style="--w:${im.display || im.width}px"` : "");
 
-// La colonne finit toujours sur deux images côte à côte, à la même
-// hauteur et sans recadrage : chaque image prend une largeur
-// proportionnelle à son format.
 function colPair(images) {
   return `              <div class="cs-col__pair">
 ${images
   .map((im) => {
     const style = ` style="flex:${(im.width / im.height).toFixed(4)} 1 0"`;
-    // carte3d : une image fixe (le poster) que modules/carte-3d.js remplace
-    // par la carte en 3D ; un clic l'ouvre en grand (sans data-zoom)
     if (im.carte3d) {
-      // les informations de la vue en grand (modules/carte-3d.js)
       const i = im.carte3dInfos || {};
       const infos = `<template class="carte-3d__infos">
                     <p class="carte-3d-grand__haut"><span>${i.kicker || ""}</span><span>${i.matiere || ""}</span></p>
@@ -573,7 +496,6 @@ ${images
               </div>`;
 }
 
-// Une rangée : les images (ou films) côte à côte, à la même hauteur.
 function colRow(images) {
   return `              <div class="cs-col__pair cs-col__pair--rang">
 ${images
@@ -593,7 +515,6 @@ ${images
 }
 
 function colFigures(images) {
-  // Les portraits vont par deux ; un portrait seul garde toute la ligne
   const halves = images.map((im) => !im.full && (isPortrait(im) || im.half));
   if (halves.filter(Boolean).length % 2) halves[halves.lastIndexOf(true)] = false;
   return images
@@ -633,15 +554,13 @@ ${pa.figures.map((f) => `                  <div><dt>${f.value}</dt><dd>${f.label
 }
 
 function renderColumn(entry) {
-  const items = []; // sections qui s'ouvrent, à gauche
-  const groups = []; // groupes d'images, à droite
+  const items = [];
+  const groups = [];
   let first = true;
   let n = 0;
   const groupId = () => `images-${++n}`;
 
-  // L'image principale ouvre la colonne d'images
   const h = entry.hero;
-  // hero.row : plusieurs films côte à côte ouvrent la colonne
   const heroFig = h.row
     ? colRow(h.row)
     : h.video
@@ -654,7 +573,6 @@ function renderColumn(entry) {
               </figure>`;
   groups.push({ id: "images-hero", html: heroFig });
 
-  // Les deux dernières images (hors film) forment la paire finale
   const copy = () => (entry.sections || []).filter(hasContent).map((s) => ({ ...s, images: s.images ? [...s.images] : s.images }));
   let sections = copy();
   const fin = [];
@@ -669,7 +587,6 @@ function renderColumn(entry) {
     }
   }
   if (fin.length < 2) {
-    // pas assez d'images : on les rend à leur section
     sections = copy();
     fin.length = 0;
     finFrom.clear();
@@ -766,7 +683,6 @@ ${groups.map((g) => `            <div class="cs-col__group" id="${g.id}">\n${g.h
         </div>`;
 }
 
-// Image principale ; en mise en page éditoriale, elle peut être un film.
 function renderHero(entry) {
   const h = entry.hero;
   if (h.video) {
@@ -793,7 +709,6 @@ export function renderCaseStudy(entry, allEntries) {
     ],
   };
 
-  // Le projet lui-même, pour les moteurs de recherche et de réponse
   const workJsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -815,15 +730,12 @@ export function renderCaseStudy(entry, allEntries) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Analytics (G-FGQXLJR38H) est chargé après consentement, voir /src/modules/consent.js -->
 
     <meta name="description" content="${seo.description}" />
     <title>${seo.title}</title>
 
-    <!-- Favicon (carré bleu de marque) -->
     <!--#include partials/head-icons.html-->
 
-    <!-- Open Graph (aperçu de partage) -->
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Diurn Studio" />
     <meta property="og:locale" content="fr_FR" />
@@ -836,7 +748,6 @@ export function renderCaseStudy(entry, allEntries) {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${entry.hero.alt}" />
 
-    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${seo.title}" />
     <meta name="twitter:description" content="${seo.description}" />
@@ -844,23 +755,18 @@ export function renderCaseStudy(entry, allEntries) {
 
     <link rel="canonical" href="${seo.canonical}" />
 
-    <!-- Données structurées : fil d'Ariane -->
     <script type="application/ld+json">
 ${JSON.stringify(breadcrumbJsonLd, null, 2)}
     </script>
 
-    <!-- Données structurées : le projet -->
     <script type="application/ld+json">
 ${JSON.stringify(workJsonLd, null, 2)}
     </script>
 ${renderFaqJsonLd(entry)}
   </head>
   <body>
-    <!-- ===================== NAVBAR ===================== -->
     <!--#include partials/nav.html-->
 
-    <!-- ===================== ÉTUDE DE CAS ===================== -->
-    <!-- data-nav-light : page claire, donc la nav passe en encre (comme la section Projets) -->
     <main class="landing case-study-page${editorial ? " case-study-page--colonne" : ""}" id="main" data-nav-light>
       <article class="landing__article case-study${editorial ? " case-study--colonne" : ""}">
 ${editorial ? "" : "        <!--#crumbs-->\n"}
@@ -896,10 +802,8 @@ ${renderOthers(entry)}
       </article>
     </main>
 
-    <!-- ===================== FOOTER ===================== -->
     <!--#include partials/footer.html-->
 
-    <!-- ===================== OVERLAYS (cookies, mentions légales, modal) ===================== -->
     <!--#include partials/overlays.html-->
 
     <script type="module" src="/src/main.js"></script>
@@ -908,9 +812,6 @@ ${renderOthers(entry)}
 `;
 }
 
-// ------------------------------------------------------------
-//  Page index /realisations : liste de toutes les études de cas
-// ------------------------------------------------------------
 export function renderCaseStudyIndex(allEntries) {
   const title = "Réalisations : sites, logos et identités | Diurn Studio";
   const description =
@@ -960,15 +861,12 @@ export function renderCaseStudyIndex(allEntries) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Analytics (G-FGQXLJR38H) est chargé après consentement, voir /src/modules/consent.js -->
 
     <meta name="description" content="${description}" />
     <title>${title}</title>
 
-    <!-- Favicon (carré bleu de marque) -->
     <!--#include partials/head-icons.html-->
 
-    <!-- Open Graph (aperçu de partage) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Diurn Studio" />
     <meta property="og:locale" content="fr_FR" />
@@ -981,7 +879,6 @@ export function renderCaseStudyIndex(allEntries) {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Réalisations de Diurn Studio" />
 
-    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
@@ -989,21 +886,17 @@ export function renderCaseStudyIndex(allEntries) {
 
     <link rel="canonical" href="${INDEX_URL}" />
 
-    <!-- Données structurées : fil d'Ariane -->
     <script type="application/ld+json">
 ${JSON.stringify(breadcrumbJsonLd, null, 2)}
     </script>
 
-    <!-- Données structurées : liste des études de cas -->
     <script type="application/ld+json">
 ${JSON.stringify(itemListJsonLd, null, 2)}
     </script>
   </head>
   <body>
-    <!-- ===================== NAVBAR ===================== -->
     <!--#include partials/nav.html-->
 
-    <!-- ===================== RÉALISATIONS (index des études de cas) ===================== -->
     <main class="landing case-study-page" id="main" data-nav-light>
       <article class="landing__article case-study">
         <!--#crumbs-->
@@ -1039,10 +932,8 @@ ${list}
       </article>
     </main>
 
-    <!-- ===================== FOOTER ===================== -->
     <!--#include partials/footer.html-->
 
-    <!-- ===================== OVERLAYS (cookies, mentions légales, modal) ===================== -->
     <!--#include partials/overlays.html-->
 
     <script type="module" src="/src/main.js"></script>

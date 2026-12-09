@@ -1,10 +1,6 @@
-// ============================================================
-//  SECTION À PROPOS
-// ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
-// Photo « À propos » : état compétences visibles (survol ou toucher)
 @mixin photo-revealed {
   img {
     filter: blur(7px) brightness(0.5);
@@ -21,7 +17,6 @@
 }
 
 .section--about {
-  // annule le centrage flex hérité de .section
   display: block;
   padding-top: clamp(3.5rem, 8vh, 6rem);
   padding-bottom: clamp(5rem, 12vh, 9rem);
@@ -36,7 +31,6 @@
   max-width: $content-max;
   margin: 0 auto;
 
-  // --- Manifeste : ce que je crois, avant le portrait ------
   &__manifesto {
     display: grid;
     grid-template-columns: var(--about-cols);
@@ -77,11 +71,6 @@
     }
   }
 
-  // --- Haut : titre en escalier, photo ---------------------
-  // Mise en page éditoriale : un grand titre dont les dernières lignes
-  // se décalent, la photo en vis-à-vis à droite. Les colonnes sont
-  // partagées avec le filet et les textes en dessous, pour que tout
-  // s'aligne sur la même grille.
   --about-cols: minmax(6.5rem, 1fr) 5fr minmax(20rem, 2.6fr);
   --about-gap: clamp(1.5rem, 3vw, 3rem);
 
@@ -97,8 +86,6 @@
     }
   }
 
-  // Taille du titre en variable : la légende se cale sur ses lignes
-  // Le titre reste dans la 2e colonne : aligné sur le filet et les textes
   &__intro {
     --hl: clamp(2.6rem, 5.4vw, 4.6rem);
     --shift: 3.1;
@@ -110,7 +97,6 @@
     }
   }
 
-  // Même police que les autres titres de section (serif du site)
   &__headline {
     display: flex;
     flex-direction: column;
@@ -126,7 +112,6 @@
     padding-left: calc(var(--hl) * var(--shift));
   }
 
-  // Légende logée dans le creux laissé par les lignes décalées
   &__caption {
     position: absolute;
     left: 0;
@@ -136,7 +121,6 @@
     line-height: 1.35;
     color: $color-text-muted;
 
-    // Mobile : colonne trop étroite, la légende passe sous le titre
     @include until($bp-md) {
       position: static;
       width: auto;
@@ -145,14 +129,6 @@
     }
   }
 
-  // --- Photo : révèle les compétences au survol -------------
-  // Idée : la photo (noir & blanc) se floute au survol / focus / tap et
-  // laisse apparaître les compétences. Micro-interaction signant le profil
-  // designer + développeur. Le contenu reste dans le DOM (SEO + lecteurs
-  // d'écran) ; seule sa visibilité est animée.
-  // Photo et voile superposés dans une même cellule de grille : si le
-  // texte des compétences est plus haut que la photo (petits écrans), la
-  // photo s'allonge au lieu de laisser le texte déborder.
   &__photo {
     position: relative;
     display: grid;
@@ -173,8 +149,6 @@
       transition: filter 0.55s $ease, transform 0.6s $ease;
     }
 
-    // Vrai bouton (clavier, clic) posé sur toute la photo : il pilote
-    // l'affichage des compétences. Invisible ; son libellé est en sr-only.
     &-toggle {
       position: absolute;
       inset: 0;
@@ -192,7 +166,6 @@
       }
     }
 
-    // Indice discret qui invite à survoler (disparaît une fois révélé)
     &-cue {
       pointer-events: none;
       position: absolute;
@@ -211,10 +184,8 @@
       transition: opacity 0.35s $ease;
     }
 
-    // Voile des compétences, révélé au survol
     &-reveal {
       grid-area: 1 / 1;
-      // au-dessus de la photo, même zoomée (le zoom crée un empilement)
       position: relative;
       z-index: 1;
       display: flex;
@@ -233,7 +204,6 @@
       transition: opacity 0.45s $ease;
     }
 
-    // Deux sections empilées dans le voile : Compétences puis Formation.
     &-block {
       display: flex;
       flex-direction: column;
@@ -275,7 +245,6 @@
       }
     }
 
-    // Voile posé sur la photo : contenu resserré pour qu'il tienne dedans
     &-reveal {
       gap: 1rem;
       padding: 1.25rem;
@@ -296,8 +265,6 @@
       line-height: 1.45;
     }
 
-    // Les compétences se révèlent au clic / toucher / Entrée sur le bouton
-    // (toggle JS), et au survol sur les appareils à souris.
     &.is-revealed {
       @include photo-revealed;
     }
@@ -311,7 +278,6 @@
     }
   }
 
-  // Indice : « Survolez » à la souris, « Touchez » sur écran tactile
   &__cue-touch {
     display: none;
   }
@@ -326,7 +292,6 @@
     }
   }
 
-  // Accessibilité : pas de zoom si l'utilisateur refuse les animations
   @media (prefers-reduced-motion: reduce) {
     &__photo img {
       transition: filter 0.2s linear;
@@ -334,7 +299,6 @@
     }
   }
 
-  // --- Filet « À propos » sur toute la largeur restante ------
   &__rule {
     display: grid;
     grid-template-columns: var(--about-cols);
@@ -365,7 +329,6 @@
     }
   }
 
-  // --- Textes en colonnes étroites + actions sous la photo ---
   &__bottom {
     display: grid;
     grid-template-columns: var(--about-cols);
@@ -379,7 +342,6 @@
     }
   }
 
-  // Texte : un seul paragraphe, le récit du studio
   &__cols {
     grid-column: 2;
 
@@ -406,7 +368,6 @@
       font-weight: 600;
     }
 
-    // La promesse, mise en avant entre la définition et le parcours
     &-key {
       color: $color-white !important;
       font-weight: 600;
@@ -433,8 +394,6 @@
     color: $color-white;
   }
 
-  // Boutons en rectangles plats, comme le reste du site (carte du
-  // hero, formulaire de contact)
   &__cta {
     align-self: flex-start;
     display: inline-flex;
@@ -460,7 +419,6 @@
       outline-offset: 4px;
     }
 
-    // Variante secondaire (audit gratuit) : contour fin, se remplit au survol
     &--ghost {
       background: transparent;
       color: $color-white;
@@ -486,7 +444,6 @@
     }
   }
 
-  // Lien contextuel vers la landing SEO (maillage interne)
   &__more {
     display: inline-block;
     font-size: 0.9rem;

@@ -1,15 +1,9 @@
-// ============================================================
-//  HERO
-// ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .hero {
   position: relative;
   min-height: 100vh;
-  // padding-bottom à 0 : le dégradé .hero__fade doit toucher directement
-  // la section Projets, sans bande bleue résiduelle en dessous.
-  // en haut : la hauteur de l'en-tête fixe (logo + menu, --nav-h)
   padding: var(--nav-h) $sidebar-width 0;
   display: flex;
   flex-direction: column;
@@ -30,23 +24,12 @@
     padding-top: 3.5rem;
   }
 
-  // --- Dégradé de transition vers la section Projets -------
-  // Bande pleine largeur, poussée en bas du hero par le flex:1 de
-  // .hero__inner : elle reste donc toujours SOUS le contenu (aucun
-  // souci de contraste avec les CTA). Le bleu s'évapore vers le crème
-  // exact de .section--projets pour un raccord invisible.
   &__fade {
-    // Pleine largeur robuste : calc(50% - 50vw) tient compte du padding
-    // horizontal de la section (le translateX laissait un liseré au bord).
     width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-top: clamp(1.5rem, 5vh, 3.5rem);
     height: clamp(240px, 38vh, 480px);
     pointer-events: none;
-    // Rampe d'opacité « adoucie » (démarrage très lent) : le crème se
-    // pose sur le bleu sans début perceptible. Un simple dégradé à 2
-    // arrêts a une pente constante et laisse voir où il commence ;
-    // ces arrêts échelonnés dissolvent la limite haute comme basse.
     background: linear-gradient(
       to bottom,
       rgba(var(--c-cream), 0) 0%,
@@ -67,13 +50,10 @@
     }
   }
 
-  // --- Label du haut ---------------------------------------
   &__eyebrow {
     text-align: center;
     font-size: 0.72rem;
     font-weight: 600;
-    // Espacement réduit : l'eyebrow porte désormais le H1 (une phrase),
-    // 0.22em étirait trop un texte long. Reste un kicker discret.
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: $color-text-muted;
@@ -95,7 +75,6 @@
     color: $color-text-soft;
   }
 
-  // --- Contenu : texte + portrait --------------------------
   &__content {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -110,7 +89,6 @@
     }
   }
 
-  // --- Titre géant -----------------------------------------
   &__title {
     font-family: $font-display;
     font-weight: 200;
@@ -149,7 +127,6 @@
     }
   }
 
-  // --- Boutons d'action (CTA) ------------------------------
   &__actions {
     display: flex;
     flex-wrap: wrap;
@@ -178,8 +155,6 @@
     transition: transform $transition, box-shadow $transition,
       background $transition, color $transition;
 
-    // Halo pulsant (derrière le bouton) pour capter l'attention.
-    // Sur un pseudo-élément : n'entre pas en conflit avec l'ombre du survol.
     &::after {
       content: "";
       position: absolute;
@@ -210,13 +185,11 @@
       outline-offset: 4px;
     }
 
-    // Variante secondaire : contour discret sur fond sombre
     &--ghost {
       background: transparent;
       color: $color-white;
       border: 1px solid rgba(var(--c-fg), 0.35);
 
-      // halo plus discret que le CTA principal (hiérarchie préservée)
       &::after {
         opacity: 0.5;
       }
@@ -230,7 +203,6 @@
     }
   }
 
-  // --- Portrait encadré ------------------------------------
   &__portrait {
     flex-shrink: 0;
     width: clamp(220px, 22vw, 300px);
@@ -261,7 +233,6 @@
       transition: transform 0.55s $ease, filter 0.55s $ease;
     }
 
-    // survol : la photo se dévoile (couleur + léger zoom)
     &-link:hover img,
     &-link:focus-visible img {
       transform: scale(1.05);
@@ -271,8 +242,6 @@
 
 }
 
-// Halo lumineux qui pulse doucement sous le CTA principal : attire l'œil
-// vers la zone d'action une fois l'animation d'entrée terminée.
 @keyframes cta-glow {
   0%,
   100% {
@@ -283,9 +252,6 @@
   }
 }
 
-// Révélage en fondu + montée de bas en haut, au chargement du hero.
-// Uniquement opacity + transform : animation compositée (GPU), fluide,
-// sans repaint coûteux (le filter: blur, non composité, a été retiré).
 @keyframes hero-reveal {
   from {
     opacity: 0;
@@ -297,7 +263,6 @@
   }
 }
 
-// Accessibilité : pas d'animation si l'utilisateur la refuse
 @media (prefers-reduced-motion: reduce) {
   .hero__eyebrow,
   .hero__title span,
@@ -309,10 +274,7 @@
   }
 }
 
-// ============================================================
-//  Carte de visite à retourner (recto gaufré, verso présentation)
-// ============================================================
-$klein: #002fa7; // bleu Klein : plus vif que le bleu roi du fond
+$klein: #002fa7;
 $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 -0.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 
 .hero {
@@ -320,31 +282,25 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     align-items: center;
   }
 
-  // Couleurs de la carte
   &__card {
     --card-bg: #{$klein};
     --card-edge: #00216f;
-    --card-accent: #{$klein}; // texte des boutons blancs
+    --card-accent: #{$klein};
     --card-ink: #{$white};
     --card-ink-soft: rgba(255, 255, 255, 0.82);
     --emboss-light: rgba(255, 255, 255, 0.28);
     --emboss-light-soft: rgba(255, 255, 255, 0.1);
     --emboss-dark: rgba(0, 0, 30, 0.6);
     --emboss-dark-soft: rgba(0, 0, 30, 0.45);
-    // Largeur calculée sur l'écran seul (marges latérales déduites), jamais
-    // sur la colonne flex : Safari/WebKit (iPad) réduisait à zéro la largeur
-    // en pourcentage, et la carte n'était plus qu'un trait vertical.
     flex-shrink: 0;
     width: min(760px, calc(100vw - 2 * #{$sidebar-width} - 1rem));
     max-width: 100%;
-    aspect-ratio: 85 / 55; // format carte de visite, paysage
+    aspect-ratio: 85 / 55;
 
     @include until($bp-md) {
       width: min(760px, calc(100vw - 2.5rem));
     }
     perspective: 1600px;
-    // au doigt : glisser horizontalement fait tourner la carte, le
-    // défilement vertical de la page reste au navigateur
     touch-action: pan-y;
     -webkit-user-select: none;
     user-select: none;
@@ -352,7 +308,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     animation-delay: 0.25s;
   }
 
-  // Inclinaison qui suit la souris (variables posées par hero-card.js)
   &__card-inner {
     position: relative;
     width: 100%;
@@ -366,7 +321,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     }
   }
 
-  // Retournement, sur un élément à part pour ne pas se mélanger à l'inclinaison
   &__card-flipper {
     position: relative;
     width: 100%;
@@ -374,11 +328,8 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     transform-style: preserve-3d;
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 
-    // (la rotation est posée par hero-card.js, cumulée pour tourner
-    // toujours dans le sens du geste)
   }
 
-  // Reflet de lumière qui suit la souris sur le papier
   &__card-face::after {
     content: "";
     position: absolute;
@@ -395,7 +346,7 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 
   &__card-face {
-    container-type: inline-size; // unité cqw pour le nom
+    container-type: inline-size;
     position: absolute;
     inset: 0;
     display: flex;
@@ -406,7 +357,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     background: $card-paper 0 0 / 240px 240px, var(--card-bg);
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
-    // carte posée sur le bleu roi : ombre portée + léger relief de tranche
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.14),
       inset 0 -1px 0 rgba(0, 0, 0, 0.25),
@@ -414,8 +364,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
       0 30px 60px -20px rgba(0, 0, 30, 0.75);
   }
 
-  // Épaisseur : le recto et le verso sont écartés de --card-depth, et des
-  // tranches remplissent l'intervalle (visibles de profil)
   &__card {
     --card-depth: clamp(4px, 0.9vw, 7px);
   }
@@ -428,19 +376,15 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     position: absolute;
     inset: 0;
     border-radius: 10px;
-    background: var(--card-edge); // tranche du carton, plus sombre que la face
-    // 7 tranches réparties entre les deux faces
+    background: var(--card-edge);
     transform: translateZ(calc(var(--card-depth) * (var(--i) / 8 - 0.5)));
   }
 
-  // Verso : présentation à gauche, contact à droite
   &__card-face--back {
     transform: rotateY(180deg) translateZ(calc(var(--card-depth) / 2));
     text-align: left;
   }
 
-  // Mise en page du verso (sur un bloc intérieur : les requêtes de
-  // conteneur ne peuvent pas styler la face, qui est le conteneur)
   &__card-body {
     width: 100%;
     display: grid;
@@ -450,7 +394,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     padding: clamp(1.1rem, 7cqw, 3.5rem);
   }
 
-  // Le texte laisse passer le clic vers le bouton de retournement
   &__card-text {
     position: relative;
     z-index: 1;
@@ -476,10 +419,9 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     gap: 0.55em;
     padding: 0.7em 1.05em;
     border: 1px solid rgba(255, 255, 255, 0.55);
-    // rectangle plat, comme les autres boutons du site
     border-radius: 2px;
     color: var(--card-ink);
-    font-size: clamp(0.75rem, 2.1cqw, 0.85rem); // 12 px au moins (WAVE)
+    font-size: clamp(0.75rem, 2.1cqw, 0.85rem);
     font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
@@ -491,7 +433,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
       flex-shrink: 0;
     }
 
-    // l'action principale est pleine
     &:first-child {
       background: $white;
       border-color: $white;
@@ -517,13 +458,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     }
   }
 
-
-  // Recto : Diurn Studio gaufré (même couleur que la carte, relief par
-  // la lumière en haut à gauche et l'ombre en bas à droite)
-  // Le nom est imprimé sur la carte : pas d'apparition séparée
-  // Gaufrage à sec : le vrai logotype (DiUrN / STudio serrés), de la
-  // couleur de la carte, révélé par la lumière (haut gauche) et l'ombre
-  // (bas droite). L'ombre est portée par le parent : un masque la couperait.
   &__card-face--front .hero__title {
     display: flex;
     justify-content: center;
@@ -537,8 +471,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     }
   }
 
-
-  // Toute la face avant est cliquable
   &__card-flip {
     position: absolute;
     inset: 0;
@@ -571,7 +503,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     color: var(--card-ink);
   }
 
-  // Toute la face arrière est cliquable aussi (comme le recto)
   &__card-back {
     position: absolute;
     inset: 0;
@@ -587,12 +518,10 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     }
   }
 
-
   &__actions {
     justify-content: center;
   }
 
-  // Petit écran : le texte est resserré pour tenir sur la carte
   @include until($bp-sm) {
     &__card-face--back .hero__intro {
       line-height: 1.45;
@@ -611,7 +540,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// --- Pictogramme de retournement (coin de la carte) -----------
 .hero__card-icon {
   position: absolute;
   right: clamp(0.75rem, 3%, 1.25rem);
@@ -635,21 +563,16 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Plus d'air autour de la carte : accroche plus éloignée, carte un peu
-// moins large sur mobile pour laisser respirer les bords
 .hero__eyebrow {
   margin-bottom: clamp(2rem, 6vh, 3.5rem);
 }
 
 .hero__card {
   @include until($bp-sm) {
-    width: calc(0.9 * (100vw - 2.5rem)); // 90 % de la colonne, sans pourcentage
+    width: calc(0.9 * (100vw - 2.5rem));
   }
 }
 
-
-// Carte étroite (mobile) : colonnes plus équilibrées, actions compactes
-// dont le libellé peut passer sur deux lignes
 @container (max-width: 440px) {
   .hero__card-body {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -669,15 +592,12 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Très petits écrans (iPhone SE…) : carte un peu plus haute pour que le
-// verso tienne sans déborder
 @media (max-width: 359px) {
   .hero__card {
     aspect-ratio: 85 / 90;
   }
 }
 
-// Carte très étroite : le contact passe sous le texte, sur une ligne
 @container (max-width: 330px) {
   .hero__card-body {
     grid-template-columns: 1fr;
@@ -688,7 +608,7 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
 
   .hero__card-actions {
     flex-direction: row;
-    flex-wrap: wrap; // le second bouton passe dessous si la place manque
+    flex-wrap: wrap;
     padding-left: 0;
     padding-top: 0.75rem;
     border-left: 0;
@@ -704,13 +624,10 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Carte centrée dans le premier écran : le bloc accroche + carte occupe
-// la hauteur visible (moins l'espace de la nav), le dégradé vient après.
 .hero__inner {
   min-height: calc(100vh - 2rem);
   min-height: calc(100svh - 2rem);
   padding-top: 0;
-  // compense la hauteur de l'accroche : c'est la carte qui est au centre
   padding-bottom: clamp(4rem, 12vh, 7rem);
   justify-content: center;
 
@@ -723,9 +640,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   margin-top: 0;
 }
 
-// --- Photo de fond : ruelle du Vieux-Nice en bichromie bleue ---
-// Image déjà teintée (nuit → bleu de marque → bleu clair), posée
-// discrètement sous le contenu et fondue vers le bas.
 .hero {
   isolation: isolate;
 }
@@ -735,27 +649,14 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  // Papier Canson de couleur : le bleu de la marque sous un grain de papier — pores fins, dent, marbrure et
-  // quelques fibres (tuile grise de 512 px qui se raccorde sans couture,
-  // fondue en « overlay » : le gris moyen ne change pas la couleur, le
-  // clair et le sombre font le relief du papier).
   background-color: rgb(var(--c-blue));
   background-image: url("/img/hero/papier-grain.webp");
   background-size: 512px 512px;
   background-blend-mode: overlay;
-  // couleur moyenne inchangée : rien à assombrir pour le menu (scroll-nav.js)
   --nav-shade: 0;
 
 }
 
-// ============================================================
-//  Accroche visible dès l'arrivée (texte + carte côte à côte)
-// ============================================================
-// Mobile d'abord : l'accroche, les boutons et la preuve, puis la carte.
-// À partir de 1024 px : texte à gauche, carte à droite.
-// Le hero comme une affiche. Mobile : tout centré, le titre pour Google,
-// le vautour, la phrase, puis « Voir les projets ». À partir de la
-// tablette : le texte à gauche, le vautour à droite, le lien en bas.
 .hero__inner--split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -786,7 +687,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Sur téléphone, le titre et la phrase se répartissent autour du vautour
 .hero__text {
   grid-area: texte;
   display: grid;
@@ -798,7 +698,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Titre de la page (h1) : le studio et ce qu'il fait, en petites capitales
 .hero__kicker {
   max-width: 34ch;
   margin: 0 auto;
@@ -866,8 +765,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Le vautour en grand, comme une gravure (le grand du hero ; celui de
-// l'en-tête n'apparaît qu'au défilement)
 .hero__vautour {
   grid-area: vautour;
   display: block;
@@ -884,7 +781,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// « Voir les projets », avec un trait vertical dessous
 .hero__voir {
   grid-area: voir;
   display: inline-flex;
@@ -935,13 +831,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// ============================================================
-//  Carte nette au repos
-// ============================================================
-// Hors rotation (classe is-turning posée par hero-card.js), les faces ne
-// sont plus décalées en profondeur : sans ce décalage, la perspective ne
-// les agrandit plus et le texte du verso reste net. Les tranches, utiles
-// seulement de profil, sont masquées.
 .hero__card:not(.is-turning) {
   --card-depth: 0px;
 
@@ -950,9 +839,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// ============================================================
-//  Verso : carte de visite (nom, métier, coordonnées)
-// ============================================================
 .hero__card-name {
   font-family: $font-display;
   font-weight: 400;
@@ -973,7 +859,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   color: var(--card-ink-soft);
 }
 
-// Coordonnées : de simples lignes, comme imprimées sur la carte
 .hero__card-line {
   display: inline-flex;
   align-items: center;
@@ -1005,7 +890,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// La seule action du verso : enregistrer le contact (bouton plein)
 .hero__card-action--save {
   margin-top: clamp(0.2rem, 1cqw, 0.5rem);
   background: $white;
@@ -1019,12 +903,10 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Colonne des coordonnées un peu plus large : le bouton tient sur une ligne
 .hero__card-face--back .hero__card-body {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 }
 
-// Carte très étroite (mobile) : de la place pour l'icône de retournement
 @container (max-width: 330px) {
   .hero__card-face--back .hero__card-body {
     grid-template-columns: 1fr;
@@ -1032,7 +914,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Logotype au verso : le même dessin qu'au recto, en blanc
 .hero__card-logo {
   margin-bottom: clamp(0.4rem, 2.4cqw, 1.2rem);
   color: var(--card-ink);
@@ -1042,7 +923,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Le nom passe en texte courant : le logotype porte déjà la police d'affichage
 .hero__card-name {
   font-family: $font-body;
   font-weight: 600;
@@ -1050,7 +930,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   line-height: 1.25;
 }
 
-// Verso sur carte étroite (mobile) : tout doit tenir dans la hauteur
 @container (max-width: 330px) {
   .hero__card-face--back .hero__card-body {
     gap: 0.55rem;
@@ -1070,7 +949,7 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 
   .hero__card-place {
-    display: none; // la ville est déjà dans le titre du hero
+    display: none;
   }
 
   .hero__card-face--back .hero__card-actions {
@@ -1078,11 +957,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// ============================================================
-//  Espacements resserrés (accueil allégé)
-// ============================================================
-// Sans la carte de visite, le hero n'a plus besoin d'occuper tout l'écran
-// sur mobile, et le fondu vers la section Projets peut être plus court.
 @include until($bp-md) {
   .hero__inner,
   .hero__inner--split {
@@ -1102,8 +976,6 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Le vrai logotype Diurn Studio (DiUrN / STudio serrés), dessiné par un
-// masque : il prend la couleur du texte autour.
 .logo-nom {
   display: block;
   aspect-ratio: 1000 / 636;
@@ -1112,16 +984,11 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   mask: url("/img/logo-diurn-nom-v1.png") center / contain no-repeat;
 }
 
-// ============================================================
-//  Carte de visite : comme la carte imprimée (mise en situation de
-//  l'étude de cas Diurn Studio). Bleu Klein, encre crème.
-// ============================================================
 .hero__card {
   --card-ink: #{$color-cream};
   --card-ink-soft: rgba(var(--c-cream), 0.82);
 }
 
-// Recto : le gypaète au-dessus du logotype, centrés
 .hero__card-recto {
   position: relative;
   display: flex;
@@ -1129,7 +996,7 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   align-items: center;
   gap: 0.6cqw;
   color: var(--card-ink);
-  pointer-events: none; // le clic passe au bouton de retournement
+  pointer-events: none;
 
   .logo-nom {
     width: 27cqw;
@@ -1137,19 +1004,16 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
   }
 }
 
-// Le dessin du gypaète, en masque : il prend l'encre crème de la carte
 .hero__card-oiseau {
   display: block;
   width: 19cqw;
   aspect-ratio: 773 / 811;
-  margin-left: 4cqw; // comme sur la carte : la tête au-dessus du « N »
+  margin-left: 4cqw;
   background: currentColor;
   -webkit-mask: url("/img/gypaete-blanc-v1.webp") center / contain no-repeat;
   mask: url("/img/gypaete-blanc-v1.webp") center / contain no-repeat;
 }
 
-// Verso : logotype en haut à gauche ; nom et fonction en bas à gauche ;
-// coordonnées en bas à droite, alignées à droite
 .hero__card-face--back .hero__card-body--verso {
   position: absolute;
   inset: 0;
@@ -1207,20 +1071,16 @@ $card-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     line-height: 1.3;
   }
 
-  // la ligne du site n'est pas un lien : pas de soulignement au survol
   span.hero__card-line {
     pointer-events: none;
   }
 }
 
-// Le pictogramme de retournement passe en haut à droite au verso : les
-// coordonnées occupent le coin du bas
 .hero__card-face--back .hero__card-icon {
   top: clamp(0.75rem, 3%, 1.25rem);
   bottom: auto;
 }
 
-// Carte très étroite (petits téléphones) : coordonnées sous le nom
 @container (max-width: 330px) {
   .hero__card-face--back .hero__card-body--verso {
     grid-template-columns: 1fr;

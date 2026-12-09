@@ -1,10 +1,3 @@
-// ============================================================
-//  ARTICLES (guides) — mise en page éditoriale
-// ============================================================
-// En-tête dans la couleur principale, puis corps de lecture sur fond clair :
-// sommaire collant, sections numérotées, encadrés, images légendées,
-// citations, appel à l'action et auteur. Les couleurs suivent le thème
-// (le bleu de la marque) via les variables de base/_theme.scss.
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -14,7 +7,6 @@ $article-max: 1180px;
   display: block;
 }
 
-// Conteneur commun : dégage les barres latérales fixes
 .article-wrap {
   max-width: calc(#{$article-max} + 2 * #{$sidebar-width});
   margin: 0 auto;
@@ -25,9 +17,7 @@ $article-max: 1180px;
   }
 }
 
-// --- En-tête (couleur principale) ----------------------------
 .article-hero {
-  // sous l'en-tête fixe (logo + menu, --nav-h)
   padding-top: calc(var(--nav-h) + clamp(1.5rem, 5vh, 3.5rem));
   background: rgb(var(--c-blue));
 
@@ -55,7 +45,6 @@ $article-max: 1180px;
       }
     }
 
-    // séparateur « · » (enfant direct, pas les pastilles de l'interrupteur)
     > span[aria-hidden] {
       opacity: 0.6;
     }
@@ -103,7 +92,6 @@ $article-max: 1180px;
     }
   }
 
-  // Fondu vers le fond clair du corps de l'article
   &__fade {
     height: clamp(9rem, 22vh, 14rem);
     background: linear-gradient(
@@ -122,10 +110,7 @@ $article-max: 1180px;
   }
 }
 
-// --- Corps de lecture (fond clair, texte encre) ---------------
 .article-body {
-  // flow-root : la marge négative de la couverture la fait remonter dans
-  // le fondu au lieu d'entraîner tout le corps (fusion des marges)
   display: flow-root;
   --c-fg: var(--c-ink);
   --a-muted: 0.7;
@@ -134,7 +119,6 @@ $article-max: 1180px;
   color: $color-text-soft;
 }
 
-// Image de couverture : remonte dans le fondu de l'en-tête
 .article-cover {
   position: relative;
   margin: calc(-1 * clamp(6rem, 15vh, 10rem)) 0 0;
@@ -154,17 +138,14 @@ $article-max: 1180px;
   }
 }
 
-// Légendes d'images
 .article-cover figcaption,
 .article-figure figcaption {
   margin-top: 0.7rem;
   font-size: 0.8rem;
   line-height: 1.5;
-  // $color-text-muted (#6b6b70) n'atteint que 4,25:1 sur le crème
   color: rgba(var(--c-ink), 0.78);
 }
 
-// --- L'essentiel (3 points à retenir) ------------------------
 .article-key {
   margin-top: clamp(3rem, 8vh, 5rem);
 
@@ -210,7 +191,6 @@ $article-max: 1180px;
   }
 }
 
-// --- Sommaire + contenu --------------------------------------
 .article-layout {
   display: grid;
   grid-template-columns: minmax(180px, 230px) minmax(0, 1fr);
@@ -292,7 +272,6 @@ $article-max: 1180px;
   min-width: 0;
 }
 
-// --- Sections numérotées --------------------------------------
 .article-section {
   scroll-margin-top: 5rem;
 
@@ -349,7 +328,6 @@ $article-max: 1180px;
   }
 }
 
-// --- Listes en tuiles (atouts ✓, limites ×, signaux •) ----------
 .article-checks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -362,8 +340,6 @@ $article-max: 1180px;
     grid-template-columns: 1fr;
   }
 
-  // bloc (et non flex) : un élément mêlant gras, texte et lien reste
-  // une seule phrase au lieu de se couper en colonnes
   li {
     position: relative;
     display: block;
@@ -408,7 +384,6 @@ $article-max: 1180px;
   }
 }
 
-// --- Deux options côte à côte (petit écart / grand écart…) -----
 .article-duo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -439,7 +414,6 @@ $article-max: 1180px;
     margin-bottom: 0.5rem;
   }
 
-  // (sélecteur renforcé : passe devant « .article-section p »)
   & &__title {
     font-family: $font-display;
     font-weight: 500;
@@ -455,7 +429,6 @@ $article-max: 1180px;
   }
 }
 
-// --- Étapes numérotées (méthode) --------------------------------
 .article-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -497,7 +470,6 @@ $article-max: 1180px;
   }
 }
 
-// --- Citation mise en avant ------------------------------------
 .article-quote {
   margin: 2.25rem 0;
   padding: 0.2rem 0 0.2rem clamp(1.25rem, 3vw, 2rem);
@@ -513,7 +485,6 @@ $article-max: 1180px;
   }
 }
 
-// --- Encadré « À retenir » --------------------------------------
 .article-callout {
   margin-top: 1.75rem;
   padding: 1.2rem 1.4rem;
@@ -522,8 +493,6 @@ $article-max: 1180px;
   --c-fg: 255, 255, 255;
   --a-soft: 0.86;
 
-  // Couleurs posées ici : l'encadré sert aussi hors d'un article (page
-  // Services), où le texte héritait de l'encre sombre et disparaissait.
   p {
     font-size: 1rem;
     line-height: 1.65;
@@ -542,7 +511,6 @@ $article-max: 1180px;
   }
 }
 
-// --- Images dans le texte ----------------------------------------
 .article-figure {
   margin: 2.25rem 0;
 
@@ -553,7 +521,6 @@ $article-max: 1180px;
     border-radius: 10px;
   }
 
-  // deux images côte à côte, même hauteur
   &--duo {
     .article-figure__row {
       display: grid;
@@ -568,7 +535,6 @@ $article-max: 1180px;
     }
   }
 
-  // image plus large que la colonne de texte sur grand écran
   &--wide {
     @include from($bp-lg) {
       margin-right: calc(-1 * clamp(0rem, 8vw, 8rem));
@@ -576,12 +542,10 @@ $article-max: 1180px;
   }
 }
 
-// --- Tableau comparatif dans l'article -----------------------------
 .article-section .compare-wrap {
   margin-top: 1.5rem;
 }
 
-// --- Appel à l'action (panneau sombre) ----------------------------
 .article-cta {
   --c-fg: 255, 255, 255;
   --a-muted: 0.65;
@@ -660,7 +624,6 @@ $article-max: 1180px;
   }
 }
 
-// --- Auteur --------------------------------------------------------
 .article-author {
   display: flex;
   align-items: center;
@@ -695,7 +658,6 @@ $article-max: 1180px;
   }
 }
 
-// --- À lire aussi ----------------------------------------------------
 .article-related {
   margin-top: clamp(4rem, 10vh, 6rem);
 
@@ -765,7 +727,6 @@ $article-max: 1180px;
   }
 }
 
-// --- Fin de page : fondu vers le pied de page sombre ----------------
 .article-end {
   height: clamp(10rem, 24vh, 16rem);
   margin-top: clamp(3rem, 8vh, 5rem);
@@ -784,8 +745,6 @@ $article-max: 1180px;
   );
 }
 
-// Page 404 : l'en-tête bleu est le dernier bloc ; le fondu le prolonge
-// (même grain de papier) jusqu'au bleu nuit du pied de page
 .article-end--bleu {
   margin-top: 0;
   background-color: rgb(var(--c-blue));
@@ -807,12 +766,10 @@ $article-max: 1180px;
   background-blend-mode: normal, overlay;
 }
 
-// Le pied de page suit déjà un fondu : pas de second dégradé en haut
 .article-page ~ .site-footer::before {
   display: none;
 }
 
-// FAQ de l'article : même accordéon que le reste du site
 .article-section .landing__faq {
   margin-top: 0.5rem;
 }
@@ -823,12 +780,6 @@ $article-max: 1180px;
   }
 }
 
-// ============================================================
-//  Pages de service (villes, graphiste, studio, tarifs, audit)
-//  Même mise en page que les guides, avec leurs composants propres.
-// ============================================================
-
-// Atouts (piliers) et repères chiffrés, juste sous la couverture
 .landing-intro {
   margin-top: clamp(3rem, 8vh, 5rem);
 
@@ -841,7 +792,6 @@ $article-max: 1180px;
   }
 }
 
-// Boutons pleins : couleur principale du thème
 .landing-page .landing__btn,
 .landing-page .contact__submit {
   border-radius: 2px;
@@ -861,7 +811,6 @@ $article-max: 1180px;
 
 }
 
-// Formulaire et FAQ de contact : bloc pleine largeur en fin de page
 .landing-contact {
   margin-top: clamp(4.5rem, 11vh, 7rem);
 
@@ -870,9 +819,6 @@ $article-max: 1180px;
   }
 }
 
-// --- Actions en haut de page (sous le chapeau) -------------------
-// Sur la couleur principale : bouton plein dans la couleur du texte
-// (blanc sur le bleu), bouton secondaire en contour.
 .article-hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -920,23 +866,18 @@ $article-max: 1180px;
   }
 }
 
-// --- Variantes de composants ---------------------------------------
-// Options au choix (pas des étapes) : libellé lu dans data-label
 .article-steps--options li::before {
   content: attr(data-label);
 }
 
-// Deux images en paysage côte à côte : pas de recadrage en portrait
 .article-figure--duo-landscape img {
   aspect-ratio: 4 / 3;
 }
 
-// Couverture dont l'information est en haut de l'image (capture d'écran)
 .article-cover--top img {
   object-position: top;
 }
 
-// --- Cartes de la page /guides : résumé et lien ----------------------
 .article-card__desc {
   margin: 0.5rem 0 0;
   font-size: 0.92rem;
@@ -961,13 +902,10 @@ $article-max: 1180px;
   translate: 4px 0;
 }
 
-// Légendes des images insérées par Got the Ref : leur style intégré
-// (#6b6b70) n'atteint que 4,25:1 sur le crème.
 main .gtr-figure .gtr-figure-caption {
   color: rgba(var(--c-ink), 0.78);
 }
 
-// --- Fil d'Ariane (généré au build, src/structure/structure.js) ---
 .crumbs {
   margin-bottom: 1.1rem;
   font-size: 0.78rem;
@@ -1000,7 +938,6 @@ main .gtr-figure .gtr-figure-caption {
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-color: rgba(var(--c-fg), 0.4);
-    // cible tactile confortable sans changer la mise en page
     padding: 0.35rem 0;
 
     &:hover,
@@ -1017,22 +954,15 @@ main .gtr-figure .gtr-figure-caption {
   }
 }
 
-// Pages claires (études de cas, réalisations)
 .case-study > .crumbs {
   --c-fg: var(--c-ink);
   margin-bottom: clamp(1.25rem, 3vh, 2rem);
 }
 
-// Encadrés d'appel des articles Got the Ref : pas de flèche après le bouton
 .gtr-cta-arrow {
   display: none;
 }
 
-// ============================================================
-//  PAGE SERVICES — un service par rangée, comme chez Bruno :
-//  le nom à gauche, ce que je fais et les images au milieu,
-//  la promesse et le texte à droite.
-// ============================================================
 .svc-wrap {
   max-width: calc(1440px + 2 * #{$sidebar-width});
   margin: 0 auto;
@@ -1129,8 +1059,6 @@ main .gtr-figure .gtr-figure-caption {
     }
   }
 
-  // Images entières, jamais recadrées ni agrandies : hauteur fixe,
-  // largeur naturelle (les fichiers font tous plus de 500 px de haut).
   &__media {
     grid-area: media;
     display: flex;
@@ -1138,7 +1066,6 @@ main .gtr-figure .gtr-figure-caption {
     align-items: flex-start;
     gap: 0.75rem;
 
-    // Téléphone : les images défilent sur une ligne, à la même hauteur
     @include until($bp-md) {
       flex-wrap: nowrap;
       overflow-x: auto;
@@ -1234,8 +1161,6 @@ main .gtr-figure .gtr-figure-caption {
   }
 }
 
-// Page FAQ : la fin de l'article glisse vers le bleu du contact (et non vers
-// le pied de page sombre), puis le contact reprend comme sur l'accueil.
 .page-faq {
   .article-end {
     height: clamp(6rem, 14vh, 9rem);

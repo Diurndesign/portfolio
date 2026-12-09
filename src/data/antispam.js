@@ -1,14 +1,4 @@
-// ============================================================
-//  Règles anti-robots, communes au navigateur et aux fonctions /api
-// ============================================================
-// Utilisées par le formulaire de contact et le simulateur
-// (src/modules/*.js), puis revérifiées côté serveur
-// (api/demande.js) : un robot qui contourne la page
-// tombe quand même sur le contrôle du serveur.
 
-// Services d'adresses e-mail temporaires (« jetables ») : personne ne peut
-// y répondre, ils servent surtout aux robots et aux inscriptions sauvages.
-// Un sous-domaine est couvert aussi (x.yopmail.com).
 const JETABLES = new Set([
   "yopmail.com", "yopmail.fr", "yopmail.net", "cool.fr.nf", "jetable.fr.nf", "courriel.fr.nf",
   "jetable.org", "jetable.com", "mailinator.com", "mailinator.net", "guerrillamail.com",
@@ -34,14 +24,9 @@ export function adresseJetable(email) {
   return false;
 }
 
-// Un humain met plus de 3 secondes entre l'arrivée sur le formulaire et
-// l'envoi ; un robot, presque jamais. Durée absente (ancienne page en
-// cache) : on ne bloque pas.
 export const DUREE_MIN = 3000;
 export const tropRapide = (ms) => typeof ms === "number" && ms >= 0 && ms < DUREE_MIN;
 
-// Message qui contient un lien : enregistré quand même (un vrai client peut
-// donner l'adresse de son site), mais marqué « À vérifier » dans Notion.
 export const contientLien = (...textes) => textes.some((t) => /https?:\/\/|www\.[a-z0-9-]/i.test(String(t || "")));
 
 export const MESSAGE_JETABLE =

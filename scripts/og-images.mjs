@@ -1,14 +1,8 @@
-// Génère les images de partage (Open Graph / X) par page, dans public/img/og/.
-// Usage : node scripts/og-images.mjs   (nécessite Playwright + Chromium)
-// Une partie seulement : ONLY=graphiste-nice,guides node scripts/og-images.mjs
-// Format : 1200 × 630 rendu en ×2, soit 2400 × 1260 comme og-cover.png.
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import { resolve } from "path";
 import { mkdirSync, readFileSync } from "fs";
 
-// Playwright n'est pas une dépendance du site : on le charge depuis
-// l'installation globale (npm i -g playwright) ou locale.
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -16,8 +10,6 @@ const fonts = resolve(root, "src/fonts");
 const outDir = resolve(root, "public/img/og");
 mkdirSync(outDir, { recursive: true });
 
-// Polices embarquées en base64 : une page chargée via setContent n'a pas le
-// droit de lire des fichiers locaux.
 const font = (name) =>
   `url(data:font/woff2;base64,${readFileSync(resolve(fonts, name + ".woff2")).toString("base64")}) format("woff2")`;
 const FONT_LIGHT = font("HelloParisSerifLight");

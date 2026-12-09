@@ -1,11 +1,8 @@
-// Vidéos des études de cas : lecture en boucle et sans le son quand elles
-// sont à l'écran, arrêt hors de l'écran, bouton Pause / Lecture.
-// Mouvement réduit demandé : rien ne démarre seul, le bouton propose « Lecture ».
 const videos = document.querySelectorAll("video[data-autoplay]");
 
 if (videos.length) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const paused = new WeakSet(); // arrêtées par la personne : on ne relance pas
+  const paused = new WeakSet();
 
   const label = (video) => {
     const btn = video.parentElement.querySelector("[data-video-toggle]");

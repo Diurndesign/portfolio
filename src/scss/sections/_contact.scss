@@ -1,11 +1,7 @@
-// ============================================================
-//  SECTION CONTACT
-// ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .section--contact {
-  // hérite du centrage flex de .section (contenu centré verticalement)
   padding-top: clamp(5rem, 12vh, 9rem);
   padding-bottom: clamp(5rem, 12vh, 9rem);
 
@@ -20,10 +16,6 @@
   max-width: $content-max;
   margin: 0 auto;
 
-  // --- Accueil : deux colonnes séparées par un filet ---------
-  // À gauche le titre puis le formulaire en retrait, à droite les avis.
-  // Un filet horizontal sous le formulaire et un vertical entre les
-  // colonnes dessinent la grille.
   --line: rgba(var(--c-fg), 0.16);
   --indent: clamp(3rem, 7vw, 6rem);
 
@@ -86,20 +78,17 @@
     }
   }
 
-  // --- Colonne droite : carte de visite, puis avis clients ---------
   &__aside {
     display: flex;
     flex-direction: column;
     gap: clamp(2rem, 5vh, 3rem);
     padding: clamp(2rem, 6vh, 4rem) 0 0 clamp(2rem, 5vw, 4.5rem);
 
-    // Mobile : sous le formulaire
     @include until($bp-lg) {
       padding: clamp(1.5rem, 4vh, 2.5rem) 0 0;
     }
   }
 
-  // La carte de visite occupe la largeur de la colonne
   &__card .hero__card {
     width: 100%;
     max-width: 34rem;
@@ -107,7 +96,6 @@
     animation: none;
   }
 
-  // --- Formulaire de contact -------------------------------
   &__form {
     display: flex;
     flex-direction: column;
@@ -212,9 +200,6 @@
   }
 }
 
-// ============================================================
-//  PREUVE SOCIALE (carte d'avis compacte, à côté du contact)
-// ============================================================
 .proof {
   padding: clamp(1.25rem, 2.5vw, 1.75rem);
   background: rgba(var(--c-fg), 0.05);
@@ -260,8 +245,6 @@
       text-decoration-color: currentColor;
     }
 
-    // Version statique (carte d'avis dupliquée pour le mobile) : simple
-    // texte, pas de lien — évite un lien redondant vers la même URL.
     &--plain {
       text-decoration: none;
       cursor: default;
@@ -298,9 +281,6 @@
   }
 }
 
-// ============================================================
-//  ACCUEIL : formulaire épuré (champs soulignés, bouton plat)
-// ============================================================
 .section--contact {
   .contact__form {
     gap: 1.35rem;
@@ -350,7 +330,6 @@
     }
   }
 
-  // Avis : sans carte, simple bloc de la colonne
   .proof {
     padding: 0;
     background: none;

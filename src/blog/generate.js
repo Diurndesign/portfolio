@@ -1,14 +1,3 @@
-// ============================================================
-//  Blog — génération au build
-// ============================================================
-// La liste /blog (« Journal ») reste en noindex (hors sitemap) tant qu'aucun article n'est publié.
-// Lit les articles de content/blog/<slug>.html (en-tête YAML simple entre
-// deux lignes « --- », puis le corps en HTML) et écrit une page statique par
-// article (blog/<slug>.html) plus la liste (blog/index.html), dans le design
-// du site. Les fichiers blog/*.html sont des artefacts générés (ignorés par
-// git) : la source de vérité est le dossier content/blog.
-// Aucune dépendance : appelé depuis vite.config.js, avant la résolution des
-// entrées multi-pages. Le contrat d'écriture est dans .got-the-ref/blog.json.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from "fs";
 import { resolve } from "path";
@@ -23,7 +12,6 @@ const esc = (t) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-// ---------- Lecture d'un article ----------
 function unquote(v) {
   v = v.trim();
   if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
@@ -86,7 +74,6 @@ function readArticles(root) {
       slug,
       raw,
       title: data.title,
-      // Titre Google plus court (60 caractères au plus), facultatif.
       seoTitle: data.seoTitle || "",
       description: data.description || "",
       date,
@@ -101,18 +88,15 @@ function readArticles(root) {
   return list.sort((a, b) => b.date - a.date);
 }
 
-// ---------- Gabarits ----------
 const head = ({ title, description, canonical, type, image, imageAlt, jsonLd, noindex = false }) => `<!DOCTYPE html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Analytics (G-FGQXLJR38H) est chargé après consentement, voir /src/modules/consent.js -->
 
     <meta name="description" content="${esc(description)}" />
 ${noindex ? `    <meta name="robots" content="noindex, follow" />\n` : ""}    <title>${esc(title)}</title>
 
-    <!-- Favicon (carré bleu de marque) -->
     <!--#include partials/head-icons.html-->
 
     <meta property="og:type" content="${type}" />
@@ -150,22 +134,18 @@ const absolute = (u) => (/^https?:\/\//.test(u) ? u : u ? SITE + (u.startsWith("
 
 const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.webp" alt="Jérémy Bendenoun, fondateur de Diurn Studio" width="40" height="40" /><span>Par <strong>Jérémy Bendenoun</strong>, fondateur de Diurn Studio, studio de design à Nice</span></p>`;
 
-// Les guides du site (pages écrites à la main), repris sous chaque article
-// et sur la page du blog : un lecteur arrivé par un article trouve la suite.
 const GUIDES = [
   { href: "/services#identite", kicker: "Le métier", title: "Identité visuelle", desc: "Le logo, les couleurs, les typographies et la charte qui les rassemble.", img: "/img/projets/ewa-5.webp", alt: "Identité Ewa FLR déclinée sur un tablier et un menu" },
   { href: "/services#site", kicker: "Le métier", title: "Site internet", desc: "Un site dessiné et codé par la même main, pensé d'abord pour le téléphone.", img: "/img/projets/gd-ordinateur-mobile.webp", alt: "Le site Gdunan sur ordinateur et téléphone" },
   { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Duova, Gdunan, Elo Ab, Frères d'Encre et les autres projets du studio.", img: "/img/realisations/diurn-studio/planche-declinaisons-v4.webp", alt: "Les déclinaisons du logo Diurn Studio" },
 ];
 
-// Sous chaque article : le métier, les projets et la suite logique.
 const NEXT_STEPS = [
   { href: "/services#site", kicker: "Le métier", title: "Site internet", desc: "Un site dessiné et codé par la même main, pensé d'abord pour le téléphone.", img: "/img/projets/gd-ordinateur-mobile.webp", alt: "Le site Gdunan sur ordinateur et téléphone" },
   { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Duova, The Beauty Corner, Gdunan, Ewa FLR et les autres projets du studio.", img: "/img/realisations/diurn-studio/planche-declinaisons-v4.webp", alt: "Les déclinaisons du logo Diurn Studio" },
   { href: "/faq", kicker: "Les questions", title: "Devis, délais, budget", desc: "Les réponses aux questions qu'on me pose avant de commencer un projet.", img: "/img/projets/bcorner-mockup.webp", alt: "Le site The Beauty Corner sur ordinateur et téléphone" },
 ];
 
-// Articles sur la marque : on renvoie vers l'identité plutôt que vers le site.
 const NEXT_STEPS_IDENTITE = [
   { href: "/services#identite", kicker: "Le métier", title: "Identité visuelle", desc: "Le logo, les couleurs, les typographies et la charte, puis le site qui les porte.", img: "/img/projets/ewa-5.webp", alt: "Identité Ewa FLR déclinée sur un tablier et un menu" },
   { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Gdunan, Ewa FLR, Elo Ab, Duova et les autres projets du studio.", img: "/img/projets/gd-monogramme-declinaisons.webp", alt: "Le monogramme Gdunan décliné" },

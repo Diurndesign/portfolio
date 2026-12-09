@@ -3,12 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Analytics (G-FGQXLJR38H) est chargé après consentement, voir /src/modules/consent.js -->
 
     <meta name="description" content="Mentions légales de Diurn Studio : éditeur, hébergement, propriété intellectuelle, données personnelles et cookies." />
     <title>Mentions légales | Diurn Studio</title>
 
-    <!-- Favicon (carré bleu de marque) -->
     <!--#include partials/head-icons.html-->
 
     <meta property="og:type" content="website" />
@@ -22,7 +20,6 @@
     <link rel="canonical" href="https://www.diurnstudio.fr/mentions-legales" />
   </head>
   <body>
-    <!-- ===================== NAVBAR ===================== -->
     <!--#include partials/nav.html-->
 
     <main class="article-page" id="main">
@@ -167,10 +164,8 @@
       </article>
     </main>
 
-    <!-- ===================== FOOTER ===================== -->
     <!--#include partials/footer.html-->
 
-    <!-- ===================== BANDEAU COOKIES ===================== -->
     <div
       class="cookie-consent"
       id="cookie-consent"
@@ -205,7 +200,6 @@
       </div>
     </div>
 
-    <!-- Contenu du modal « Mentions légales » (cloné à l'ouverture) -->
     <template id="detail-legal">
       <div class="legal">
         <h3 class="legal__title" id="modal-title">Mentions légales</h3>
@@ -333,7 +327,6 @@
       </div>
     </template>
 
-    <!-- Modal réutilisable -->
     <div class="modal" id="modal" aria-hidden="true">
       <div class="modal__overlay" data-close></div>
       <div class="modal__dialog" role="dialog" aria-modal="true" aria-label="Détail du projet">

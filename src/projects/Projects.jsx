@@ -1,26 +1,7 @@
-// ============================================================
-//  Grille de projets filtrable — composant React
-// ============================================================
-// Enrichit la grille statique de l'accueil : des filtres par type de projet
-// mettent à jour la liste sans rechargement. Les cartes rendues sont
-// strictement identiques au HTML statique (mêmes classes, mêmes attributs
-// data-project), de sorte que le CSS et l'ouverture des modals (délégation
-// d'événements dans modal.js) fonctionnent sans y toucher.
-//
-// Deux listes : les projets clients d'abord, puis les projets personnels
-// et de formation (group: "labo" dans les données), trois par ligne. Les filtres s'appliquent aux deux ; la section Labo
-// disparaît si aucun de ses projets ne correspond au filtre choisi.
-// Sous chaque image : le nom du projet et sa phrase (champ « line »).
-// Un projet avec « video » joue un film muet en boucle dans sa tuile.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { filters, projects } from "./projects.data.js";
 
-// Vidéo d'une tuile (ex. le film de Duova) : muette, en boucle, lancée
-// seulement quand la tuile est à l'écran. Avec « réduire les animations »,
-// elle reste sur son image fixe.
-// Décorative : le titre de la tuile dit déjà le projet, la vidéo est
-// cachée aux lecteurs d'écran (WAVE).
 function TileVideo({ video }) {
   const ref = useRef(null);
 
@@ -74,7 +55,6 @@ function Card({ project }) {
     </span>
   );
 
-  // Sous l'image, comme chez Bruno : le nom du projet puis sa phrase
   const line = (
     <span className="card__caption">
       <span className="card__title">{project.title}</span>
@@ -82,8 +62,6 @@ function Card({ project }) {
     </span>
   );
 
-  // Carte-lien vers une autre page (ex. étude de cas) : prioritaire sur la
-  // modale, pour que la carte de l'accueil mène à /realisations/<slug>.
   if (project.cardHref) {
     return (
       <a className="card__btn" href={project.cardHref}>
@@ -93,8 +71,6 @@ function Card({ project }) {
     );
   }
 
-  // kind "link" : lien externe (ex. Murmure, ouvert dans un nouvel onglet) ;
-  // les autres cartes ouvrent une fiche modal.
   if (project.kind === "link") {
     return (
       <a
@@ -123,8 +99,6 @@ function Card({ project }) {
   );
 }
 
-// Une grille de cartes. `offset` décale le départ de l'animation en
-// cascade, pour que la grille Labo enchaîne après celle des clients.
 function Grid({ items, offset = 0 }) {
   return (
     <ul className="projets__grid projets__grid--enhanced">
@@ -145,7 +119,6 @@ export default function Projects() {
   const [active, setActive] = useState("all");
   const laboRef = useRef(null);
 
-  // Arrivée par /#labo : la page se place sur les projets personnels
   useEffect(() => {
     if (window.location.hash !== "#labo" || !laboRef.current) return;
     laboRef.current.scrollIntoView();
@@ -184,18 +157,16 @@ export default function Projects() {
         ))}
       </div>
 
-      {/* Annonce discrète pour les lecteurs d'écran à chaque changement de filtre */}
+      { }
       <p className="sr-only" aria-live="polite">
         {visible.length} projet{visible.length > 1 ? "s" : ""} affiché
         {visible.length > 1 ? "s" : ""}
       </p>
 
-      {/* key : la liste se remonte à chaque filtre, rejouant
-          l'animation d'apparition en cascade des cartes. */}
+      { }
       <Grid key={"clients-" + active} items={clients} />
 
-      {/* Projets personnels et de formation : sous les projets clients,
-          trois par ligne. L'ancre /#labo (page Réalisations) y mène. */}
+      { }
       {labo.length > 0 && (
         <section className="projets__labo" id="labo" aria-labelledby="labo-title" ref={laboRef}>
           <h3 className="projets__labo-sub" id="labo-title">Projets personnels et de formation</h3>

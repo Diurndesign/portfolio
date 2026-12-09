@@ -1,29 +1,19 @@
-// ============================================================
-//  SECTION PROJETS — grille de cartes
-// ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .section--projets {
-  // on annule le centrage flex hérité de .section
   display: block;
   padding-top: clamp(3rem, 8vh, 6rem);
-  // padding-bottom à 0 : le dégradé .projets__fade doit toucher directement
-  // la section suivante, sans bande crème résiduelle en dessous.
   padding-bottom: 0;
 
-  // fond clair pour marquer le changement de section
   background: $color-cream;
   color: $color-ink;
   border-top: none;
 
-  // texte adapté au fond clair
   .section__title {
     color: $color-ink;
   }
   .section__eyebrow {
-    // 0.7 d'opacité pour rester au-dessus du contraste WCAG AA (4.5:1)
-    // sur le fond crème — 0.55 tombait à ~3.6:1 (texte petit, illisible).
     color: rgba(var(--c-ink), 0.7);
   }
   .card__media {
@@ -55,7 +45,6 @@
     }
   }
 
-  // --- Barre de filtres (grille React) -----------------------
   &__filters {
     display: flex;
     flex-wrap: wrap;
@@ -64,7 +53,6 @@
     margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
   }
 
-  // Filtres en simples mots : pas d'encadré, le filtre actif est souligné
   &__filter {
     font-size: 0.72rem;
     font-weight: 600;
@@ -96,16 +84,12 @@
   }
 }
 
-// --- Projets personnels et de formation ---------------------
-// Sous les projets clients, séparés par un filet et un petit titre en
-// petites capitales, sans les mêler aux réalisations pour des clients.
 .projets__labo {
   margin-top: clamp(3rem, 7vh, 4.5rem);
   padding-top: clamp(1.5rem, 3vh, 2rem);
   border-top: 1px solid rgba(var(--c-ink), 0.18);
 }
 
-// Sous-titre au style des filtres (petites capitales)
 .projets__labo-sub {
   margin: 0 0 clamp(1.5rem, 3vh, 2rem);
   font-family: $font-body;
@@ -116,10 +100,8 @@
   color: rgba(var(--c-ink), 0.7);
 }
 
-// --- Services : les trois offres du studio, chacune vers sa page ---
 .services-band {
   display: grid;
-  // Le titre au-dessus, les trois offres côte à côte
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 3.5vw, 3rem);
   margin-top: clamp(3.5rem, 9vh, 6rem);
@@ -138,7 +120,6 @@
   margin: 0;
 }
 
-// Quatre métiers : deux par ligne sur tablette, quatre sur grand écran
 .services-band--quatre {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 
@@ -165,7 +146,6 @@
 }
 
 .services-band__name {
-  // de la place pour la capitale ornée, qui déborde à gauche
   padding-left: 0.2em;
   font-family: $font-display;
   font-weight: 400;
@@ -194,8 +174,6 @@
   text-decoration-color: currentColor;
 }
 
-// Apparition en cascade des cartes de la grille enrichie (React) : rejouée
-// à chaque changement de filtre (la liste est remontée via sa clé).
 @keyframes card-in {
   from {
     opacity: 0;
@@ -217,22 +195,15 @@
   }
 }
 
-// Surtitre discret au-dessus des titres (même style que « Me contacter »)
 .section__eyebrow {
   font-size: 0.78rem;
   color: $color-text-soft;
   margin-bottom: 0.6rem;
 }
 
-// --- Dégradé de fin de section (symétrique du hero) -----------
-// Le crème s'évapore vers le bleu de la section suivante. Même rampe
-// d'opacité adoucie que .hero__fade : dissolution sans limite perceptible.
 .projets__fade {
-  // Pleine largeur robuste : calc(50% - 50vw) tient compte du padding
-  // horizontal de la section (le translateX laissait un liseré crème au bord).
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  // raccord resserré : moitié de l'ancien vide entre Projets et À propos
   margin-top: clamp(2rem, 5vh, 4rem);
   height: clamp(140px, 18vh, 240px);
   pointer-events: none;
@@ -256,7 +227,6 @@
   }
 }
 
-// --- Carte ---------------------------------------------------
 .card {
   &__btn {
     display: block;
@@ -286,16 +256,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      // Toutes les vignettes en noir & blanc : la grille est harmonisée
-      // quel que soit le visuel d'origine. La couleur se dévoile au survol.
       filter: grayscale(100%) contrast(1.03);
       transition: transform 0.6s $ease, filter 0.5s $ease;
     }
   }
 
-  // Légende permanente : catégorie + titre, en bas de chaque carte.
-  // Un dégradé uniforme unifie toutes les cartes (fonds clairs comme sombres)
-  // et rend la grille lisible d'un coup d'œil.
   &__overlay {
     position: absolute;
     inset: 0;
@@ -332,7 +297,6 @@
     color: $white;
   }
 
-  // Ligne descriptive courte (optionnelle, ex. carte Murmure)
   &__desc {
     margin-top: 0.15rem;
     font-size: 0.85rem;
@@ -341,7 +305,6 @@
     max-width: 32ch;
   }
 
-  // --- Survol / focus clavier : léger zoom, retour couleur + voile un peu plus dense ---
   &__btn:hover &__media img,
   &__btn:focus-visible &__media img {
     transform: scale(1.05);
@@ -359,18 +322,8 @@
   }
 }
 
-// ============================================================
-//  Accueil : grille façon Bruno. Quatre colonnes de tuiles égales, l'image
-//  (ou le film) en haut, puis le nom du projet et sa phrase en dessous.
-//  Les vignettes gardent leur bichromie (bleu roi, crème, noir et blanc).
-//  (les pages villes gardent la grille de cartes classique)
-//  La même grille sert aux « Autres projets » en bas des études de cas.
-// ============================================================
 .section--projets,
 .cs-others {
-  // Ordinateur : la section s'étend entre les barres de menu latérales,
-  // au-delà de la largeur du texte, comme une planche de projets. Titre,
-  // filtres, grille et Labo partagent le même bord gauche.
   .projets {
     @include from($bp-lg) {
       --grid-w: min(calc(100vw - #{2 * $sidebar-width} - 4rem), 1760px);
@@ -384,7 +337,6 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(2rem, 4vw, 3.25rem) clamp(0.75rem, 1.4vw, 1.25rem);
 
-    // Quatre tuiles par ligne sur grand écran, trois sur un petit portable
     @media (max-width: 1199px) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -398,7 +350,6 @@
 
   }
 
-  // Projets personnels et de formation : trois par ligne sur ordinateur
   .projets__labo .projets__grid {
     @include from($bp-lg) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -447,9 +398,8 @@
     gap: 0.35rem;
   }
 
-  // Nom du projet : la typo du site, en petites capitales
   .card__title {
-    padding-left: 0.22em; // la capitale ornée déborde un peu à gauche
+    padding-left: 0.22em;
     font-size: clamp(1.15rem, 1.5vw, 1.4rem);
     line-height: 1.1;
     color: $color-ink;
@@ -463,9 +413,6 @@
     text-wrap: pretty;
   }
 
-  // Les images bougent seules, lentement, comme les films de Bruno :
-  // un zoom et un glissement doux, en aller-retour. Chaque tuile a son
-  // rythme et sa direction pour que la grille ne bouge pas d'un bloc.
   .card__media img {
     transform-origin: var(--drift-origin, 50% 50%);
     animation: tile-drift var(--drift-dur, 16s) ease-in-out var(--drift-delay, 0s) infinite alternate;
@@ -496,7 +443,6 @@
     --drift-y: 1.5%;
   }
 
-  // Survol / focus clavier : nom souligné (l'image bouge déjà)
   .card__btn:hover,
   .card__btn:focus-visible {
     .card__title {
@@ -524,7 +470,6 @@
   }
 }
 
-// « Autres projets » en bas d'une étude de cas
 .cs-others {
   color: $color-ink;
 

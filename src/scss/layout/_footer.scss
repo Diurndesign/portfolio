@@ -1,6 +1,3 @@
-// ============================================================
-//  FOOTER — pied de page (liens + copyright)
-// ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -11,12 +8,10 @@
   padding: 0 clamp(1.25rem, 5vw, 4rem) calc(2rem + env(safe-area-inset-bottom));
   color: $color-text-muted;
 
-  // Barres latérales fixes dès la tablette : le contenu reste entre elles
   @include from($bp-md) {
     padding-inline: max(#{$sidebar-width} + 1rem, min(5vw, 4rem));
   }
 
-  // Grille de colonnes régulières (villes, design, guides, services)
   &__nav {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -24,21 +19,17 @@
     padding-top: clamp(2.5rem, 6vh, 4rem);
   }
 
-  // Chaque groupe : un titre cliquable + un panneau de liens repliable
   &__group {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
   }
 
-  // Titre de colonne : même style discret que les surtitres de section
-  // (« Me contacter », « Questions fréquentes »)
   &__title {
     font-size: 0.78rem;
     color: $color-text-muted;
   }
 
-  // Panneau de liens : toujours visible
   &__panel {
     display: block;
   }
@@ -51,7 +42,6 @@
     padding-top: 0.85rem;
   }
 
-  // --- Mobile : grille 2 colonnes (footer compact), cibles >= 44px ---
   @include until($bp-md) {
     &__nav {
       grid-template-columns: repeat(2, 1fr);
@@ -63,8 +53,6 @@
       gap: 0.25rem;
     }
 
-    // Zones tactiles confortables (accessibilité) : liens pleine largeur
-    // et hauts d'au moins 44px.
     &__panel-inner &__legal {
       display: flex;
       align-items: center;
@@ -72,7 +60,6 @@
       min-height: 44px;
     }
 
-    // Liens légaux de la barre du bas : même hauteur de cible.
     &__legal-links &__legal {
       display: inline-flex;
       align-items: center;
@@ -121,7 +108,6 @@
     }
   }
 
-  // Texte simple dans une colonne (ex. « Nice et Côte d'Azur »)
   &__meta {
     font-size: 0.9rem;
     line-height: 1.5;
@@ -132,7 +118,6 @@
     }
   }
 
-  // Ligne « Retrouvez aussi mon travail sur … » (centrée dans la barre du bas)
   &__social {
     flex: 1 1 auto;
     text-align: center;
@@ -165,7 +150,6 @@
     }
   }
 
-  // Barre du bas : copyright à gauche, liens légaux à droite
   &__bottom {
     display: flex;
     flex-wrap: wrap;
@@ -192,7 +176,6 @@
     }
   }
 
-  // Mobile : la barre du bas s'empile, tout centré
   @include until($bp-sm) {
     &__bottom {
       justify-content: center;

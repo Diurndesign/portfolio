@@ -1,13 +1,4 @@
-// ============================================================
-//  Formulaire de contact : envoi via Web3Forms (AJAX) et Notion
-//  On reste sur la page : états chargement / succès / erreur.
-// ============================================================
-// Chaque demande part par deux chemins en parallèle : Web3Forms (l'e-mail
-// de notification) et /api/demande (la base Notion « Prospects du site »).
-// Il suffit que l'un des deux aboutisse : aucune demande n'est perdue.
 
-// Provenance du visiteur (site d'où il arrive, campagne), mémorisée pour
-// la session à l'arrivée sur le site, et jointe à sa demande seulement
 import { track } from "./analytics.js";
 import { adresseJetable, tropRapide, MESSAGE_JETABLE } from "../data/antispam.js";
 
@@ -24,7 +15,6 @@ function rememberSource() {
     });
     sessionStorage.setItem("diurn-source", parts.join(" · ") || "accès direct");
   } catch {
-    /* stockage indisponible : la provenance restera vide */
   }
 }
 
@@ -48,7 +38,7 @@ function initContactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
 
-  const debut = Date.now(); // durée de remplissage, contrôlée à l'envoi
+  const debut = Date.now();
   const status = form.querySelector(".contact__status");
   const submit = form.querySelector(".contact__submit");
   const defaultLabel = submit ? submit.innerHTML : "Envoyer";
@@ -56,12 +46,10 @@ function initContactForm() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    // pot de miel : si coché, c'est un robot → on ignore silencieusement
     if (form.botcheck && form.botcheck.checked) return;
 
     status.className = "contact__status";
     const duree = Date.now() - debut;
-    // envoyé moins de 3 s après l'arrivée : un robot, on fait semblant
     if (tropRapide(duree)) {
       status.textContent = "Merci ! Votre message est bien parti, je vous réponds au plus vite.";
       status.classList.add("is-success");
@@ -82,7 +70,6 @@ function initContactForm() {
 
     try {
       const data = Object.fromEntries(new FormData(form));
-      // Adresse de site saisie sans protocole (« monsite.fr ») : complétée
       if (data.website && !/^https?:\/\//i.test(data.website.trim())) {
         data.website = "https://" + data.website.trim();
       }
@@ -98,7 +85,6 @@ function initContactForm() {
           source: readSource(),
         }),
       ]);
-      // envoyé si l'e-mail OU la fiche Notion est passé
       const sent =
         (mail.status === "fulfilled" && mail.value.success) || (crm.status === "fulfilled" && crm.value.ok);
 
@@ -110,9 +96,6 @@ function initContactForm() {
         status.classList.add("is-success");
         form.reset();
 
-        // Conversion GA4 au succès réel de l'envoi (pas au clic). Le nom du
-        // formulaire vient de data-form-name (« audit », « devis »), sinon
-        // « contact ». gtag n'existe qu'après consentement (consent.js).
         track("generate_lead", { form_name: form.dataset.formName || "contact" });
       } else {
         throw new Error("Échec de l'envoi");

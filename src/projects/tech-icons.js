@@ -1,10 +1,3 @@
-// ============================================================
-//  Logos des technologies (fiches projet)
-// ============================================================
-// Tracés SVG issus de simple-icons. Les imports nommés permettent à Vite de
-// n'embarquer que les logos listés ici (tree-shaking), pas toute la librairie.
-// Pour ajouter une techno : importer son icône (siXxx) et l'ajouter à `icons`,
-// puis utiliser sa clé dans `detail.tech` (projects.data.js).
 
 import {
   siBootstrap,
@@ -36,7 +29,6 @@ const icons = {
   vercel: { label: "Vercel", icon: siVercel },
 };
 
-// Renvoie le <li> d'une techno : logo (décoratif) + nom lisible.
 export function renderTech(key) {
   const t = icons[key];
   if (!t) return "";
