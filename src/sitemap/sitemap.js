@@ -1,19 +1,3 @@
-// ============================================================
-//  Sitemap — généré automatiquement au build
-// ============================================================
-// Plus aucune liste à tenir à la main : chaque page déclarée dans les
-// entrées de Vite (vite.config.js, y compris les études de cas générées)
-// arrive dans dist/sitemap.xml, avec l'URL de sa balise canonical.
-// Sont exclues : les pages en noindex (404) et celles sans canonical.
-//
-// lastmod : la date ne bouge que si le contenu de la page change.
-// src/data/sitemap-lastmod.json garde, pour chaque URL, une empreinte du
-// fichier HTML et la date de sa dernière modification. Au build :
-//   - empreinte identique  → on garde la date enregistrée ;
-//   - empreinte différente → date du dernier commit qui touche la page
-//     (si l'historique git est disponible), sinon date du jour.
-// Le fichier est réécrit quand une empreinte change : le committer avec la
-// modification de la page (un `npm run build` en local suffit).
 
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { resolve, relative } from "path";
@@ -22,16 +6,11 @@ import { execFileSync } from "child_process";
 
 const STORE = "src/data/sitemap-lastmod.json";
 
-// Fichiers sources dont dépend une page générée (pour la date git).
 const GENERATED_SOURCES = {
   "realisations/": ["src/data/caseStudies.js", "src/case-study/render.js"],
   "blog/": ["content/blog", "src/blog/generate.js"],
 };
 
-// fingerprints : { cheminAbsolu: texte } remplace, pour une page, le HTML
-// servant à l'empreinte. Utile pour les études de cas : leur bloc « autres
-// réalisations » reprend les textes des autres études, et une retouche de
-// l'une ne doit pas changer la date de toutes.
 export function sitemap({ root, fingerprints = {} }) {
   let pages = [];
 
@@ -96,30 +75,23 @@ export function sitemap({ root, fingerprints = {} }) {
         try {
           writeFileSync(storePath, json);
         } catch {
-          // Système de fichiers en lecture seule : le sitemap reste juste.
         }
       }
     },
   };
 }
 
-// Date du dernier commit qui touche la page (ou ses sources s'il s'agit
-// d'une page générée). Avec un clone partiel (shallow), le commit le plus
-// ancien disponible ne dit rien de la vraie date : on prend alors la date
-// du jour, qui est celle de la mise en ligne.
 function changedOn(root, file) {
   const rel = relative(root, file);
   const prefix = Object.keys(GENERATED_SOURCES).find((p) => rel.startsWith(p));
   const sources = prefix ? GENERATED_SOURCES[prefix] : [rel];
   try {
-    // Fichier modifié et pas encore commité : la modification date d'aujourd'hui.
     const dirty = git(root, ["status", "--porcelain", "--", ...sources]);
     if (!dirty) {
       const [sha, date] = git(root, ["log", "-1", "--format=%H %cs", "--", ...sources]).split(" ");
       if (sha && !shallowBoundaries(root).has(sha)) return date;
     }
   } catch {
-    // Pas de git pendant le build.
   }
   return today();
 }
@@ -140,7 +112,6 @@ function git(root, args) {
 }
 
 function today() {
-  // Date du jour à l'heure de Paris (AAAA-MM-JJ).
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
 }
 

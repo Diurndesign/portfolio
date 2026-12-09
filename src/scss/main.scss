@@ -1,25 +1,18 @@
-// ============================================================
-//  MAIN — point d'entrée SCSS (architecture 7-1 simplifiée)
-// ============================================================
 
-// 1. Abstracts (aucun CSS généré)
 @use "abstracts/variables";
 @use "abstracts/mixins";
 
-// 2. Base
 @use "base/fonts";
 @use "base/reset";
 @use "base/base";
 @use "base/theme";
 
-// 3. Layout
 @use "layout/navbar";
 @use "layout/modal";
 @use "layout/footer";
 @use "layout/consent";
 @use "layout/booking";
 
-// 4. Sections
 @use "sections/hero";
 @use "sections/feuille";
 @use "sections/sections";
@@ -35,5 +28,4 @@
 @use "sections/studio";
 @use "sections/editorial";
 
-// 5. Composants réutilisables
 @use "components/direct-contact";

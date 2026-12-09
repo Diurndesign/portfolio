@@ -1,24 +1,15 @@
-// ============================================================
-//  ÉTUDE DE CAS — page /realisations/<slug>
-//  Thème clair (crème + encre), comme la section Projets : page éditoriale
-//  lumineuse, cohérente avec le reste du site. Réutilise la mise en page
-//  .landing en remappant les couleurs (prévues pour fond sombre) vers l'encre.
-// ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .case-study-page {
   background: $color-cream;
   color: $color-ink;
-  // le dégradé .case-study__fade doit toucher directement le footer
   padding-bottom: 0;
 
-  // Mobile : sous l'en-tête fixe (logo + menu)
   @include until($bp-md) {
     padding-top: calc(var(--nav-h) + 1.25rem);
   }
 
-  // --- Remap des couleurs héritées de .landing (conçues pour fond bleu) ---
   .landing__title {
     color: $color-ink;
   }
@@ -55,12 +46,10 @@
     color: $color-ink;
   }
 
-  // Filet de séparation du bloc CTA final (blanc à l'origine)
   .landing__cta {
     border-top-color: rgba(var(--c-ink), 0.16);
   }
 
-  // Bouton principal plein : bleu de marque sur crème
   .landing__btn {
     background: $color-blue;
     color: $white;
@@ -70,7 +59,6 @@
     }
   }
 
-  // Bouton secondaire « ghost » : contour encre
   .btn-reserve {
     border-color: rgba(var(--c-ink), 0.3);
     color: $color-ink;
@@ -86,7 +74,6 @@
     }
   }
 
-  // Cartes « autres réalisations » (guide-card) adaptées au crème
   .guide-card {
     border-color: rgba(var(--c-ink), 0.18);
 
@@ -117,7 +104,6 @@
     }
   }
 
-  // FAQ adaptée au crème (encre au lieu du blanc)
   .landing__faq-item {
     border-top-color: rgba(var(--c-ink), 0.18);
 
@@ -143,7 +129,6 @@
   }
 }
 
-// --- Lien de retour « ← Retour aux projets » ----------------
 .case-study__back {
   display: inline-flex;
   align-items: center;
@@ -184,7 +169,6 @@
 }
 
 .case-study {
-  // --- Image principale (le vrai site) ------------------------
   &__hero {
     margin: clamp(1.5rem, 4vh, 2.5rem) 0 clamp(1rem, 2vh, 1.5rem);
     border-radius: 14px;
@@ -199,7 +183,6 @@
     }
   }
 
-  // --- Repères -----------------------------------------------
   &__facts-wrap {
     display: flex;
     flex-wrap: wrap;
@@ -274,7 +257,6 @@
     }
   }
 
-  // --- « Ce que j'ai fait » : grille de cartes ----------------
   &__cards {
     list-style: none;
     margin: 1.5rem 0 0;
@@ -310,7 +292,6 @@
     margin-bottom: 0.5rem;
   }
 
-  // --- Galerie (demi-largeur + pleine largeur) ----------------
   &__gallery {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -340,15 +321,12 @@
       grid-column: 1 / -1;
     }
 
-    // Deux images côte à côte de proportions différentes : la plus courte
-    // remplit la hauteur de la rangée (recadrée sur les côtés), sans vide
     @include from($bp-sm) {
       &:not(.case-study__fig--full) img {
         height: 100%;
         object-fit: cover;
       }
 
-      // Image seule sur sa rangée : centrée, à la largeur d'une colonne
       &:not(.case-study__fig--full):last-child:is(:first-child, .case-study__fig--full + *) {
         grid-column: 1 / -1;
         justify-self: center;
@@ -357,7 +335,6 @@
     }
   }
 
-  // --- Légende sous une image de planche (« Le système ») ------
   &__caption {
     padding: 0.75rem 1rem;
     font-size: 0.82rem;
@@ -365,7 +342,6 @@
     color: $color-ink-muted;
   }
 
-  // --- Citation : moment fort (panneau teinté) ----------------
   &__quote {
     margin: 1.5rem 0 0;
     padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 3rem);
@@ -404,7 +380,6 @@
     color: $color-ink-muted;
   }
 
-  // --- CTA final ----------------------------------------------
   &__cta-actions {
     display: flex;
     flex-wrap: wrap;
@@ -413,13 +388,10 @@
     margin-top: 1.75rem;
   }
 
-  // --- Autres réalisations ------------------------------------
   &__others .guide-grid {
     margin-top: 1.75rem;
   }
 
-  // --- Dégradé de fin : le crème s'évapore vers le bleu, puis le bleu
-  // glisse jusqu'au bleu nuit du pied de page (aucune ligne visible) ---
   &__fade {
     width: 100vw;
     margin-left: calc(50% - 50vw);
@@ -451,7 +423,6 @@
   }
 }
 
-// Le pied de page suit déjà ce fondu : pas de second dégradé en haut
 .case-study-page ~ .site-footer::before {
   display: none;
 }

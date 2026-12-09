@@ -1,10 +1,3 @@
-// ============================================================
-//  ÉTUDE DE CAS — mise en page éditoriale (layout: "editorial")
-//  Inspirée des études de cas des agences de branding : un film en
-//  tête, un panneau d'informations collant à gauche et une mosaïque
-//  d'images à droite, puis des chapitres numérotés, chacun avec une
-//  phrase forte, son texte et ses planches.
-// ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -28,8 +21,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
     margin-top: 0;
   }
 
-  // Les sections de texte classiques (Le résultat, CTA, autres réalisations)
-  // gardent une colonne de lecture.
   > .landing__section {
     max-width: 760px;
   }
@@ -48,7 +39,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   color: $color-blue;
 }
 
-// --- Film d'en-tête ------------------------------------------
 .cs-hero {
   position: relative;
   background: #0e0e0e;
@@ -62,8 +52,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   }
 }
 
-// Bouton pause / lecture des vidéos (WCAG 2.2.2 : tout ce qui bouge
-// plus de 5 s doit pouvoir s'arrêter).
 .cs-fig__toggle {
   position: absolute;
   right: 0.85rem;
@@ -94,7 +82,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   }
 }
 
-// --- Panneau collant + mosaïque ------------------------------
 .cs-brief {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -258,7 +245,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   }
 }
 
-// --- Mosaïque d'images ---------------------------------------
 .cs-mosaic {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -297,8 +283,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
     }
   }
 
-  // Image seule, pas assez large pour toute la ligne : posée dans la
-  // colonne du texte, sans être agrandie au-delà de sa taille.
   &--narrow {
     grid-column: 1 / -1;
     width: 100%;
@@ -337,7 +321,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   }
 }
 
-// --- Chapitres -----------------------------------------------
 .cs-chapter {
   position: relative;
   isolation: isolate;
@@ -400,7 +383,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
     }
   }
 
-  // Bandes pleine largeur (rythme clair / sombre)
   &--ink,
   &--blue {
     border-top: 0;
@@ -442,16 +424,12 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
     background: #1e3fc8;
   }
 
-  // Le chapitre qui suit une bande n'a pas besoin de filet.
   &--ink + .cs-chapter,
   &--blue + .cs-chapter {
     border-top: 0;
   }
 }
 
-// --- Ouverture : le titre et l'histoire à gauche, le projet à droite ---
-// Comme chez Bruno, la page s'ouvre sur le travail : le texte reste à
-// gauche pendant que le film ou l'image principale occupe la droite.
 .cs-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -505,12 +483,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   }
 }
 
-// --- Récit défilant : le texte à gauche, les images à droite ---------
-// Sur ordinateur, le texte d'un cadre reste en place pendant que ses
-// images défilent ; quand le cadre suivant arrive, son texte prend le
-// relais. Un cadre de plusieurs chapitres garde son image et fait défiler
-// les textes l'un après l'autre (voir src/modules/case-story.js).
-// Sur téléphone, tout se lit dans l'ordre : le texte, puis ses images.
 .cs-brief--solo {
   @include from($bp-lg) {
     grid-template-columns: minmax(0, 1fr);
@@ -575,8 +547,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
       font-size: clamp(1.9rem, 3vw, 2.9rem);
     }
 
-    // Ordinateur : les chapitres d'un cadre sont superposés, un seul à la
-    // fois ; il glisse en place quand les images arrivent.
     @include from($bp-lg) {
       grid-area: 1 / 1;
       opacity: 0;
@@ -594,7 +564,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
     }
   }
 
-  // Avant que le cadre n'arrive à l'écran, son texte attend en bas
   @include from($bp-lg) {
     &:not(.is-in) .cs-frame__chapter.is-active {
       opacity: 0;
@@ -606,9 +575,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
     display: grid;
     gap: $ed-gap;
 
-    // Les images gardent leur cadrage d'origine (jamais rognées) et ne
-    // sont jamais affichées plus grandes que leur taille réelle (pas de
-    // pixels visibles) : une par ligne, centrée, sans dépasser l'écran.
     .cs-mosaic {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -644,7 +610,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
     }
   }
 
-  // Images qui entrent dans l'écran : légère montée
   .cs-fig {
     @include from($bp-lg) {
       opacity: 0;
@@ -660,8 +625,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
     }
   }
 
-  // Plus de chapitres que d'images : le cadre s'allonge, l'image reste en
-  // place et les textes défilent un à un à côté d'elle.
   &--pinned {
     @include from($bp-lg) {
       min-height: calc(var(--chapters, 1) * 75vh);
@@ -673,7 +636,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
     }
   }
 
-  // Bandes pleine largeur, comme les chapitres
   &--ink,
   &--blue {
     border-top: 0;
@@ -737,12 +699,10 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   }
 }
 
-// Les bandes pleine largeur ne doivent pas faire défiler la page de côté.
 .case-study-page--editorial {
   overflow-x: clip;
 }
 
-// --- Palette -------------------------------------------------
 .cs-palette {
   list-style: none;
   margin: clamp(2rem, 5vh, 3rem) 0 0;
@@ -792,7 +752,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   }
 }
 
-// --- Bande de chiffres ---------------------------------------
 .cs-stats {
   padding: clamp(3rem, 8vh, 5rem) 0;
   border-top: 1px solid rgba(var(--c-ink), 0.16);
@@ -833,7 +792,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   }
 }
 
-// --- Pour aller plus loin (service + guide liés au projet) -----
 .cs-related {
   &__list {
     list-style: none;
@@ -905,7 +863,6 @@ $ed-gap: clamp(0.5rem, 1vw, 0.85rem);
   max-width: none;
 }
 
-// « Ce qui m'a inspiré » : l'œuvre ou l'artiste derrière un projet
 .cs-inspired {
   display: block;
   margin-bottom: 0.4rem;

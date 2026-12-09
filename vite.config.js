@@ -10,22 +10,12 @@ import { breadcrumbs } from "./src/structure/structure.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 
-// Génère les pages d'études de cas (realisations/<slug>.html) à partir
-// des données, AVANT que Vite ne résolve les entrées.
 const { input: caseStudyInput, fingerprints: caseFingerprints } = generateCaseStudies(root);
 
-// Blog : une page par article de content/blog/<slug>.html + la liste /blog.
 const { input: blogInput, fingerprints: blogFingerprints } = generateBlog(root);
 const fingerprints = { ...caseFingerprints, ...blogFingerprints };
 
-// Inclusion de fragments HTML partagés (aucune dépendance npm).
-// Dans une page : <!--#include partials/footer.html--> est remplacé par le
-// contenu du fichier. Évite de dupliquer navbar / footer / head sur chaque
-// page : on écrit le bloc une seule fois, modifiable à un seul endroit.
-// Fonctionne en dev et au build ; en dev, modifier un partial recharge la page.
 function htmlPartials() {
-  // Consomme aussi l'indentation devant la directive : le partial porte déjà
-  // sa propre indentation, on évite ainsi de la doubler sur la 1re ligne.
   const includeRe = /[ \t]*<!--\s*#include\s+(\S+?)\s*-->/g;
   const render = (html) =>
     html.replace(includeRe, (_m, file) =>
@@ -42,18 +32,8 @@ function htmlPartials() {
   };
 }
 
-// Optimise le rendu de chaque page au build (aucune dépendance npm) :
-//  1. Inline la feuille de style : supprime la requête CSS bloquant le rendu
-//     (elle ne fait que ~8 Ko).
-//  2. Précharge les 2 polices d'affichage utilisées au-dessus de la ligne de
-//     flottaison (titre ExtraLight + gros titres Light) pour raccourcir la
-//     chaîne critique et accélérer le LCP.
 function optimizeHtml() {
   const inlined = new Set();
-  // Police du premier écran, selon le type de page (mesuré) : les titres des
-  // articles et pages de service sont en Medium (500), l'accueil en Light
-  // (300). Précharger le bon poids évite que le titre change de police, donc
-  // de taille, après l'affichage (décalage de mise en page).
   const preloadFontsFor = (html) =>
     html.includes('class="article-hero"') ? ["HelloParisSerifMedium"] : ["HelloParisSerifLight"];
 
@@ -63,9 +43,11 @@ function optimizeHtml() {
     apply: "build",
     transformIndexHtml(html, ctx) {
       if (!ctx || !ctx.bundle) return html;
-      let out = html;
+      let out = html.replace(/<!--(?!\s*#)[\s\S]*?-->/g, (m, i, all) => {
+        const before = all.lastIndexOf("<script", i);
+        return before > all.lastIndexOf("</script>", i) ? m : "";
+      });
 
-      // --- 1. Inline du CSS ---------------------------------------------
       const cssFiles = Object.keys(ctx.bundle).filter((f) => f.endsWith(".css"));
       for (const file of cssFiles) {
         const asset = ctx.bundle[file];
@@ -83,7 +65,6 @@ function optimizeHtml() {
         }
       }
 
-      // --- 2. Preload des polices critiques -----------------------------
       const tags = [];
       for (const name of preloadFontsFor(out)) {
         const file = Object.keys(ctx.bundle).find(
@@ -99,19 +80,8 @@ function optimizeHtml() {
         out = out.replace(/<head(\s[^>]*)?>/i, (m) => m + tags.join(""));
       }
 
-      // --- 3. Reveal immediat du bandeau cookies ------------------------
-      // Le bandeau est masque par defaut et n'etait revele qu'apres le
-      // chargement complet du bundle JS (~800 ms + transition), ce qui en
-      // faisait un element LCP tres tardif. Ce script inline, execute des
-      // que le bandeau est parse, l'affiche immediatement pour qui n'a pas
-      // encore choisi. La logique de consentement (chargement de GA sur
-      // « Accepter ») reste dans consent.js : rien ne change cote RGPD.
-      // Même règle que consent.js : un choix sans date ou de plus de 6 mois
-      // (182 jours) est expiré, le bandeau réapparaît.
       if (out.includes('id="cookie-consent"')) {
         const reveal =
-          // dans une fonction : c, d et b ne deviennent pas des variables
-          // globales de la page
           '<script>(function(){try{var c=localStorage.getItem("diurn-cookie-consent");' +
           'var d=Number(localStorage.getItem("diurn-cookie-consent-date"));' +
           'if((c!=="granted"&&c!=="denied")||!d||Date.now()-d>15724800000){var b=document.getElementById("cookie-consent");' +
@@ -121,8 +91,6 @@ function optimizeHtml() {
 
       return out;
     },
-    // Une fois toutes les pages transformées, le CSS est inline partout :
-    // on retire le fichier désormais orphelin du bundle.
     generateBundle(_options, bundle) {
       for (const file of inlined) {
         delete bundle[file];
@@ -132,7 +100,6 @@ function optimizeHtml() {
 }
 
 export default defineConfig(() => ({
-  // Le site est servi à la racine du domaine (Vercel).
   base: "/",
   plugins: [react(), htmlPartials(), breadcrumbs(), optimizeHtml(), sitemap({ root, fingerprints })],
   css: {
@@ -142,7 +109,6 @@ export default defineConfig(() => ({
       },
     },
   },
-  // Site multi-pages statique : l'accueil (one-page) + la landing SEO locale.
   build: {
     rollupOptions: {
       input: {
@@ -152,9 +118,7 @@ export default defineConfig(() => ({
         mentionsLegales: resolve(root, "mentions-legales.html"),
         faq: resolve(root, "faq.html"),
         notFound: resolve(root, "404.html"),
-        // Pages d'études de cas générées depuis src/data/caseStudies.js
         ...caseStudyInput,
-        // Pages du blog générées depuis content/blog/
         ...blogInput,
       },
     },

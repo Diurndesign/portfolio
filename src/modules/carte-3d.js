@@ -1,15 +1,3 @@
-// Carte de visite Gdunan en 3D (étude de cas Gdunan).
-//
-// La figure affiche d'abord une image fixe de la carte (le poster). three.js
-// n'est chargé que lorsque la figure approche de l'écran : les autres pages
-// n'embarquent rien. Une seule fois, quand la figure arrive à l'écran, la
-// carte sort de profil, une lumière passe sur le monogramme puis se pose en
-// haut à gauche. Ensuite, la souris déplace la lumière et incline un peu la
-// carte ; glisser (souris ou doigt) la fait pivoter. Le verso ne se voit
-// jamais : la rotation reste limitée.
-//
-// Le poster reste seul si « animations réduites » est actif ou si l'appareil
-// n'affiche pas la 3D. Le rendu s'arrête quand la figure sort de l'écran.
 
 const fig = document.querySelector("[data-carte-3d]");
 
@@ -23,7 +11,6 @@ const webgl = () => {
 };
 
 if (fig && !matchMedia("(prefers-reduced-motion: reduce)").matches && webgl()) {
-  // Charger three un peu avant que la figure n'arrive à l'écran
   const io = new IntersectionObserver(
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
@@ -35,12 +22,6 @@ if (fig && !matchMedia("(prefers-reduced-motion: reduce)").matches && webgl()) {
   io.observe(fig);
 }
 
-// --- La carte en grand ------------------------------------------------
-// Un clic sur la carte (sans la faire glisser) l'ouvre en plein écran avec
-// ses informations. Au clavier, un bouton « Agrandir » apparaît au focus
-// (invisible sinon) (le <template> de la figure). La même
-// carte 3D y est déplacée ; sans 3D, c'est le poster qui s'affiche en grand.
-// Échap ou « Fermer » la referment et rendent la main au bouton.
 if (fig) {
   const infos = fig.querySelector("template.carte-3d__infos");
   const poster = fig.querySelector("img");
@@ -73,7 +54,6 @@ if (fig) {
     document.addEventListener("keydown", (e) => {
       if (vue.hidden) return;
       if (e.key === "Escape") fermer();
-      // un seul élément à atteindre au clavier : le bouton Fermer
       if (e.key === "Tab") {
         e.preventDefault();
         vue.querySelector(".carte-3d-grand__fermer").focus();
@@ -88,7 +68,6 @@ if (fig) {
     document.body.classList.add("no-scroll");
     requestAnimationFrame(() => vue.classList.add("is-open"));
     fig.dispatchEvent(new CustomEvent("carte3d:ouvrir", { detail: { scene: vue.querySelector(".carte-3d-grand__scene") } }));
-    // après le clic en cours (sinon, sur mobile, il reprend le focus)
     setTimeout(() => vue.querySelector(".carte-3d-grand__fermer").focus(), 60);
   }
 
@@ -98,14 +77,11 @@ if (fig) {
     vue.hidden = true;
     document.body.classList.remove("no-scroll");
     fig.dispatchEvent(new CustomEvent("carte3d:fermer"));
-    // on revient au bouton « Agrandir » (ou à l'élément qui avait le focus)
     (dernier && dernier !== document.body && dernier.isConnected ? dernier : bouton).focus({ preventScroll: true });
   }
 
   bouton.addEventListener("click", ouvrir);
   fig.addEventListener("carte3d:clic", ouvrir);
-  // sans 3D (ou avant qu'elle n'arrive), un clic sur le poster ouvre aussi ;
-  // les clics sur la 3D passent par carte3d:clic (qui distingue du glissé)
   fig.addEventListener("click", (e) => {
     if (e.target === poster) ouvrir();
   });

@@ -1,11 +1,3 @@
-// ============================================================
-//  ACCUEIL : le hero comme une feuille de Canson bleue
-// ============================================================
-// La feuille (bleu Klein, grain de papier) est posée sur un fond blanc,
-// avec une marge tout autour et une ombre légère. Petits textes en police
-// à chasse fixe dans les coins, le nom « DiUrN » en relief ton sur ton et
-// le gypaète posé au centre. Quand il sort de l'écran, il réapparaît en
-// petit dans le bandeau du haut (layout/_navbar.scss, modules/oiseau.js).
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -22,7 +14,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 .hero--feuille {
   --cadre: 14px;
 
-  // on annule la mise en page de l'ancien hero
   display: block;
   min-height: 0;
   padding: var(--cadre);
@@ -34,9 +25,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// Sur l'accueil, la feuille porte son propre menu : l'en-tête fixe du site
-// est retiré, l'oiseau sert de logo, et la barre du bas (Projets, Contact)
-// reste affichée dès qu'on a quitté la feuille, même en remontant.
 .feuille {
   position: relative;
   height: calc(100vh - 2 * var(--cadre));
@@ -67,7 +55,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// Textes des coins
 .feuille__coin {
   position: absolute;
   margin: 0;
@@ -119,11 +106,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// Le nom en relief, ton sur ton, comme un gaufrage dans le papier
-// Le gypaète au milieu du nom. Les deux mots sont les exports Canva du
-// logotype : --u vaut un pixel de ces fichiers, ils gardent donc entre eux
-// la taille exacte du logo (petites capitales de 246 u). L'oiseau mesure
-// 4,4 fois cette hauteur.
 .feuille__centre {
   --u: min(calc(76vw / 3700), calc(50svh / 1082));
   position: absolute;
@@ -132,7 +114,7 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   align-items: center;
   justify-content: center;
   gap: calc(var(--u) * 118);
-  padding-bottom: calc(var(--u) * 240); // au-dessus de la phrase du bas
+  padding-bottom: calc(var(--u) * 240);
   pointer-events: none;
   color: #fff;
 }
@@ -150,7 +132,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   background: currentColor;
   -webkit-mask: var(--mot) center / contain no-repeat;
   mask: var(--mot) center / contain no-repeat;
-  // les deux mots posés sur la même ligne de base, au niveau du ventre de l'oiseau
   translate: 0 calc(var(--u) * 90);
 
   &--diurn {
@@ -202,18 +183,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// ------------------------------------------------------------
-//  Barre du haut avec le gypaète
-// ------------------------------------------------------------
-// Cachée au-dessus de l'écran tant que le gypaète de la feuille est
-// visible ; elle descend dès qu'il en sort (classe is-visible).
-// ------------------------------------------------------------
-//  Téléphone : une seule colonne, rien qui déborde
-// ------------------------------------------------------------
-// Le menu tient sur une ligne en haut ; au centre, le nom et le gypaète ;
-// dessous, le titre pour Google, la phrase et « Voir les projets » ;
-// en bas, Instagram et l'email. Le nom est réduit pour tenir dans la
-// feuille, boucle du D et queue du N comprises.
 @include until($bp-md) {
   .feuille {
     display: flex;
@@ -258,8 +227,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     translate: none;
   }
 
-  // Le corps du gypaète est à droite de son image (la queue part à
-  // gauche) : on le décale pour que l'oiseau paraisse centré sous le nom.
   .feuille__oiseau {
     translate: calc(var(--u) * -150) 0;
   }
@@ -305,15 +272,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// ============================================================
-//  Ouverture « La carte » (accueil, une fois par visite)
-// ============================================================
-// État de départ seulement : html.ouverture est posée par le petit script
-// qui suit le hero (index.html), avant le premier affichage. L'animation
-// elle-même est dans modules/ouverture.js (Web Animations API). Sans JS,
-// avec « animations réduites » ou à la deuxième visite de l'accueil, la
-// classe n'est jamais posée et la feuille s'affiche telle quelle.
-// L'oiseau n'est jamais masqué : c'est l'image principale de la page.
 .hero--feuille {
   position: relative;
 }
@@ -338,7 +296,6 @@ $font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     clip-path: var(--ouverture-carte, inset(50%));
   }
 
-  // décalé pour que sa tête soit au centre de la carte, et grossi sur sa tête
   .feuille__oiseau {
     transform: translate(var(--ouverture-dx, 0px), var(--ouverture-dy, 0px)) scale(2.6);
     transform-origin: 84% 9%;

@@ -1,25 +1,9 @@
-// ============================================================
-//  Structure du site : une seule source pour la hiérarchie
-// ============================================================
-// Chaque page connaît son parent. Le fil d'Ariane visible et ses données
-// pour Google (BreadcrumbList) sont générés au build à partir de cette
-// table : aucune page ne les écrit à la main.
-//
-//   Accueil
-//   ├── Projets (grille de l'accueil) ─ études de cas
-//   ├── Services ─ stratégie, identité, site, image
-//   ├── Le studio ─ pourquoi Diurn existe, le fondateur
-//   ├── Journal ─ articles
-//   ├── Questions fréquentes (puis le contact)
-//   └── Mentions légales
 
 import { caseStudies } from "../data/caseStudies.js";
 
 export const SITE = "https://www.diurnstudio.fr";
 
-// chemin → [libellé du fil d'Ariane, chemin du parent]
 export const NODES = {
-  // les projets vivent dans la grille de l'accueil (plus de page /realisations)
   "/#projets": ["Projets", "/"],
   "/services": ["Services", "/"],
   "/studio": ["Le studio", "/"],
@@ -41,7 +25,6 @@ const decode = (s) =>
     .replace(/\s+/g, " ")
     .trim();
 
-// Libellé d'une page absente de la table (articles du blog) : son titre.
 function fallback(path, html) {
   if (path.startsWith("/blog/")) {
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
@@ -50,7 +33,6 @@ function fallback(path, html) {
   return null;
 }
 
-// Liste [{ name, path }] de l'accueil jusqu'à la page, ou null.
 export function trailFor(path, html = "") {
   if (!path || path === "/") return null;
   const node = NODES[path] || fallback(path, html);
@@ -95,8 +77,6 @@ export function crumbsJsonLd(trail) {
   };
 }
 
-// Plugin Vite : remplace <!--#crumbs--> par le fil d'Ariane visible et
-// ajoute ses données pour Google dans <head>. À placer après les partials.
 export function breadcrumbs() {
   const markerRe = /([ \t]*)<!--\s*#crumbs\s*-->/;
   return {

@@ -1,6 +1,3 @@
-// La scène three.js de la carte Gdunan (chargée à la demande par
-// carte-3d.js). Seules les pièces de three utilisées sont importées : Vite
-// n'embarque qu'elles.
 import {
   WebGLRenderer, SRGBColorSpace, ACESFilmicToneMapping, Scene, PerspectiveCamera,
   LoadingManager, TextureLoader, MeshStandardMaterial, Vector2, Mesh, BoxGeometry,
@@ -13,12 +10,9 @@ const THREE = {
   Group, AmbientLight, DirectionalLight, SpotLight, Object3D, MathUtils,
 };
 
-// Teinte du papier : la photo de la vraie carte (gd-4) est plus sombre et
-// légèrement bleutée que la texture seule.
 const PAPIER = 0x387eba;
 const TRANCHE = 0x0d1215;
 
-// --- Courbes (mêmes formes que la maquette) ---------------------------
 const ease = {
   linear: (t) => t,
   out2: (t) => 1 - (1 - t) ** 3,
@@ -29,15 +23,12 @@ const ease = {
   sineInOut: (t) => -(Math.cos(Math.PI * t) - 1) / 2,
 };
 
-// Une petite file d'interpolations, avancée à chaque image.
 function tweener() {
   let list = [];
   return {
-    // at et dur en secondes, à partir de t0
     add(obj, to, at, dur, fn, t0) {
       list.push({ obj, to, at: t0 + at * 1000, dur: dur * 1000, fn, from: null });
     },
-    // interpolation qui remplace les précédentes sur les mêmes clés
     to(obj, to, dur, fn, now) {
       list = list.filter((tw) => tw.obj !== obj || !Object.keys(to).some((k) => k in tw.to));
       list.push({ obj, to, at: now, dur: dur * 1000, fn, from: null });
@@ -57,8 +48,6 @@ function tweener() {
 }
 
 export function start(fig) {
-  // Couleurs lues telles quelles, comme dans la maquette validée (three r128) ;
-  // les versions récentes les convertissent et la lumière virait au brun.
   ColorManagement.enabled = false;
   const base = fig.getAttribute("data-carte-3d").replace(/\/$/, "");
   const canvas = document.createElement("canvas");
@@ -78,7 +67,7 @@ export function start(fig) {
 
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(26, 1, 1, 2000);
-  const W = 55, H = 85, T = 0.4; // millimètres : 55 × 85, 300 g ≈ 0,4 mm
+  const W = 55, H = 85, T = 0.4;
 
   const manager = new THREE.LoadingManager();
   const loader = new THREE.TextureLoader(manager);
@@ -98,14 +87,12 @@ export function start(fig) {
     normalMap: tex("normal.webp"),
     normalScale: new THREE.Vector2(1.15, 1.15),
   });
-  // Tranches et verso : papier noir uni, sans texture
   const edge = new THREE.MeshStandardMaterial({ color: TRANCHE, roughness: 0.95, metalness: 0 });
   const card = new THREE.Mesh(new THREE.BoxGeometry(W, H, T), [edge, edge, edge, edge, paper, edge]);
   const rig = new THREE.Group();
   rig.add(card);
   scene.add(rig);
 
-  // Lumières (intensités converties depuis la maquette, faite avec three r128)
   const PI = Math.PI;
   scene.add(new THREE.AmbientLight(0x8a96a8, 0.16 * PI));
   const rim = new THREE.DirectionalLight(0xa9b8cc, 0.22 * PI);
@@ -121,14 +108,11 @@ export function start(fig) {
   lamp.target = aim;
   scene.add(lamp);
 
-  // État de la scène ; REST = la carte au repos, lumière en haut à gauche
   const REST = { ry: 0.14, rx: -0.14, rz: -0.035, lx: -38, ly: 58, lz: 40 };
   const S = { ry: -1.38, rx: 0.12, rz: 0.06, lx: -70, ly: -40, lz: 30, li: 0 };
   const user = { ry: 0, rx: 0 };
   const tw = tweener();
-  // liveAt : moment où l'arrivée se termine ; la respiration part de là, en douceur
   let live = false, played = false, visible = false, raf = 0, liveAt = 0;
-  // host : là où la carte est dessinée (la figure, ou la vue en grand)
   let host = fig, grand = false;
 
   function size() {
@@ -139,13 +123,10 @@ export function start(fig) {
     const tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     let dist, y = 0;
     if (grand) {
-      // en grand, le cadrage de la maquette : sur un écran en hauteur, la
-      // carte remonte pour laisser la place au texte en bas
       const portrait = w / h < 1;
       dist = Math.max(H / (portrait ? 0.5 : 0.72) / 2 / tan, W / (w < 900 ? 0.62 : 0.5) / 2 / tan / cam.aspect);
       if (portrait) y = -14;
     } else {
-      // dans la page, la carte occupe environ 64 % de la hauteur, comme sur la photo voisine
       dist = Math.max(H / 0.64 / 2 / tan, W / 0.5 / 2 / tan / cam.aspect);
     }
     cam.position.set(0, y, dist);
@@ -155,8 +136,6 @@ export function start(fig) {
   }
 
   function draw(now) {
-    // la carte « respire » une fois l'arrivée jouée : l'amplitude monte en
-    // 1,5 s et les sinus partent de zéro, pour qu'il n'y ait aucun saut
     const t = live ? (now - liveAt) / 1000 : 0;
     const b = live ? ease.sineInOut(Math.min(1, t / 1.5)) : 0;
     rig.rotation.set(
@@ -180,8 +159,6 @@ export function start(fig) {
     if (!raf && (visible || grand)) raf = requestAnimationFrame(loop);
   };
 
-  // L'arrivée : une seule fois, quand la figure est à l'écran (ou à
-  // l'ouverture en grand, si elle n'a pas encore été jouée)
   function play() {
     if (played) return;
     played = true;
@@ -224,7 +201,6 @@ export function start(fig) {
     { threshold: 0.35 }
   ).observe(fig);
 
-  // Vue en grand (modules/carte-3d.js) : la même carte change de place
   fig.addEventListener("carte3d:ouvrir", (e) => {
     host = e.detail.scene;
     grand = true;
@@ -242,9 +218,6 @@ export function start(fig) {
     size();
   });
 
-  // La souris tient la lampe ; glisser fait tourner la carte (le verso
-  // reste caché : ±60° au plus, avec l'inclinaison de la souris). Un clic
-  // sans glisser, dans la page, ouvre la carte en grand.
   let drag = null, press = null;
   const clamp = (v, a) => Math.max(-a, Math.min(a, v));
   canvas.addEventListener("pointerdown", (e) => {

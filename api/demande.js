@@ -1,16 +1,3 @@
-// ============================================================
-//  /api/demande — chaque demande du site arrive dans Notion
-// ============================================================
-// Fonction serveur Vercel appelée par src/modules/contact-form.js, en
-// parallèle de l'envoi Web3Forms (l'e-mail de notification) : si l'un
-// des deux échoue, la demande n'est pas perdue.
-//
-// Réglages (Vercel, Settings, Environment Variables) :
-//   NOTION_TOKEN    clé de l'intégration Notion (ou NOTION_KEY)
-//   NOTION_PAGE_ID  (facultatif) page Notion partagée avec l'intégration ;
-//                   par défaut la page « Diurn studio ». La base
-//                   « Prospects du site » y est créée à la première demande
-//   NOTION_DATABASE_ID (facultatif) pour viser une base existante
 
 import { adresseJetable, tropRapide, contientLien } from "../src/data/antispam.js";
 
@@ -18,7 +5,6 @@ const NOTION = "https://api.notion.com/v1";
 const NOTION_VERSION = "2022-06-28";
 const DB_TITLE = "Prospects du site";
 
-// Domaines autorisés à envoyer une demande (site, prévisualisations, local)
 const ALLOWED = [/^https:\/\/(www\.)?diurnstudio\.fr$/, /^https:\/\/[a-z0-9-]+\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/];
 
 const STATUTS = [
@@ -31,15 +17,13 @@ const STATUTS = [
   ["Perdu", "gray"],
 ];
 
-// Page Notion « Diurn studio » (identifiant public, pas un secret)
 const PAGE_ID = process.env.NOTION_PAGE_ID || "4017472ce4448019b9afc5b6ad540d02";
 
-// Base « Prospects du site », créée dans cette page (identifiant public)
 const DATABASE_ID = process.env.NOTION_DATABASE_ID || "fc3b659862bb47e59c288be61cbffd50";
 const TOKEN = process.env.NOTION_TOKEN || process.env.NOTION_KEY;
 
 let databaseId = DATABASE_ID;
-const hits = new Map(); // anti-abus simple : adresse IP -> horodatages récents
+const hits = new Map();
 
 function notion(path, method, body) {
   return fetch(NOTION + path, {
@@ -57,10 +41,8 @@ function notion(path, method, body) {
   });
 }
 
-// Base « Prospects du site » : retrouvée dans la page, sinon créée
 async function getDatabase() {
   if (databaseId) return databaseId;
-  // accepte l'identifiant seul ou le lien complet de la page Notion
   const page = PAGE_ID.split("?")[0].replace(/-/g, "").slice(-32);
   const children = await notion(`/blocks/${page}/children?page_size=100`, "GET");
   const found = children.results.find((b) => b.type === "child_database" && b.child_database.title === DB_TITLE);
@@ -94,7 +76,6 @@ async function getDatabase() {
 const clean = (v, max = 300) => String(v ?? "").trim().slice(0, max);
 const text = (v) => (v ? [{ type: "text", text: { content: v } }] : []);
 
-// Message découpé en paragraphes (Notion limite un bloc à 2 000 caractères)
 function messageBlocks(message) {
   return message
     .split(/\n{2,}/)
@@ -103,10 +84,6 @@ function messageBlocks(message) {
     .map((p) => ({ object: "block", type: "paragraph", paragraph: { rich_text: text(p) } }));
 }
 
-// Contrôle de réglage : GET /api/demande?check=1 indique si la clé est
-// présente et si Notion donne accès à la base (la clé n'est jamais montrée)
-// Sur les versions de test seulement, ?check=ecriture ajoute une fiche
-// « Test de réglage » pour vérifier toute la chaîne jusqu'à Notion.
 async function check(req, res) {
   const out = { cle: Boolean(TOKEN), base: "non testée" };
   if (TOKEN) {
@@ -147,7 +124,6 @@ export default async function handler(req, res) {
   }
 
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
-  // pot de miel : un robot coche la case cachée, on fait semblant d'accepter
   if (body.botcheck) return res.status(200).json({ ok: true });
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "inconnue";
@@ -162,8 +138,6 @@ export default async function handler(req, res) {
     console.warn("demande: nom ou e-mail invalide");
     return res.status(400).json({ ok: false });
   }
-  // Robots : envoi en moins de 3 s (on fait semblant d'accepter) ou
-  // adresse jetable (refusée, le formulaire affiche pourquoi)
   if (tropRapide(body.duree)) {
     console.warn("demande: envoi trop rapide, ignoré");
     return res.status(200).json({ ok: true });
@@ -182,7 +156,6 @@ export default async function handler(req, res) {
   const website = clean(body.website, 300);
   const formName = clean(body.form_name, 30) || "contact";
 
-  // Réponses du simulateur de budget (colonnes remplies seulement s'il y en a)
   const extra = {};
   if (body.projet) extra.Projet = { rich_text: text(clean(body.projet, 1000)) };
   if (body.estimation) extra["Budget estimé"] = { rich_text: text(clean(body.estimation, 200)) };
@@ -212,7 +185,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("demande:", err.message);
-    // base supprimée ou déplacée : on la recherchera à la prochaine demande
     databaseId = "";
     return res.status(502).json({ ok: false });
   }

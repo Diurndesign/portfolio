@@ -1,12 +1,7 @@
-// ============================================================
-//  LANDING SEO — « Création de site internet à Nice »
-//  Page éditoriale : reprend la typo et les couleurs du site.
-// ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .landing {
-  // en haut : sous l'en-tête fixe (logo + menu, --nav-h)
   padding: calc(var(--nav-h) + clamp(1.5rem, 5vh, 3.5rem)) $sidebar-width clamp(5rem, 12vh, 8rem);
 
   @include until($bp-md) {
@@ -17,13 +12,11 @@
     max-width: 760px;
     margin: 0 auto;
 
-    // Variante large (pages en grille de cartes, ex. Guides)
     &--wide {
       max-width: 1080px;
     }
   }
 
-  // --- En-tête ---------------------------------------------
   &__head {
     margin-bottom: clamp(3rem, 8vh, 5rem);
   }
@@ -55,7 +48,6 @@
     max-width: 60ch;
   }
 
-  // --- Image d'en-tête (bannière de guide) -----------------
   &__cover {
     margin: clamp(2rem, 5vh, 3.25rem) 0 clamp(1rem, 2vh, 1.5rem);
     border-radius: 14px;
@@ -67,7 +59,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      // même parti pris noir & blanc que les vignettes de projets
       filter: grayscale(100%) contrast(1.03);
     }
 
@@ -76,7 +67,6 @@
     }
   }
 
-  // --- Sections rédactionnelles ----------------------------
   &__section {
     & + & {
       margin-top: clamp(2.5rem, 6vh, 4rem);
@@ -99,20 +89,15 @@
       max-width: 66ch;
     }
 
-    // Espace entre paragraphes successifs (sinon ils se collent, car le
-    // reset met margin:0) — respiration et lisibilité du corps de texte.
     & > p + p {
       margin-top: 1.15em;
     }
 
-    // Emphase (noms de projets, mots-clés) : ressort en blanc.
     strong {
       color: $color-white;
       font-weight: 600;
     }
 
-    // Liens contextuels dans le corps de texte (maillage interne).
-    // On exclut .landing__btn (bouton) pour ne pas écraser ses couleurs.
     p a:not(.landing__btn) {
       color: $color-white;
       text-decoration: underline;
@@ -128,7 +113,6 @@
     }
   }
 
-  // --- Étapes numérotées (déroulé d'un projet) -------------
   &__steps {
     margin-top: 1.75rem;
     max-width: 68ch;
@@ -170,7 +154,6 @@
     }
   }
 
-  // --- Maillage interne (autres villes) --------------------
   &__zones {
     margin-top: clamp(2.5rem, 5vh, 3.5rem);
 
@@ -188,7 +171,6 @@
     max-width: 34rem;
   }
 
-  // --- Bloc d'appel à l'action -----------------------------
   &__cta {
     margin-top: clamp(3.5rem, 9vh, 6rem);
     padding-top: clamp(2.5rem, 6vh, 4rem);
@@ -257,7 +239,6 @@
   }
 }
 
-// --- Carte ville (maillage local) ---------------------------
 .city-card {
   display: flex;
   align-items: center;
@@ -279,7 +260,6 @@
 
   &__arrow {
     color: $color-text-soft;
-    // 0.8 : contraste AA sur le bleu (0.45 tombait bien en dessous).
     opacity: 0.8;
     transition: opacity $transition, transform $transition;
   }
@@ -303,7 +283,6 @@
   }
 }
 
-// --- Bloc « formulaire + FAQ » côte à côte -------------------
 .landing__contact-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -316,8 +295,6 @@
     gap: 2.75rem;
   }
 
-  // Le bloc vit dans une .landing__section : on neutralise le style
-  // de paragraphe éditorial hérité (largeur, taille) pour le formulaire.
   p {
     max-width: none;
   }
@@ -337,7 +314,6 @@
   min-width: 0;
 }
 
-// --- FAQ en accordéon (<details>/<summary>) ------------------
 .landing__faq {
   min-width: 0;
 }
@@ -403,14 +379,12 @@
   }
 }
 
-// --- Grille « réalisations » sur les landings ----------------
 .landing__work {
   .projets__grid {
     margin-top: 1.75rem;
   }
 }
 
-// Variante 2 colonnes de la grille projets (réutilisable au besoin).
 .projets__grid--duo {
   grid-template-columns: repeat(2, 1fr);
 
@@ -424,7 +398,6 @@
   font-size: 0.95rem;
 }
 
-// --- Bloc « 3 piliers » (résumé scannable en haut de page) ---
 .landing__pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -464,7 +437,6 @@
   }
 }
 
-// --- Bandeau de chiffres-repères -----------------------------
 .landing__stats {
   display: flex;
   flex-wrap: wrap;
@@ -503,12 +475,10 @@
   }
 }
 
-// --- Tableau comparatif --------------------------------------
 .compare-wrap {
   overflow-x: auto;
   margin-top: 1.75rem;
 
-  // Focusable pour défiler au clavier (flèches) : focus bien visible.
   &:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
@@ -546,15 +516,12 @@
     color: $color-text-soft;
   }
 
-  // colonne « Diurn Studio » légèrement mise en avant
   thead th:nth-child(2),
   tbody td:nth-child(2) {
     background: rgba(var(--c-fg), 0.05);
   }
 }
 
-// Variante : tableau à 3 colonnes de données où la colonne à mettre en avant
-// est la 3e (ex. comparatif Agence / Diurn Studio / Wix).
 .compare--highlight3 {
   thead th:nth-child(2),
   tbody td:nth-child(2) {
@@ -567,9 +534,6 @@
   }
 }
 
-// Mobile : une carte par ligne, chaque valeur précédée du nom de sa
-// colonne (data-label posé par modules/compare.js). Plus de défilement
-// horizontal ni de colonne coupée.
 @media (max-width: 599px) {
   .compare-wrap {
     overflow: visible;
@@ -625,7 +589,6 @@
       }
     }
 
-    // colonne mise en avant : valeur en gras plutôt que fond teinté
     tbody td:nth-child(2) {
       background: none;
       font-weight: 600;
@@ -647,7 +610,6 @@
   }
 }
 
-// --- Listes à puces récapitulatives --------------------------
 .landing__list {
   list-style: none;
   margin: 1.25rem 0 0;
@@ -663,7 +625,6 @@
     line-height: 1.6;
     color: $color-text-soft;
 
-    // Puce : un court trait (pas de flèche)
     &::before {
       content: "";
       position: absolute;
@@ -677,12 +638,10 @@
   }
 }
 
-// --- CTA intermédiaire ---------------------------------------
 .landing__midcta {
   margin: clamp(2rem, 5vh, 3rem) 0;
 }
 
-// Rangée de deux CTA côte à côte (devis + réservation d'appel).
 .landing__cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -691,8 +650,6 @@
   margin: clamp(2rem, 5vh, 3rem) 0;
 }
 
-// --- Exemple projet : texte + image côte à côte ---------------
-// Ordinateur : texte à gauche, image à droite. Mobile : image au-dessus.
 .landing__example {
   display: flex;
   align-items: center;
@@ -714,13 +671,12 @@
       width: 100%;
       height: auto;
       display: block;
-      // même parti pris noir & blanc que les autres visuels du site
       filter: grayscale(100%) contrast(1.03);
     }
   }
 
   @include until($bp-md) {
-    flex-direction: column-reverse; // image au-dessus du texte
+    flex-direction: column-reverse;
     align-items: stretch;
 
     &-media {
@@ -729,7 +685,6 @@
   }
 }
 
-// --- Étapes du devis : 4 cartes (grille) ----------------------
 .devis-steps {
   list-style: none;
   margin: 1.75rem 0 0;
@@ -780,14 +735,12 @@
   }
 }
 
-// --- Note secondaire (ex. mention TVA sous un tableau) -------
 .landing__note {
   margin-top: 0.9rem;
   font-size: 0.85rem !important;
   color: $color-text-muted !important;
 }
 
-// --- Hub Guides : grille de cartes scannables ----------------
 .guide-grid {
   list-style: none;
   margin: clamp(2.5rem, 6vh, 4rem) 0 0;
@@ -866,7 +819,6 @@
   }
 }
 
-// --- Hub Guides : bannière audit (pleine largeur) ------------
 .guide-audit {
   display: flex;
   flex-wrap: wrap;

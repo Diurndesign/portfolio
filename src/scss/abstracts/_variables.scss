@@ -1,64 +1,42 @@
-// ============================================================
-//  VARIABLES
-// ============================================================
 
-// --- Couleurs -------------------------------------------------
-// Couleurs de thème : variables CSS (triplets RVB) pour que le bouton de
-// thème puisse les changer en direct. Valeurs dans base/_theme.scss.
-$color-blue: rgb(var(--c-blue)); // bleu roi du fond
-// Couleur du texte sur le fond principal (blanc en thème bleu, noir en
-// thème) ; $white reste blanc dans tous les thèmes (texte sur photo).
+$color-blue: rgb(var(--c-blue));
 $color-white: rgb(var(--c-fg));
 $white: #ffffff;
 $color-black: #000000;
 
-// Sections claires (ex. Projets)
-$color-cream: rgb(var(--c-cream)); // gris crème
-$color-ink: rgb(var(--c-ink)); // encre profonde (bleu très sombre) pour texte sur crème
-$color-panel: #ece7dd; // fond par défaut des fiches projet (modal)
+$color-cream: rgb(var(--c-cream));
+$color-ink: rgb(var(--c-ink));
+$color-panel: #ece7dd;
 
-// Bleus profonds (surfaces qui doivent se détacher du fond)
-$color-blue-deep: rgb(var(--c-blue-deep)); // bandeau cookies
-$color-blue-night: rgb(var(--c-blue-night)); // voile sombre sur les photos
+$color-blue-deep: rgb(var(--c-blue-deep));
+$color-blue-night: rgb(var(--c-blue-night));
 
-// Noir « appareil » (cadre téléphone de la démo Murmure)
 $color-device: #0b0b0d;
 
-// États (sur fond bleu)
 $color-success: #8ef0c0;
 $color-error: #ffb3b3;
 $color-warning: #ffc65c;
 
-// Nuances de texte (blanc translucide sur fond bleu)
-// 0.65 : contraste AA (>= 4.5:1) sur le bleu, y compris en petit corps.
 $color-text-muted: rgba(var(--c-fg), var(--a-muted));
 $color-text-soft: rgba(var(--c-fg), var(--a-soft));
-$color-text-placeholder: rgba(var(--c-fg), var(--a-placeholder)); // 5.5:1 sur le bleu
+$color-text-placeholder: rgba(var(--c-fg), var(--a-placeholder));
 
-// Texte secondaire sur crème : 0.7 = contraste AA (>= 5.7:1) sur tous les
-// fonds clairs des fiches projet.
 $color-ink-muted: rgba(var(--c-ink), 0.7);
 
-// --- Typographie ---------------------------------------------
 $font-display: "Hello Paris Serif", Georgia, "Times New Roman", serif;
 $font-script: "Hello Paris Script", cursive;
 $font-body: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont,
   "Segoe UI", Roboto, Arial, sans-serif;
 
-// --- Layout ---------------------------------------------------
-$sidebar-width: 64px; // largeur des barres latérales de nav
-// En-tête (logo centré + menu dessous) : ses mesures servent aussi à
-// réserver la place en haut de chaque page (--nav-h, base/_reset.scss)
+$sidebar-width: 64px;
 $nav-pad-top: 0.85rem;
-$nav-logo-h: 72px; // le gypaète, plus haut que large
+$nav-logo-h: 72px;
 $nav-logo-h-mobile: 50px;
-$content-max: 1180px; // largeur max du contenu central
+$content-max: 1180px;
 
-// --- Transitions ---------------------------------------------
 $ease: cubic-bezier(0.4, 0, 0.2, 1);
 $transition: 0.35s $ease;
 
-// --- Breakpoints ---------------------------------------------
 $bp-sm: 480px;
 $bp-md: 768px;
 $bp-lg: 1024px;

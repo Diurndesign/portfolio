@@ -1,17 +1,7 @@
-// ============================================================
-//  Hero — carte de visite à retourner
-// ============================================================
-// Un clic (ou Entrée / Espace) sur le recto retourne la carte ; le bouton
-// « Retourner la carte » du verso la remet à l'endroit. La face cachée est
-// rendue inerte : ni focus clavier, ni lecture par les lecteurs d'écran.
-// Avec une souris, la carte s'incline et un reflet suit le pointeur.
-// Au doigt, on fait glisser la carte pour la faire tourner : elle suit le
-// geste, puis se pose sur la face la plus proche (ou se retourne si le
-// geste est rapide).
 
-const MAX_TILT = 8; // degrés
-const DRAG_START = 10; // px avant de considérer le geste comme un glissé
-const FLICK_SPEED = 0.3; // px/ms : un geste plus rapide retourne la carte
+const MAX_TILT = 8;
+const DRAG_START = 10;
+const FLICK_SPEED = 0.3;
 
 function initHeroCard() {
   const card = document.querySelector(".hero__card");
@@ -23,9 +13,8 @@ function initHeroCard() {
   const backBtn = card.querySelector(".hero__card-back");
 
   const flipper = card.querySelector(".hero__card-flipper");
-  let angle = 0; // rotation cumulée (0, 180, 360…), pour tourner sans revenir en arrière
+  let angle = 0;
 
-  // Met à jour l'état (faces inertes, aria) selon la face visible
   function syncFaces(focus) {
     const flipped = Math.round(angle / 180) % 2 !== 0;
     card.classList.toggle("is-flipped", flipped);
@@ -35,9 +24,6 @@ function initHeroCard() {
     if (focus) (flipped ? backBtn : flipBtn).focus({ preventScroll: true });
   }
 
-  // Pendant la rotation, la carte garde son épaisseur (classe is-turning).
-  // Au repos, l'épaisseur repasse à zéro : les faces ne sont plus décalées
-  // en profondeur, le navigateur ne les agrandit plus, le texte reste net.
   let restTimer = 0;
   function rotateTo(deg, animate = true) {
     angle = deg;
@@ -69,8 +55,6 @@ function initHeroCard() {
   initTilt(card);
 }
 
-// Glisser au doigt (ou au stylet) pour faire tourner la carte. Le défilement
-// vertical de la page reste possible (touch-action: pan-y en CSS).
 function initSwipe(card, { getAngle, rotateTo, settle }) {
   let startX = 0;
   let startAngle = 0;
@@ -81,7 +65,7 @@ function initSwipe(card, { getAngle, rotateTo, settle }) {
   let pointerId = null;
 
   card.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse") return; // la souris clique, elle ne glisse pas
+    if (e.pointerType === "mouse") return;
     pointerId = e.pointerId;
     startX = lastX = e.clientX;
     lastT = e.timeStamp;
@@ -102,7 +86,6 @@ function initSwipe(card, { getAngle, rotateTo, settle }) {
     speed = (e.clientX - lastX) / dt;
     lastX = e.clientX;
     lastT = e.timeStamp;
-    // largeur de la carte = un demi-tour
     rotateTo(startAngle + (dx / card.offsetWidth) * 180, false);
   });
 
@@ -111,7 +94,6 @@ function initSwipe(card, { getAngle, rotateTo, settle }) {
     pointerId = null;
     if (!dragging) return;
     let target = Math.round(getAngle() / 180) * 180;
-    // geste rapide : on retourne dans le sens du geste, même si court
     if (target === startAngle && Math.abs(speed) > FLICK_SPEED) {
       target = startAngle + Math.sign(speed) * 180;
     }
@@ -121,7 +103,6 @@ function initSwipe(card, { getAngle, rotateTo, settle }) {
   card.addEventListener("pointerup", end);
   card.addEventListener("pointercancel", end);
 
-  // Un glissé ne doit pas déclencher le clic des boutons de la carte
   card.addEventListener(
     "click",
     (e) => {
@@ -135,7 +116,6 @@ function initSwipe(card, { getAngle, rotateTo, settle }) {
   );
 }
 
-// Inclinaison : seulement avec une souris, et si les animations sont permises
 function initTilt(card) {
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -147,7 +127,6 @@ function initTilt(card) {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      // Verso affiché : la carte reste à plat pour lire et cliquer les coordonnées
       if (card.classList.contains("is-flipped")) {
         card.style.setProperty("--tilt-x", "0deg");
         card.style.setProperty("--tilt-y", "0deg");
@@ -155,7 +134,7 @@ function initTilt(card) {
         return;
       }
       const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width; // 0 à 1
+      const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
       card.classList.remove("is-resting");
       card.style.setProperty("--tilt-x", `${(0.5 - y) * 2 * MAX_TILT}deg`);
@@ -167,7 +146,7 @@ function initTilt(card) {
   });
 
   card.addEventListener("pointerleave", () => {
-    card.classList.add("is-resting"); // retour en douceur à plat
+    card.classList.add("is-resting");
     card.style.setProperty("--tilt-x", "0deg");
     card.style.setProperty("--tilt-y", "0deg");
     card.style.setProperty("--glare-o", "0");

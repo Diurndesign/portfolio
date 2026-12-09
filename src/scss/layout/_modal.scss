@@ -1,11 +1,6 @@
-// ============================================================
-//  MODAL — fenêtre projet
-// ============================================================
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
-// Panneau clair des contenus hors projets (mentions légales).
-// Les fiches projet utilisent l'habillage « verre » (.modal--project).
 $modal-panel: $color-panel;
 
 .no-scroll {
@@ -15,7 +10,6 @@ $modal-panel: $color-panel;
 .modal {
   position: fixed;
   inset: 0;
-  // Hauteur de la zone visible (barres du navigateur mobile exclues)
   height: 100vh;
   height: 100dvh;
   z-index: 100;
@@ -23,7 +17,6 @@ $modal-panel: $color-panel;
   align-items: center;
   justify-content: center;
   padding: clamp(1rem, 4vw, 3rem);
-  // Ne passe jamais sous l'encoche ni sous les barres du navigateur mobile
   padding-top: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-top));
   padding-bottom: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-bottom));
 
@@ -39,9 +32,6 @@ $modal-panel: $color-panel;
   &.is-open {
     visibility: visible;
     opacity: 1;
-    // À l'ouverture, visible tout de suite (sans attendre la transition) :
-    // sinon le bouton de fermeture n'est pas encore focusable quand le JS
-    // y place le focus, et le clavier reste derrière la modale.
     transition: opacity 0.3s $ease, visibility 0s;
   }
 
@@ -57,8 +47,6 @@ $modal-panel: $color-panel;
     z-index: 1;
     width: min(960px, 100%);
     max-height: 90vh;
-    // dvh : hauteur réellement visible (sur mobile, vh inclut la zone
-    // cachée sous les barres du navigateur et la fenêtre déborde).
     max-height: 90dvh;
     overflow: hidden;
     border-radius: 10px;
@@ -107,29 +95,25 @@ $modal-panel: $color-panel;
     overflow-y: auto;
     padding: clamp(2rem, 5vw, 3.5rem);
 
-    // masque la barre de scroll (défilement conservé)
-    scrollbar-width: none; // Firefox
-    -ms-overflow-style: none; // Edge ancien
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 
     &::-webkit-scrollbar {
       width: 0;
       height: 0;
-      display: none; // Chrome, Safari, Brave
+      display: none;
     }
   }
 }
 
-// --- Fiche projet : verre fumé sur une page en noir et blanc ---
-// Couleurs du « verre » : texte clair sur un panneau sombre translucide.
 $glass-bg: rgba(20, 20, 22, 0.74);
-$glass-solid: #18181a; // repli sans backdrop-filter / transparence réduite
+$glass-solid: #18181a;
 $glass-line: rgba(255, 255, 255, 0.14);
 $glass-text: #f4f3f1;
 $glass-soft: rgba(244, 243, 241, 0.84);
 $glass-muted: rgba(244, 243, 241, 0.66);
 
 .modal--project {
-  // La page derrière passe en noir et blanc, légèrement assombrie.
   .modal__overlay {
     background: rgba(8, 8, 10, 0.45);
     -webkit-backdrop-filter: grayscale(1) blur(2px);
@@ -176,8 +160,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
   }
 }
 
-// Navigateurs sans backdrop-filter, ou transparence réduite demandée :
-// panneau opaque, lisibilité garantie.
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .modal--project .modal__dialog {
     background: $glass-solid;
@@ -194,8 +176,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
   }
 }
 
-// Une seule colonne : le texte, puis les images en rangées horizontales
-// (fini la colonne d'images verticale qui laissait un grand vide).
 .project {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -209,7 +189,7 @@ $glass-muted: rgba(244, 243, 241, 0.66);
 
   &__head {
     margin-bottom: 1.75rem;
-    padding-right: 3.5rem; // laisse la place à la croix
+    padding-right: 3.5rem;
   }
 
   &__title {
@@ -228,7 +208,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     color: $glass-soft;
   }
 
-  // Fiche technique : libellé à gauche, valeur à droite, filets fins.
   &__spec {
     margin: 0 0 2.25rem;
     border-top: 1px solid $glass-line;
@@ -290,7 +269,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     flex-shrink: 0;
   }
 
-  // Texte : l'élément principal de la fiche.
   &__text {
     display: flex;
     flex-direction: column;
@@ -305,7 +283,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     }
   }
 
-  // Rubriques (Contexte, Objectifs…) sur deux colonnes en grand écran.
   &__text--sections {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -326,7 +303,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     color: $glass-text;
   }
 
-  // Liens (démo, GitHub, site en ligne) : pilules en contour
   &__links {
     display: flex;
     flex-wrap: wrap;
@@ -367,7 +343,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     }
   }
 
-  // Démo et images, sous le texte
   &__media {
     display: flex;
     flex-direction: column;
@@ -375,10 +350,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     min-width: 0;
   }
 
-  // Galerie en rangées pleine largeur : modal.js répartit les images en
-  // rangées équilibrées (.project__row) ; dans une rangée, chaque image
-  // prend une largeur proportionnelle à ses proportions (--r = largeur /
-  // hauteur), donc toutes ont la même hauteur et la rangée est remplie.
   &__gallery {
     display: flex;
     flex-direction: column;
@@ -409,7 +380,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     border: 1px solid $glass-line;
   }
 
-  // --- Démo jouable (iframe) + QR code -----------------------
   &__demo {
     display: flex;
     flex-wrap: wrap;
@@ -418,7 +388,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     gap: 1.5rem;
   }
 
-  // Cadre « téléphone » autour de la démo
   &__phone {
     flex: 0 0 auto;
     width: min(280px, 100%);
@@ -430,9 +399,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7);
   }
 
-  // Écran : conteneur qui découpe proprement les angles de l'iframe
-  // (les iframes ne respectent pas toujours border-radius seules, surtout
-  // sur Safari/iOS → overflow:hidden + translateZ force le découpage).
   &__screen {
     width: 100%;
     height: 100%;
@@ -475,12 +441,9 @@ $glass-muted: rgba(244, 243, 241, 0.66);
   }
 }
 
-
-// --- Contenu « Mentions légales » dans le modal --------------
 .legal {
   color: $color-ink;
 
-  // Page /mentions-legales (même contenu que la fenêtre)
   &--page {
     padding: clamp(2.5rem, 6vh, 4rem) 0 clamp(3rem, 8vh, 5rem);
   }
@@ -491,7 +454,7 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     font-size: clamp(2rem, 5vw, 3rem);
     line-height: 1;
     margin-bottom: 2rem;
-    padding-right: 3rem; // place pour la croix
+    padding-right: 3rem;
   }
 
   &__block {
@@ -530,8 +493,6 @@ $glass-muted: rgba(244, 243, 241, 0.66);
     }
   }
 
-  // Tableau des outils (politique de confidentialité). Défilable seul sur
-  // mobile, et atteignable au clavier (tabindex sur le conteneur).
   &__table-wrap {
     overflow-x: auto;
     margin-top: 0.6rem;

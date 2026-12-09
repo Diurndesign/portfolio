@@ -1,20 +1,11 @@
-// ============================================================
-//  ÉDITORIAL — une seule mise en page pour les articles et guides
-// ============================================================
-// Même direction artistique que la page Services : le bleu texturé en
-// haut, des numéros en Plex Mono, des titres en Hello Paris léger, une
-// colonne de lecture étroite et centrée, des images de projets en grand
-// qui débordent de la colonne, des lignes fines au lieu des cartes grises.
-// Ce fichier vient après _article.scss et _landing.scss et les ajuste.
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 $mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-$lecture: 760px; // colonne de texte
-$large: 1120px; // images et grilles qui débordent
+$lecture: 760px;
+$large: 1120px;
 $ligne: rgba(var(--c-ink), 0.14);
 
-// Une image ou une grille plus large que la colonne de texte, centrée
 @mixin deborde($max: $large) {
   margin-left: calc((100% - min(#{$max}, 100vw - 2.5rem)) / 2);
   margin-right: calc((100% - min(#{$max}, 100vw - 2.5rem)) / 2);
@@ -29,7 +20,6 @@ $ligne: rgba(var(--c-ink), 0.14);
 }
 
 .article-page {
-  // --- En-tête : le bleu de la feuille ------------------------------
   .article-hero {
     background-color: rgb(var(--c-blue));
     background-image: url("/img/hero/papier-grain.webp");
@@ -62,14 +52,11 @@ $ligne: rgba(var(--c-ink), 0.14);
     max-width: 40rem;
   }
 
-  // --- Images : grandes, légendes en Plex Mono ----------------------
   .article-cover img,
   .article-figure img {
     border-radius: 10px;
   }
 
-  // Une image en hauteur ne remplit jamais tout l'écran : elle garde
-  // ses proportions, centrée, sans être rognée.
   .article-figure > img {
     width: auto;
     max-width: 100%;
@@ -81,14 +68,13 @@ $ligne: rgba(var(--c-ink), 0.14);
   .article-figure figcaption {
     @include etiquette;
     margin-top: 0.8rem;
-    font-size: 0.75rem; // 12 px au moins (WAVE)
+    font-size: 0.75rem;
     line-height: 1.6;
     letter-spacing: 0.08em;
     text-transform: none;
     color: rgba(var(--c-ink), 0.78);
   }
 
-  // --- « L'essentiel » et les repères : des lignes, pas des tuiles ----
   .article-key,
   .landing-intro {
     max-width: $lecture;
@@ -163,7 +149,6 @@ $ligne: rgba(var(--c-ink), 0.14);
     }
   }
 
-  // --- Une seule colonne de lecture, le sommaire en tête --------------
   .article-layout {
     display: block;
     max-width: $lecture;
@@ -192,8 +177,6 @@ $ligne: rgba(var(--c-ink), 0.14);
       border-top: 1px solid $ligne;
     }
 
-    // bloc simple : le numéro est posé à gauche, le texte s'enroule
-    // normalement (les lettres capitales sont dans des <span>)
     a {
       position: relative;
       display: block;
@@ -222,7 +205,6 @@ $ligne: rgba(var(--c-ink), 0.14);
     }
   }
 
-  // --- Sections numérotées ------------------------------------------
   .article-section + .article-section {
     padding-top: clamp(2.5rem, 6vh, 3.5rem);
     border-top: 1px solid $ligne;
@@ -250,7 +232,6 @@ $ligne: rgba(var(--c-ink), 0.14);
     font-weight: 300;
   }
 
-  // Images et grilles qui débordent de la colonne
   .article-figure,
   .article-figure--wide {
     @include deborde;
@@ -258,7 +239,6 @@ $ligne: rgba(var(--c-ink), 0.14);
     margin-bottom: clamp(2.25rem, 5vh, 3rem);
   }
 
-  // Deux images côte à côte, sans les rogner
   .article-figure--paire .article-figure__row {
     display: flex;
     gap: clamp(0.6rem, 1.2vw, 1rem);
@@ -271,7 +251,6 @@ $ligne: rgba(var(--c-ink), 0.14);
     }
   }
 
-  // --- Listes : des lignes fines ----------------------------------------
   .article-checks {
     grid-template-columns: 1fr;
     gap: 0;
@@ -339,7 +318,6 @@ $ligne: rgba(var(--c-ink), 0.14);
     color: rgb(var(--c-blue));
   }
 
-  // --- Encadré : une note sur le bleu -----------------------------------
   .article-callout {
     margin-top: 2rem;
     padding: clamp(1.4rem, 3vw, 2rem);
@@ -363,7 +341,6 @@ $ligne: rgba(var(--c-ink), 0.14);
     @include etiquette;
   }
 
-  // --- Projets liés : grandes cartes, deux par ligne ------------------------
   .landing__work .projets__grid {
     @include deborde;
     display: grid;
@@ -386,7 +363,6 @@ $ligne: rgba(var(--c-ink), 0.14);
     letter-spacing: 0.06em;
   }
 
-  // --- À lire aussi : cartes avec image -------------------------------------
   .article-related {
     max-width: $lecture;
     margin-left: auto;
@@ -431,14 +407,12 @@ $ligne: rgba(var(--c-ink), 0.14);
     @include etiquette;
   }
 
-  // --- Contact en fin de page : même colonne ---------------------------------
   .landing-contact {
     max-width: $large;
     margin-left: auto;
     margin-right: auto;
   }
 
-  // Journal : le dernier article en grand, image et texte côte à côte
   .article-related--une .article-related__grid {
     grid-template-columns: 1fr;
 

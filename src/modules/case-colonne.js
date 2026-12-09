@@ -1,9 +1,3 @@
-// ============================================================
-//  Études de cas en colonne
-// ============================================================
-// 1. Ouvrir une section à gauche amène ses images à l'écran (ordinateur).
-// 2. Un clic sur une image l'ouvre en grand ; Échap, un clic ou le bouton
-//    la referment.
 
 const page = document.querySelector(".cs-col");
 
@@ -19,7 +13,6 @@ if (page) {
     });
   });
 
-  // Introduction : quatre lignes, puis « Lire la suite » si elle est plus longue
   const wrap = page.querySelector(".cs-col__intro-wrap");
   const more = wrap && wrap.querySelector(".cs-col__more");
   if (wrap && more) {

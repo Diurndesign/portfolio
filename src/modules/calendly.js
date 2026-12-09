@@ -1,14 +1,3 @@
-// ============================================================
-//  Réservation d'appel — fenêtre Calendly légère
-// ============================================================
-// Le bouton « Réserver un appel » reste un VRAI lien (href vers Calendly,
-// target="_blank"), donc il fonctionne même sans JavaScript. Au clic, la
-// page de réservation s'ouvre dans une fenêtre du site, en iframe directe :
-// pas de script Calendly à télécharger (plus rapide que leur widget).
-// Le calendrier est préparé dès l'appui sur le bouton de la souris, juste
-// avant le clic, et jamais avant une action du visiteur. L'iframe est un peu plus
-// large que la fenêtre : sa barre de défilement reste hors champ.
-// L'événement GA4 « click_calendly » est envoyé par track.js.
 
 let modal = null;
 let frame = null;
@@ -54,7 +43,6 @@ function build() {
   document.addEventListener("keydown", (e) => {
     if (modal.hidden) return;
     if (e.key === "Escape") close();
-    // garde le focus dans la fenêtre (bouton fermer ↔ calendrier)
     if (e.key === "Tab" && !modal.contains(document.activeElement)) {
       e.preventDefault();
       modal.querySelector(".booking__close").focus();
@@ -62,7 +50,6 @@ function build() {
   });
 }
 
-// Prépare le calendrier (sans l'afficher) : il charge en arrière-plan
 function preload(url) {
   build();
   if (loadedUrl === url) return;
@@ -88,9 +75,6 @@ function close() {
 }
 
 function initCalendly() {
-  // Préchargement à l'appui du bouton de la souris (quelques dixièmes de
-  // seconde avant le clic) : rien n'est demandé à Calendly sans clic,
-  // comme l'indiquent les mentions légales.
   document.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "touch" || e.button !== 0) return;
     const trigger = e.target.closest && e.target.closest("[data-calendly]");
@@ -100,8 +84,6 @@ function initCalendly() {
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-calendly]");
     if (!trigger) return;
-    // Respecte l'intention d'ouvrir dans un nouvel onglet (clic milieu,
-    // Cmd/Ctrl/Maj) : on laisse le navigateur suivre le lien normalement.
     if (e.button === 1 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     open(trigger.getAttribute("href"));

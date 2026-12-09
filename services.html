@@ -3,15 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Analytics (G-FGQXLJR38H) est chargé après consentement, voir /src/modules/consent.js -->
 
     <meta name="description" content="Diurn Studio, studio de design à Nice : stratégie de marque, identité visuelle, site internet codé sur mesure, image et mouvement, d'une même main." />
     <title>Identité de marque et création de site à Nice | Diurn Studio</title>
 
-    <!-- Favicon (carré bleu de marque) -->
     <!--#include partials/head-icons.html-->
 
-    <!-- Open Graph (aperçu de partage) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Diurn Studio" />
     <meta property="og:locale" content="fr_FR" />
@@ -21,7 +18,6 @@
     <meta property="og:image" content="https://www.diurnstudio.fr/img/og-cover.png" />
     <meta property="og:image:alt" content="Diurn Studio, studio de design à Nice" />
 
-    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Identité de marque et création de site à Nice | Diurn Studio" />
     <meta name="twitter:description" content="Diurn Studio, studio de design à Nice : stratégie de marque, identité visuelle, site internet codé sur mesure, image et mouvement, d'une même main." />
@@ -29,7 +25,6 @@
 
     <link rel="canonical" href="https://www.diurnstudio.fr/services" />
 
-    <!-- Données structurées : liste des services -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -45,10 +40,8 @@
     </script>
   </head>
   <body>
-    <!-- ===================== NAVBAR ===================== -->
     <!--#include partials/nav.html-->
 
-    <!-- ===================== SERVICES ===================== -->
     <main class="svx" id="main">
       <header class="svx-hero">
         <div class="svx-wrap">
@@ -151,7 +144,6 @@
                 >
                   <input type="hidden" name="access_key" value="e5c89c34-54c5-4f3a-8c1f-6a8d4c359c75" />
                   <input type="hidden" name="from_name" value="Formulaire diurnstudio.fr" />
-                  <!-- Anti-spam (pot de miel) : masqué, ne doit jamais être coché -->
                   <input
                     type="checkbox"
                     name="botcheck"
@@ -203,17 +195,11 @@
               </div>
             </div>
 
-            <!-- La carte de visite (à retourner pour voir les coordonnées),
-                 puis les avis clients -->
             <div class="contact__aside">
               <div class="contact__card">
-                <!-- Carte de visite à retourner : recto « Diurn Studio » gaufré,
-                     verso les coordonnées. Le texte du verso reste dans le HTML
-                     (lu par Google et les lecteurs d'écran). -->
                 <div class="hero__card">
                   <div class="hero__card-inner">
                     <div class="hero__card-flipper">
-                      <!-- Tranches : l'épaisseur de la carte, visible quand elle tourne -->
                       <span class="hero__card-edge" style="--i: 1" aria-hidden="true"></span>
                       <span class="hero__card-edge" style="--i: 2" aria-hidden="true"></span>
                       <span class="hero__card-edge" style="--i: 3" aria-hidden="true"></span>
@@ -222,9 +208,6 @@
                       <span class="hero__card-edge" style="--i: 6" aria-hidden="true"></span>
                       <span class="hero__card-edge" style="--i: 7" aria-hidden="true"></span>
                       <div class="hero__card-face hero__card-face--front">
-                        <!-- Recto, comme la carte imprimée (mise en situation de l'étude
-                             de cas) : le gypaète au-dessus du logotype, en encre crème.
-                             Le nom est donné par aria-label (WAVE : pas de texte caché). -->
                         <div class="hero__card-recto">
                           <span class="hero__card-oiseau" aria-hidden="true"></span>
                           <span class="logo-nom" role="img" aria-label="Diurn Studio"></span>
@@ -234,14 +217,10 @@
                           <span class="sr-only">Retourner la carte pour voir mes coordonnées</span>
                         </button>
                       </div>
-                      <!-- Verso : présentation à gauche, contact à droite, comme une
-                           carte de visite. Un clic hors des liens retourne la carte. -->
                       <div class="hero__card-face hero__card-face--back" inert>
                         <button class="hero__card-back" type="button">
                           <span class="sr-only">Retourner la carte côté recto</span>
                         </button>
-                        <!-- Verso, comme la carte imprimée : logotype en haut à gauche,
-                             nom et fonction en bas à gauche, coordonnées en bas à droite. -->
                         <div class="hero__card-body hero__card-body--verso">
                           <p class="hero__card-logo">
                             <span class="logo-nom" role="img" aria-label="Diurn Studio"></span>
@@ -284,10 +263,8 @@
       </section>
     </main>
 
-    <!-- ===================== FOOTER ===================== -->
     <!--#include partials/footer.html-->
 
-    <!-- ===================== BANDEAU COOKIES ===================== -->
     <div
       class="cookie-consent"
       id="cookie-consent"
@@ -322,7 +299,6 @@
       </div>
     </div>
 
-    <!-- Contenu du modal « Mentions légales » (cloné à l'ouverture) -->
     <template id="detail-legal">
       <div class="legal">
         <h3 class="legal__title" id="modal-title">Mentions légales</h3>
@@ -450,7 +426,6 @@
       </div>
     </template>
 
-    <!-- Modal réutilisable -->
     <div class="modal" id="modal" aria-hidden="true">
       <div class="modal__overlay" data-close></div>
       <div class="modal__dialog" role="dialog" aria-modal="true" aria-label="Détail du projet">

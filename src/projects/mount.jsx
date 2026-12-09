@@ -1,6 +1,3 @@
-// Montage du composant React « Projets » dans la page d'accueil.
-// Chargé dynamiquement par main.js uniquement si #projects-root existe,
-// pour que React ne pèse pas sur les autres pages (code-splitting).
 import { createRoot } from "react-dom/client";
 import Projects from "./Projects.jsx";
 

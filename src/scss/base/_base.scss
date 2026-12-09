@@ -1,6 +1,3 @@
-// ============================================================
-//  BASE — styles globaux
-// ============================================================
 @use "../abstracts/variables" as *;
 
 body {
@@ -15,7 +12,6 @@ body {
   color: $color-blue;
 }
 
-// Lien d'évitement « Aller au contenu » : hors écran, visible au focus
 .skip-link {
   position: fixed;
   z-index: 300;
@@ -36,26 +32,18 @@ body {
   }
 }
 
-// Hello Paris Serif soude certaines paires de lettres par des ligatures
-// (« lo », « li », « qu », « que ») : « interlocuteur » devenait difficile à
-// lire. Les lettres restent séparées partout.
 body {
   font-variant-ligatures: no-common-ligatures;
 }
 
-// Hello Paris Serif dessine « œ » avec une approche trop large : un blanc
-// apparaît avant la lettre suivante (« Œ UVRE »). On resserre à la main.
 .oe {
   margin-right: -0.3em;
 }
 
-// Sigles dans la police d'affichage (modules/caps.js) : minuscules, donc
-// petites capitales nettes au lieu des capitales ornées
 .caps {
   text-transform: lowercase;
 }
 
-// Contenu réservé aux lecteurs d'écran (masqué visuellement)
 .sr-only {
   position: absolute;
   width: 1px;
@@ -66,7 +54,6 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-  // invisible, mais contraste lisible pour les outils d'audit (WAVE)
   color: #000;
   background: #fff;
 }

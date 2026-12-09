@@ -1,17 +1,3 @@
-// ============================================================
-//  Capitales dans la police d'affichage
-// ============================================================
-// Dans Hello Paris Serif, les capitales sont ornées (arabesques) et les
-// minuscules s'affichent en petites capitales droites. Seule la première
-// lettre d'un titre garde sa capitale ornée (c'est le style des titres) :
-// au milieu d'un titre, une capitale ornée déborde sur le mot d'avant
-// (« chezDiurn ») et une suite de capitales (IA, FAQ…) devient illisible.
-// Ces capitales sont enveloppées dans <span class="caps">, affichées en
-// minuscules, donc en petites capitales nettes. Le texte ne change pas.
-// Exception à la capitale initiale : le T orné se lit comme un I
-// (« Irouvé sur Google ») ; un titre qui commence par T le garde droit.
-// Les noms de projets (cartes, fiches) gardent leur graphie : seules
-// leurs suites de capitales sont adoucies.
 
 const CAP = /[A-ZÀ-ÖØ-Þ]/;
 const CAPS_ALL = /[A-ZÀ-ÖØ-Þ]+/g;
@@ -22,7 +8,6 @@ function isDisplay(el) {
   return getComputedStyle(el).fontFamily.startsWith('"Hello Paris');
 }
 
-// Bloc qui porte le titre (premier ancêtre qui n'est pas « inline »)
 function blockOf(el) {
   let b = el;
   while (b.parentElement && getComputedStyle(b).display.startsWith("inline")) b = b.parentElement;
@@ -35,7 +20,6 @@ function wrapText(node) {
   const el = node.parentElement;
   if (!el || el.closest(".caps, script, style, textarea, [contenteditable]") || !isDisplay(el)) return;
   const brand = !!el.closest(BRAND);
-  // lettres déjà présentes avant ce texte dans le même titre
   const range = document.createRange();
   range.setStart(blockOf(el), 0);
   range.setEnd(node, 0);
@@ -47,8 +31,6 @@ function wrapText(node) {
   text.replace(CAPS_ALL, (match, index) => {
     if (!seenLetter) seenLetter = LETTER.test(text.slice(0, index));
     const initial = !seenLetter;
-    // capitale initiale du titre : gardée ; ailleurs, adoucie (sauf noms
-    // de projets, où seules les suites de capitales le sont)
     const keep = match.length === 1 && (initial || brand) && !(initial && match === "T");
     const start = initial && match.length > 1 ? 1 : 0;
     if (!keep && match.length > start) {
@@ -84,7 +66,6 @@ function scan(root) {
 
 function initCaps() {
   scan(document.body);
-  // Contenu ajouté ensuite : grille de projets (React), fiches en fenêtre
   new MutationObserver((records) => {
     records.forEach((r) => r.addedNodes.forEach(scan));
   }).observe(document.body, { childList: true, subtree: true });

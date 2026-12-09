@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Analytics (G-FGQXLJR38H) est chargé après consentement, voir /src/modules/consent.js -->
 
     <meta
       name="description"
@@ -11,10 +10,8 @@
     />
     <title>Diurn Studio : identité visuelle et site internet à Nice</title>
 
-    <!-- Favicon (carré bleu de marque) -->
     <!--#include partials/head-icons.html-->
 
-    <!-- Open Graph (aperçu de partage : LinkedIn, Instagram, WhatsApp, iMessage…) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Diurn Studio" />
     <meta property="og:locale" content="fr_FR" />
@@ -33,7 +30,6 @@
     <meta property="og:image:height" content="1260" />
     <meta property="og:image:alt" content="Diurn Studio, identité visuelle et site internet à Nice" />
 
-    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -47,7 +43,6 @@
 
     <link rel="canonical" href="https://www.diurnstudio.fr/" />
 
-    <!-- Données structurées (SEO) : activité de design & développement à Nice -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -159,13 +154,8 @@
     </script>
   </head>
   <body class="page-accueil">
-    <!-- ===================== NAVBAR ===================== -->
-    <!-- Lien d'évitement : premier élément au clavier, visible au focus -->
     <a class="skip-link" href="#main">Aller au contenu</a>
     <nav class="nav" aria-label="Navigation principale">
-      <!-- Le même bandeau blanc sur toutes les pages. Sur l'accueil, il
-           descend quand le gypaète de la feuille sort de l'écran
-           (modules/oiseau.js) ; un clic sur l'oiseau ramène en haut. -->
       <div class="nav__top">
         <ul class="nav__menu" id="nav-menu">
           <li><a href="#projets" class="nav__link">Projets</a></li>
@@ -183,11 +173,7 @@
       </div>
     </nav>
 
-    <!-- ===================== HERO ===================== -->
     <header class="hero hero--feuille" id="accueil" data-ouverture>
-      <!-- Le hero comme une feuille de Canson bleue posée sur un fond blanc :
-           petits textes en police à chasse fixe dans les coins, le nom en
-           relief ton sur ton et le gypaète posé au centre. -->
       <div class="feuille">
 
         <h1 class="feuille__coin feuille__coin--hg">
@@ -200,8 +186,6 @@
           <a href="#contact">Contact</a>
         </nav>
 
-        <!-- Le gypaète au milieu du nom : DiUrN à gauche, STudio à droite
-             (les lettres du vrai logotype, dessinées par un masque) -->
         <div class="feuille__centre" aria-hidden="true">
           <span class="feuille__mot feuille__mot--diurn"></span>
           <img class="feuille__oiseau" src="/img/gypaete-blanc-v1.webp" alt="" width="773" height="811" fetchpriority="high" />
@@ -222,11 +206,6 @@
         </p>
       </div>
     </header>
-    <!-- Ouverture « La carte » : pose l'état de départ (une carte bleue au centre,
-         la tête du gypaète en gros plan dedans) AVANT le premier affichage, pour éviter un flash de la
-         feuille entière. modules/ouverture.js joue ensuite l'animation.
-         Une fois par visite, jamais sur une ancre ni avec « animations réduites ».
-         Sans JS, ou si le module ne répond pas en 4 s, la feuille s'affiche normalement. -->
     <script>
       (function () {
         try {
@@ -240,8 +219,6 @@
           var F = f.getBoundingClientRect(), O = o.getBoundingClientRect(), W = F.width, H = F.height;
           var cw = W < 760 ? Math.min(150, W * 0.42) : Math.min(210, W * 0.16), ch = cw * 1.36;
           var hx = O.left - F.left + O.width * 0.84, hy = O.top - F.top + O.height * 0.09;
-          // la carte au centre de la feuille ; le gros plan est décalé pour que
-          // la tête du gypaète tombe au milieu de la carte
           var l = (W - cw) / 2, t = (H - ch) / 2;
           var carte = "inset(" + t + "px " + (W - cw - l) + "px " + (H - ch - t) + "px " + l + "px)";
           f.style.setProperty("--ouverture-carte", carte);
@@ -260,19 +237,11 @@
       })();
     </script>
 
-    <!-- Barre du haut : dès que le gypaète de la feuille n'est plus à
-         l'écran, il réapparaît ici, en petit (modules/oiseau.js). Un clic
-         ramène en haut de la page. -->
-
-    <!-- ===================== SECTIONS (placeholders) ===================== -->
     <main id="main">
       <section id="projets" class="section section--projets" data-nav-light>
         <div class="projets">
           <h2 class="sr-only">Projets</h2>
 
-          <!-- Grille filtrable (React) montée dans #projects-root.
-               La grille ci-dessous reste le repli sans JavaScript et le
-               contenu indexable ; React la remplace par la version à filtres. -->
           <div id="projects-root">
           <ul class="projets__grid">
             <li class="card card--bleu">
@@ -397,7 +366,6 @@
 
           </div>
 
-          <!-- Les quatre métiers du studio, chacun vers sa partie de la page Services -->
           <section class="services-band services-band--quatre" aria-labelledby="services-band-title">
             <h2 class="section__title services-band__title" id="services-band-title">Services</h2>
             <a class="services-band__item" href="/services#strategie">
@@ -423,8 +391,6 @@
           </section>
         </div>
 
-        <!-- Dégradé de transition : le crème de la section Projets
-             s'évapore vers le bleu de la section suivante (symétrique du hero). -->
         <div class="projets__fade" aria-hidden="true"></div>
 
       </section>
@@ -499,7 +465,6 @@
                 >
                   <input type="hidden" name="access_key" value="e5c89c34-54c5-4f3a-8c1f-6a8d4c359c75" />
                   <input type="hidden" name="from_name" value="Formulaire diurnstudio.fr" />
-                  <!-- Anti-spam (pot de miel) : masqué, ne doit jamais être coché -->
                   <input
                     type="checkbox"
                     name="botcheck"
@@ -551,17 +516,11 @@
               </div>
             </div>
 
-            <!-- La carte de visite (à retourner pour voir les coordonnées),
-                 puis les avis clients -->
             <div class="contact__aside">
               <div class="contact__card">
-                <!-- Carte de visite à retourner : recto « Diurn Studio » gaufré,
-                     verso les coordonnées. Le texte du verso reste dans le HTML
-                     (lu par Google et les lecteurs d'écran). -->
                 <div class="hero__card">
                   <div class="hero__card-inner">
                     <div class="hero__card-flipper">
-                      <!-- Tranches : l'épaisseur de la carte, visible quand elle tourne -->
                       <span class="hero__card-edge" style="--i: 1" aria-hidden="true"></span>
                       <span class="hero__card-edge" style="--i: 2" aria-hidden="true"></span>
                       <span class="hero__card-edge" style="--i: 3" aria-hidden="true"></span>
@@ -570,9 +529,6 @@
                       <span class="hero__card-edge" style="--i: 6" aria-hidden="true"></span>
                       <span class="hero__card-edge" style="--i: 7" aria-hidden="true"></span>
                       <div class="hero__card-face hero__card-face--front">
-                        <!-- Recto, comme la carte imprimée (mise en situation de l'étude
-                             de cas) : le gypaète au-dessus du logotype, en encre crème.
-                             Le nom est donné par aria-label (WAVE : pas de texte caché). -->
                         <div class="hero__card-recto">
                           <span class="hero__card-oiseau" aria-hidden="true"></span>
                           <span class="logo-nom" role="img" aria-label="Diurn Studio"></span>
@@ -582,14 +538,10 @@
                           <span class="sr-only">Retourner la carte pour voir mes coordonnées</span>
                         </button>
                       </div>
-                      <!-- Verso : présentation à gauche, contact à droite, comme une
-                           carte de visite. Un clic hors des liens retourne la carte. -->
                       <div class="hero__card-face hero__card-face--back" inert>
                         <button class="hero__card-back" type="button">
                           <span class="sr-only">Retourner la carte côté recto</span>
                         </button>
-                        <!-- Verso, comme la carte imprimée : logotype en haut à gauche,
-                             nom et fonction en bas à gauche, coordonnées en bas à droite. -->
                         <div class="hero__card-body hero__card-body--verso">
                           <p class="hero__card-logo">
                             <span class="logo-nom" role="img" aria-label="Diurn Studio"></span>
@@ -632,10 +584,8 @@
       </section>
     </main>
 
-    <!-- ===================== FOOTER ===================== -->
     <!--#include partials/footer.html-->
 
-    <!-- ===================== BANDEAU COOKIES ===================== -->
     <div
       class="cookie-consent"
       id="cookie-consent"
@@ -670,7 +620,6 @@
       </div>
     </div>
 
-    <!-- Contenu du modal « Mentions légales » (cloné à l'ouverture) -->
     <template id="detail-legal">
       <div class="legal">
         <h3 class="legal__title" id="modal-title">Mentions légales</h3>
@@ -798,7 +747,6 @@
       </div>
     </template>
 
-    <!-- Modal réutilisable -->
     <div class="modal" id="modal" aria-hidden="true">
       <div class="modal__overlay" data-close></div>
       <div class="modal__dialog" role="dialog" aria-modal="true" aria-label="Détail du projet">

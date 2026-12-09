@@ -1,10 +1,3 @@
-// ============================================================
-//  SERVICES — quatre métiers, la direction artistique de Diurn
-// ============================================================
-// En haut, le bleu de la feuille et le gypaète blanc. Puis un métier par
-// section sur le crème : numéro en Plex Mono, nom en Hello Paris, une
-// phrase, un texte court, une liste, et les images des vrais projets en
-// grand. Pas de prix ici : ils sont sur la page « Combien coûte un site ».
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -29,11 +22,9 @@ $mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   margin: 0;
 }
 
-// --- Haut de page : le bleu et le gypaète -------------------------
 .svx-hero {
   position: relative;
   background-color: $color-blue;
-  // la même texture de papier que la feuille de l'accueil
   background-image: url("/img/hero/papier-grain.webp");
   background-size: 512px;
   background-blend-mode: overlay;
@@ -85,7 +76,6 @@ $mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 .svx-hero__oiseau {
-  // dans la largeur du texte, à droite du titre
   position: absolute;
   right: 0;
   top: clamp(3.5rem, 7vw, 5.5rem);
@@ -99,7 +89,6 @@ $mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// Sommaire des quatre métiers
 .svx-index {
   list-style: none;
   margin: clamp(2.5rem, 6vw, 4.5rem) 0 0;
@@ -151,7 +140,6 @@ $mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// --- Un métier ------------------------------------------------------
 .svx-metier {
   width: min(100% - 2.5rem, 1240px);
   margin-inline: auto;
@@ -203,8 +191,6 @@ $mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   line-height: 1.7;
   color: $color-ink-muted;
 
-  // Liens vers les études de cas, dans le texte : soulignés finement,
-  // pour qu'on les voie sans casser la lecture.
   a {
     color: $color-ink;
     text-decoration: underline;
@@ -243,7 +229,6 @@ $mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// Les images : une grande, puis deux côte à côte, à la même hauteur
 .svx-metier__images {
   display: grid;
   gap: clamp(0.6rem, 1.2vw, 1rem);
@@ -274,7 +259,6 @@ $mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// --- La méthode, sur l'encre ----------------------------------------
 .svx-methode {
   margin-top: clamp(4rem, 10vw, 8rem);
   background: $color-ink;
@@ -346,13 +330,11 @@ $mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 }
 
-// Le contact garde son bleu (la page est crème)
 .svx #contact.section--contact {
   background: $color-blue;
   color: $color-white;
 }
 
-// L'encre de la méthode passe au bleu du contact sans ligne
 .svx #contact.section--contact::before {
   height: clamp(5rem, 12vh, 9rem);
   background: linear-gradient(to bottom, rgb(var(--c-ink)) 0%, rgba(var(--c-ink), 0.55) 35%, rgba(var(--c-ink), 0) 100%);

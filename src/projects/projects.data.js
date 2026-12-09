@@ -1,27 +1,3 @@
-// ============================================================
-//  Données des projets — SOURCE UNIQUE
-// ============================================================
-// Tout un projet (carte de la grille + fiche de la modale) est décrit ici,
-// dans un seul objet. Pour AJOUTER UN PROJET : copie un bloc ci-dessous,
-// change les valeurs, mets les images dans public/img/projets/, puis
-// `git push`. Rien d'autre à toucher (la modale est générée depuis ces data).
-//
-// Champs d'une carte : id, kind, title, cat, tags, img.
-//   - tags  : catégories de filtre (voir `filters` plus bas).
-//   - group : (optionnel) "labo" pour un projet personnel ou de formation.
-//             Plus utilisé depuis le tri de déc. 2026 : seuls les projets
-//             clients et les projets du studio sont montrés.
-//   - kind "modal" → ouvre la fiche `detail` ci-dessous.
-//   - kind "link"  → renvoie vers une autre page (lien externe).
-//   - video : (optionnel) { src, poster, width, height } : film muet en
-//             boucle dans la tuile, à la place de l'image (format 4:3).
-//
-// Champs d'une fiche `detail` (projets "modal") :
-//   - cat     : (optionnel) titre de catégorie dans la fiche, sinon reprend `cat`.
-//   - stack   : étiquettes techniques affichées en haut de la fiche.
-//   - body    : paragraphes (le HTML <strong> est autorisé).
-//   - links   : (optionnel) boutons (démo, GitHub, site en ligne…).
-//   - gallery : { screens, images[] }. screens:true = rendu "captures encadrées".
 
 export const filters = [
   { id: "all", label: "Tout" },

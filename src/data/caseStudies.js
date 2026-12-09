@@ -1,40 +1,3 @@
-// ============================================================
-//  Études de cas — SOURCE UNIQUE
-// ============================================================
-// Chaque étude de cas est décrite ici, dans un seul objet. La page
-// /realisations/<slug> est GÉNÉRÉE à partir de ces données au build
-// (voir src/case-study/generate.js + render.js). Pour AJOUTER UNE ÉTUDE :
-// copier un bloc ci-dessous, changer les valeurs, mettre les images dans
-// public/img/realisations/<slug>/, puis `git push`. Rien d'autre à toucher
-// (la page, l'entrée du sitemap avec sa date et les liens « autres réalisations » se font
-// tout seuls).
-//
-// Champs d'une entrée :
-//   slug        : identifiant d'URL (/realisations/<slug>).
-//   seo         : { title, description, ogImage, canonical }.
-//   breadcrumb  : libellé de la page dans le fil d'Ariane.
-//   cat         : catégorie affichée sur la carte de la page /realisations.
-//   h1, intro   : titre principal + accroche.
-//   hero        : { src, alt, width, height } (image principale).
-//   facts[]     : { label, value } (repères).
-//   live        : { url, label } (lien « voir le site en ligne »), optionnel.
-//   sections[]  : blocs dans l'ordre d'affichage. type =
-//                 "text"    → { heading, paragraphs[] }
-//                 "cards"   → { heading, intro?, cards: [{ title, text }] }
-//                 "gallery" → { images: [{ src, alt, width, height, full? }] }
-//                 "quote"   → { heading, quote, author }
-//                 "faq"     → { heading, label, items: [{ q, a }] }
-//   cta         : { heading, text } (bloc d'appel final).
-//
-// Mise en page éditoriale (layout: "editorial", toutes les études de cas) :
-//   kicker      : petite ligne au-dessus du titre.
-//   hero.video  : film en tête à la place de l'image (+ poster, videoAlt).
-//   sections[]  : "brief"   → { panels: [{ title, paragraphs | list + note | figures }],
-//                               link?, images[] } (panneau collant + mosaïque)
-//                 "chapter" → { num, label, heading, paragraphs[], images? (half: true = demi-largeur), palette?,
-//                               tone?: "ink" | "blue" } (chapitre numéroté)
-//                 "stats"   → { items: [{ value, label }] } (faits vérifiables seulement)
-//   images      : { src, alt, width, height, full? | narrow?, video?, caption? }
 
 export const caseStudies = [
   {
@@ -826,7 +789,6 @@ export const caseStudies = [
           "Des images sombres et texturées, prises au plus près du travail de la matière, utilisées sur le site et dans la communication de la marque.",
         ],
         images: [
-          // La carte en 3D (modules/carte-3d.js), à côté de la photo de la carte
           { src: "/img/projets/gd-carte-3d/poster.webp", carte3d: "/img/projets/gd-carte-3d/", alt: "Carte de visite noire de Gdunan, monogramme GD gaufré à froid, en 3D", width: 1000, height: 1000,
             carte3dInfos: {
               kicker: "Étude de cas · Gdunan",
@@ -1247,7 +1209,6 @@ export const caseStudies = [
     kicker: "Étude de cas · Vidéo d'événement · 2026",
     h1: "Frères d'Encre : trois films d'événement pour un salon de tatouage à Nice",
     intro: "Un salon de tatouage vit autant de ses soirées que de ses rendez-vous. Pour Frères d'Encre, rue Arson à Nice, j'ai filmé et monté trois vidéos de présentation d'événements&nbsp;: deux soirées au PAM et la soirée de début d'année au Mama Shelter. J'ai aussi conçu les carrousels de présentation de deux tatoueurs du salon, Shadow et Hominum. Des formats pensés pour Instagram, qui montrent les artistes au travail.",
-    // la carte de l'accueil (noir et blanc) ; dans la page, les trois films complets ouvrent la colonne
     hero: {
       src: "/img/realisations/freres-dencre/tuile-freres-dencre-nb.webp",
       alt: "Trois plans des films Frères d'Encre côte à côte, en noir et blanc",

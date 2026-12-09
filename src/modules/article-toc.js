@@ -1,6 +1,3 @@
-// ============================================================
-//  Sommaire des articles — surligne la section en cours de lecture
-// ============================================================
 
 function initArticleToc() {
   const links = [...document.querySelectorAll(".article-toc a[href^='#']")];
@@ -20,7 +17,6 @@ function initArticleToc() {
         if (link) link.classList.add("is-active");
       });
     },
-    // bande au tiers haut de l'écran : la section lue est celle qui la croise
     { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
   );
 
