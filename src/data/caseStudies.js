@@ -309,8 +309,8 @@ export const caseStudies = [
           "C'est aussi ce que Duova montre de la méthode du studio&nbsp;: un nom réfléchi, un symbole construit, une palette tenue, et un produit pensé jusqu'au dernier écran.",
         ],
         images: [
-          { src: "/img/realisations/duova/bureau.webp", alt: "Mise en situation : le tableau de bord Duova ouvert sur l'ordinateur du studio, à côté d'un croquis du symbole et des cartes de Diurn Studio", width: 1600, height: 1205 },
-          { src: "/img/realisations/duova/telephone.webp", alt: "Mise en situation : un téléphone posé sur une table, ouvert sur l'espace client Duova et la piste de logo à valider", width: 1600, height: 1205 },
+          { src: "/img/realisations/duova/bureau.webp", alt: "Mise en situation : le tableau de bord Duova ouvert sur l'ordinateur du studio, à côté d'un croquis du symbole et de nuanciers bleu roi", width: 1600, height: 1205 },
+          { src: "/img/realisations/duova/telephone.webp", alt: "Mise en situation : un téléphone posé sur une table, ouvert sur l'espace client Duova et la piste de logo à valider, à côté d'un carnet de notes", width: 1600, height: 1205 },
         ],
       },
     ],
