@@ -1180,7 +1180,7 @@ export const caseStudies = [
           "Ce sont des mises en situation&nbsp;: des scènes composées pour vérifier que le logo reste lisible et reconnaissable, en grand comme en petit.",
         ],
         images: [
-          { src: "/img/realisations/pressing-azur-eco/vitrine.webp", alt: "Mise en situation : la vitrine d'un pressing dans une rue de Nice, le logo sur la vitre et l'emblème sur le store", width: 1600, height: 1205, full: true },
+          { src: "/img/realisations/pressing-azur-eco/vitrine.webp", alt: "Mise en situation : la vitrine d'un pressing dans une rue de Nice, le logo sur la vitre dépolie et l'emblème sur le store", width: 1600, height: 1205, full: true },
           { src: "/img/realisations/pressing-azur-eco/housse.webp", alt: "Mise en situation : la housse d'un vêtement rendu, imprimée du logo Azur Eco", width: 1600, height: 1205, full: true },
           { src: "/img/realisations/pressing-azur-eco/chemise-pliee.webp", alt: "Mise en situation : une chemise pliée tenue par une bande à l'emblème et au nom Azur Eco", width: 1600, height: 1205, full: true },
           { src: "/img/realisations/pressing-azur-eco/etiquette-dessin.webp", alt: "L'étiquette : la mascotte debout sur l'emblème", width: 1080, height: 1350 },
