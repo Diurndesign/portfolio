@@ -834,7 +834,7 @@ export const caseStudies = [
     cat: "Identité de marque",
     h1: "Ewa FLR : l'identité de marque d'une cheffe",
     intro: "Une cheffe se fait connaître par sa cuisine&nbsp;: son image doit l'accompagner sans lui voler la vedette. Pour Ewa FLR, j'ai créé une identité de marque minimale et végétale, un logotype vertical tout en finesse et une seule couleur, le bleu béton, qui laisse les produits au premier plan, du menu jusqu'au tablier.",
-    hero: { src: "/img/projets/ewa-5.webp", alt: "Univers de marque Ewa FLR : tote bag, menu et légumes de saison", width: 1000, height: 666 },
+    hero: { src: "/img/projets/ewa-assiette.webp", alt: "Mise en situation Ewa FLR : assiette en verre gris-bleu comme une pierre, betterave rôtie et chèvre frais", width: 1599, height: 1205 },
     facts: [
       { label: "Client", value: "Ewa FLR" },
       { label: "Secteur", value: "Cheffe, cuisine" },
@@ -916,6 +916,8 @@ export const caseStudies = [
         ],
         images: [
           { src: "/img/projets/ewa-2.webp", alt: "Cartes de visite recto-verso Ewa FLR", width: 1000, height: 750, full: true },
+          { src: "/img/projets/ewa-tote.webp", alt: "Mise en situation : tote bag bleu béton Ewa FLR, légumes dessinés au trait et « La saison d'abord »", width: 1600, height: 1993 },
+          { src: "/img/projets/ewa-carte-saison-portrait.webp", alt: "Mise en situation : carte de saison Ewa FLR glissée dans une serviette en lin bleu béton", width: 967, height: 1205 },
         ],
       },
       {
@@ -1020,6 +1022,9 @@ export const caseStudies = [
         paragraphs: [
           "Deux couleurs seulement, qui donnent un ton élégant et restent faciles à imprimer sur une étiquette, un sac ou une carte.",
         ],
+        images: [
+          { src: "/img/projets/elo-tampon.webp", alt: "Mise en situation : le tampon Elo vient de marquer une pochette en kraft sur l'établi", width: 1600, height: 1205, full: true },
+        ],
       },
       {
         type: "chapter",
@@ -1028,6 +1033,9 @@ export const caseStudies = [
         heading: "Un ruban gansé griffé « Elo ».",
         paragraphs: [
           "Le logo passe du papier au textile : un ruban à coudre sur les créations, comme la griffe d'une maison de couture.",
+        ],
+        images: [
+          { src: "/img/projets/elo-colis.webp", alt: "Mise en situation : colis d'une création Elo, logo sur le couvercle, papier de soie, ruban et carte « Cousu main pour vous »", width: 1599, height: 1205, full: true },
         ],
       },
       {
@@ -1039,7 +1047,10 @@ export const caseStudies = [
           "Une marque qui s'applique aussi bien aux compositions florales qu'aux tissus. Le logo fonctionne aussi bien sur un écran que cousu sur un vêtement.",
           "Une refonte ne repart pas de rien : on garde ce qui fait l'identité de la personne et on le rend plus lisible.",
         ],
-        images: [{ src: "/img/projets/elo-3.webp", alt: "Composition florale avec le logo Elo Ab", width: 1000, height: 1254, narrow: true }],
+        images: [
+          { src: "/img/projets/elo-etiquette.webp", alt: "Mise en situation : étiquette tissée Elo cousue dans le col d'une robe noire", width: 1600, height: 1205, full: true },
+          { src: "/img/projets/elo-3.webp", alt: "Composition florale avec le logo Elo Ab", width: 1000, height: 1254, narrow: true },
+        ],
       },
     ],
     related: [

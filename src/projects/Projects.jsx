@@ -11,7 +11,7 @@ const TILE_WIDTHS = {
   "/img/realisations/freres-dencre/tuile-freres-dencre-nb.webp": [800],
   "/img/projets-mosaique/az-5-creme-hd-v2.webp": [800, 1200],
   "/img/projets-mosaique/elo-2-creme-hd.webp": [800, 1200],
-  "/img/projets-mosaique/ewa-5-nb-hd.webp": [800, 1200],
+  "/img/projets-mosaique/ewa-assiette-nb-hd.webp": [800, 1200],
   "/img/projets-mosaique/atelier-chaux-bleu-hd.webp": [800, 1200],
 };
 

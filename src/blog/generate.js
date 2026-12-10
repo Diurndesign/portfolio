@@ -168,7 +168,7 @@ const absolute = (u) => (/^https?:\/\//.test(u) ? u : u ? SITE + (u.startsWith("
 const byline = `<p class="article-hero__byline"><img src="/img/photo-profil-160.webp" alt="Jérémy Bendenoun, fondateur de Diurn Studio" width="40" height="40" /><span>Par <strong>Jérémy Bendenoun</strong>, fondateur de Diurn Studio, studio de design à Nice</span></p>`;
 
 const GUIDES = [
-  { href: "/services#identite", kicker: "Le métier", title: "Identité visuelle", desc: "Le logo, les couleurs, les typographies et la charte qui les rassemble.", img: "/img/projets/ewa-5.webp", alt: "Identité Ewa FLR déclinée sur un tablier et un menu" },
+  { href: "/services#identite", kicker: "Le métier", title: "Identité visuelle", desc: "Le logo, les couleurs, les typographies et la charte qui les rassemble.", img: "/img/projets/ewa-tote.webp", alt: "Identité Ewa FLR : tote bag bleu béton aux légumes dessinés" },
   { href: "/services#site", kicker: "Le métier", title: "Site internet", desc: "Un site dessiné et codé par la même main, pensé d'abord pour le téléphone.", img: "/img/projets/gd-ordinateur-mobile.webp", alt: "Le site Gdunan sur ordinateur et téléphone" },
   { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Duova, Gdunan, Elo Ab, Frères d'Encre et les autres projets du studio.", img: "/img/realisations/diurn-studio/planche-declinaisons-v4.webp", alt: "Les déclinaisons du logo Diurn Studio" },
 ];
@@ -180,7 +180,7 @@ const NEXT_STEPS = [
 ];
 
 const NEXT_STEPS_IDENTITE = [
-  { href: "/services#identite", kicker: "Le métier", title: "Identité visuelle", desc: "Le logo, les couleurs, les typographies et la charte, puis le site qui les porte.", img: "/img/projets/ewa-5.webp", alt: "Identité Ewa FLR déclinée sur un tablier et un menu" },
+  { href: "/services#identite", kicker: "Le métier", title: "Identité visuelle", desc: "Le logo, les couleurs, les typographies et la charte, puis le site qui les porte.", img: "/img/projets/ewa-tote.webp", alt: "Identité Ewa FLR : tote bag bleu béton aux légumes dessinés" },
   { href: "/#projets", kicker: "Les projets", title: "Identités et sites réalisés", desc: "Gdunan, Ewa FLR, Elo Ab, Duova et les autres projets du studio.", img: "/img/projets/gd-monogramme-declinaisons.webp", alt: "Le monogramme Gdunan décliné" },
   { href: "/realisations/elo-ab", kicker: "Une refonte", title: "Elo Ab, couturière", desc: "Une identité qui existait déjà, refaite pour montrer enfin le métier.", img: "/img/projets/elo-2.webp", alt: "Le logo Elo Ab" },
 ];
