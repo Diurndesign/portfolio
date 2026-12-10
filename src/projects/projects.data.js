@@ -259,7 +259,7 @@ export const projects = [
           { src: "/img/realisations/pressing-azur-eco/planche.webp", alt: "Planche : alphabet, couleurs et déclinaisons", width: 1080, height: 1350 },
           { src: "/img/realisations/pressing-azur-eco/tickets-de-depot-v2.webp", alt: "Tickets de dépôt Azur Eco, le logo et l'emblème", width: 2304, height: 1536 },
           { src: "/img/realisations/pressing-azur-eco/vitrine.webp", alt: "Mise en situation : la vitrine du pressing", width: 1600, height: 1205 },
-          { src: "/img/realisations/pressing-azur-eco/housse.webp", alt: "Mise en situation : la housse d'un vêtement rendu", width: 1600, height: 1205 },
+          { src: "/img/realisations/pressing-azur-eco/housse.webp", alt: "Mise en situation : la housse d'un vêtement rendu, à l'emblème", width: 1600, height: 1205 },
           { src: "/img/realisations/pressing-azur-eco/chemise-pliee.webp", alt: "Mise en situation : la bande d'une chemise pliée", width: 1600, height: 1205 },
         ],
       },

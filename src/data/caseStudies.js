@@ -1123,7 +1123,6 @@ export const caseStudies = [
           "<span class=\"cs-inspired\">Ce qui m'a inspiré</span>Les mascottes des années 30, et Cuphead. C'est un style qui traverse le temps et se reconnaît tout de suite. Il rend une chose banale plus ludique.",
         ],
         images: [
-          { src: "/img/realisations/pressing-azur-eco/mascotte.webp", half: true, alt: "La mascotte du Pressing Azur Eco : un personnage-boîte qui soulève son chapeau en marchant", width: 1024, height: 1024 },
           { src: "/img/realisations/pressing-azur-eco/mascotte-nom.webp", alt: "La mascotte avec AZUR ECO à la verticale, Lavage, Nettoyage, Repassage et les quatre couleurs", width: 1080, height: 1350 },
         ],
       },
@@ -1151,8 +1150,6 @@ export const caseStudies = [
         images: [
           { src: "/img/realisations/pressing-azur-eco/embleme-clair.webp", alt: "L'emblème Azur Eco en bleu nuit sur fond clair", width: 1080, height: 1350 },
           { src: "/img/realisations/pressing-azur-eco/embleme-gris.webp", alt: "L'emblème Azur Eco en blanc sur fond gris bleu", width: 1080, height: 1350 },
-          { src: "/img/realisations/pressing-azur-eco/embleme-nuit.webp", half: true, alt: "L'emblème Azur Eco en gris bleu sur fond bleu nuit", width: 500, height: 500 },
-          { src: "/img/realisations/pressing-azur-eco/embleme-sauge.webp", half: true, alt: "L'emblème Azur Eco en sauge sur fond crème", width: 500, height: 500 },
         ],
       },
       {
@@ -1181,9 +1178,8 @@ export const caseStudies = [
         ],
         images: [
           { src: "/img/realisations/pressing-azur-eco/vitrine.webp", alt: "Mise en situation : la vitrine d'un pressing dans une rue de Nice, le logo sur la vitre dépolie et l'emblème sur le store", width: 1600, height: 1205, full: true },
-          { src: "/img/realisations/pressing-azur-eco/housse.webp", alt: "Mise en situation : la housse d'un vêtement rendu, imprimée du logo Azur Eco", width: 1600, height: 1205, full: true },
           { src: "/img/realisations/pressing-azur-eco/chemise-pliee.webp", alt: "Mise en situation : une chemise pliée tenue par une bande à l'emblème et au nom Azur Eco", width: 1600, height: 1205, full: true },
-          { src: "/img/realisations/pressing-azur-eco/etiquette-dessin.webp", alt: "L'étiquette : la mascotte debout sur l'emblème", width: 1080, height: 1350 },
+          { src: "/img/realisations/pressing-azur-eco/housse.webp", alt: "Mise en situation : la housse d'un vêtement rendu, imprimée de l'emblème Azur Eco", width: 1600, height: 1205, full: true },
           { src: "/img/realisations/pressing-azur-eco/etiquette-photo.webp", alt: "L'étiquette imprimée, accrochée par une ficelle, posée sur une table claire", width: 1080, height: 1350 },
         ],
       },
