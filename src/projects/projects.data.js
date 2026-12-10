@@ -46,6 +46,8 @@ export const projects = [
           { src: "/img/realisations/duova/dash.webp", alt: "Le tableau de bord de Duova sur ordinateur", width: 1800, height: 1181 },
           { src: "/img/realisations/duova/phones.webp", alt: "Trois écrans de Duova vus par le client sur téléphone", width: 1800, height: 1238 },
           { src: "/img/realisations/duova/construction.webp", alt: "Construction du symbole Duova", width: 1800, height: 1125 },
+          { src: "/img/realisations/duova/bureau.webp", alt: "Mise en situation : le tableau de bord Duova sur l'ordinateur d'un studio", width: 1600, height: 1205 },
+          { src: "/img/realisations/duova/telephone.webp", alt: "Mise en situation : l'espace client Duova sur un téléphone posé sur une table", width: 1600, height: 1205 },
         ],
       },
     },
@@ -111,7 +113,9 @@ export const projects = [
       gallery: {
         screens: false,
         images: [
+          { src: "/img/projets/bcorner-telephone.webp", alt: "Mise en situation : l'accueil du site sur un téléphone posé, à côté d'un vernis et d'un crayon à sourcils", width: 1600, height: 1205 },
           { src: "/img/projets/bcorner-mockup.webp", alt: "Le site The Beauty Corner by Alex présenté sur ordinateur et mobile", width: 1080, height: 1080 },
+          { src: "/img/projets/bcorner-accueil-institut.webp", alt: "Mise en situation : le site ouvert sur un ordinateur, dans l'institut", width: 1600, height: 1205 },
           { src: "/img/projets/bcorner-2.webp", alt: "Section des prestations de l'institut, soirée beauté entre amies", width: 1543, height: 753 },
           { src: "/img/projets/bcorner-avant-apres.webp", alt: "Comparateur avant/après du site The Beauty Corner, curseur à faire glisser", width: 974, height: 784 },
         ],
