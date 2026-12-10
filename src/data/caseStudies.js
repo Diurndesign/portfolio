@@ -309,8 +309,8 @@ export const caseStudies = [
           "C'est aussi ce que Duova montre de la méthode du studio&nbsp;: un nom réfléchi, un symbole construit, une palette tenue, et un produit pensé jusqu'au dernier écran.",
         ],
         images: [
-          { src: "/img/realisations/duova/bureau.webp", alt: "Mise en situation : le tableau de bord Duova ouvert sur l'ordinateur d'un studio, à côté d'un croquis du symbole", width: 1600, height: 1205 },
-          { src: "/img/realisations/duova/boulangerie.webp", alt: "Mise en situation : une boulangère valide une piste de logo depuis son téléphone, dans son espace Duova", width: 1600, height: 1205 },
+          { src: "/img/realisations/duova/bureau.webp", alt: "Mise en situation : le tableau de bord Duova ouvert sur l'ordinateur du studio, à côté d'un croquis du symbole et des cartes de Diurn Studio", width: 1600, height: 1205 },
+          { src: "/img/realisations/duova/telephone.webp", alt: "Mise en situation : un téléphone posé sur une table, ouvert sur l'espace client Duova et la piste de logo à valider", width: 1600, height: 1205 },
         ],
       },
     ],
@@ -560,7 +560,7 @@ export const caseStudies = [
     intro: "Avant une dermopigmentation des sourcils, une cliente veut être rassurée&nbsp;: voir des résultats, lire des avis. Alexandra, esthéticienne depuis vingt ans, tient The Beauty Corner, un institut de beauté à Nice&nbsp;; ses clientes la découvraient sur Instagram, mais il lui manquait un site à elle. J'ai conçu et codé ce site internet&nbsp;: à son image, qu'elle met à jour seule, et qui l'aide à être trouvée sur Google.",
     hero: {
       src: "/img/projets/bcorner-telephone.webp",
-      alt: "Mise en situation : l'accueil du site The Beauty Corner sur un téléphone tenu dans un institut de beauté",
+      alt: "Mise en situation : l'accueil du site The Beauty Corner sur un téléphone posé sur un linge, à côté d'un vernis nude et d'un crayon à sourcils",
       width: 1600,
       height: 1205,
     },
@@ -684,7 +684,7 @@ export const caseStudies = [
           "Une nouvelle cliente trouve au même endroit tout ce qui la décide : les prestations, les résultats en avant/après, les avis et le bouton pour réserver sur Planity.",
         ],
         images: [
-          { src: "/img/projets/bcorner-accueil-institut.webp", alt: "Mise en situation : le site The Beauty Corner ouvert sur un ordinateur, sur le comptoir d'accueil d'un institut", width: 1600, height: 1205 },
+          { src: "/img/projets/bcorner-accueil-institut.webp", alt: "Mise en situation : le site The Beauty Corner ouvert sur un ordinateur, sur une table en travertin dans l'institut", width: 1600, height: 1205 },
         ],
       },
     ],
