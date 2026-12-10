@@ -308,6 +308,10 @@ export const caseStudies = [
           "Chaque nouveau client de Diurn Studio aura son espace Duova&nbsp;: les pistes à valider, le devis à signer, les étapes du projet, au même endroit.",
           "C'est aussi ce que Duova montre de la méthode du studio&nbsp;: un nom réfléchi, un symbole construit, une palette tenue, et un produit pensé jusqu'au dernier écran.",
         ],
+        images: [
+          { src: "/img/realisations/duova/bureau.webp", alt: "Mise en situation : le tableau de bord Duova ouvert sur l'ordinateur d'un studio, à côté d'un croquis du symbole", width: 1600, height: 1205 },
+          { src: "/img/realisations/duova/boulangerie.webp", alt: "Mise en situation : une boulangère valide une piste de logo depuis son téléphone, dans son espace Duova", width: 1600, height: 1205 },
+        ],
       },
     ],
     related: [
@@ -555,10 +559,10 @@ export const caseStudies = [
     h1: "The Beauty Corner : le site d'un institut de beauté à Nice",
     intro: "Avant une dermopigmentation des sourcils, une cliente veut être rassurée&nbsp;: voir des résultats, lire des avis. Alexandra, esthéticienne depuis vingt ans, tient The Beauty Corner, un institut de beauté à Nice&nbsp;; ses clientes la découvraient sur Instagram, mais il lui manquait un site à elle. J'ai conçu et codé ce site internet&nbsp;: à son image, qu'elle met à jour seule, et qui l'aide à être trouvée sur Google.",
     hero: {
-      src: "/img/projets/bcorner-mockup.webp",
-      alt: "Le site The Beauty Corner by Alex présenté sur ordinateur et mobile",
-      width: 1080,
-      height: 1080,
+      src: "/img/projets/bcorner-telephone.webp",
+      alt: "Mise en situation : l'accueil du site The Beauty Corner sur un téléphone tenu dans un institut de beauté",
+      width: 1600,
+      height: 1205,
     },
     facts: [
       { label: "Client", value: "The Beauty Corner by Alex" },
@@ -678,6 +682,9 @@ export const caseStudies = [
         paragraphs: [
           "Le site a été livré en deux semaines. Le site, l'hébergement et le nom de domaine sont au nom d'Alexandra : elle en est propriétaire, et elle change ses photos seule depuis son espace d'administration.",
           "Une nouvelle cliente trouve au même endroit tout ce qui la décide : les prestations, les résultats en avant/après, les avis et le bouton pour réserver sur Planity.",
+        ],
+        images: [
+          { src: "/img/projets/bcorner-accueil-institut.webp", alt: "Mise en situation : le site The Beauty Corner ouvert sur un ordinateur, sur le comptoir d'accueil d'un institut", width: 1600, height: 1205 },
         ],
       },
     ],
