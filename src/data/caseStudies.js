@@ -1173,13 +1173,12 @@ export const caseStudies = [
         label: "Mises en situation",
         heading: "La mascotte dans le quartier.",
         paragraphs: [
-          "Pour voir le logo vivre, je l'ai posé sur les objets d'un pressing&nbsp;: la vitrine, la housse du vêtement rendu, la bande de la chemise pliée, l'étiquette accrochée au vêtement, et le ticket de dépôt avec son talon, en ouverture de cette page.",
+          "Pour voir le logo vivre, je l'ai posé sur les objets d'un pressing&nbsp;: la vitrine, la bande de la chemise pliée, l'étiquette accrochée au vêtement, et le ticket de dépôt avec son talon, en ouverture de cette page.",
           "Ce sont des mises en situation&nbsp;: des scènes composées pour vérifier que le logo reste lisible et reconnaissable, en grand comme en petit.",
         ],
         images: [
           { src: "/img/realisations/pressing-azur-eco/vitrine.webp", alt: "Mise en situation : la vitrine d'un pressing dans une rue de Nice, le logo sur la vitre dépolie et l'emblème sur le store", width: 1600, height: 1205, full: true },
           { src: "/img/realisations/pressing-azur-eco/chemise-pliee.webp", alt: "Mise en situation : une chemise pliée tenue par une bande à l'emblème et au nom Azur Eco", width: 1600, height: 1205, full: true },
-          { src: "/img/realisations/pressing-azur-eco/housse.webp", alt: "Mise en situation : la housse d'un vêtement rendu, imprimée de l'emblème Azur Eco", width: 1600, height: 1205, full: true },
           { src: "/img/realisations/pressing-azur-eco/etiquette-photo.webp", alt: "L'étiquette imprimée, accrochée par une ficelle, posée sur une table claire", width: 1080, height: 1350 },
         ],
       },
