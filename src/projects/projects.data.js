@@ -290,6 +290,9 @@ export const projects = [
         images: [
           { src: "/img/projets/elo-1.webp", alt: "Logotype Elo Ab avec l'aiguille et le fil dans les lettres", width: 1006, height: 775 },
           { src: "/img/projets/elo-2.webp", alt: "Logo Elo sur marbre avec un ruban gansé griffé", width: 1184, height: 912 },
+          { src: "/img/projets/elo-colis.webp", alt: "Mise en situation : colis d'une création, papier de soie, ruban et carte « Cousu main pour vous »", width: 1599, height: 1205 },
+          { src: "/img/projets/elo-etiquette.webp", alt: "Mise en situation : étiquette tissée Elo cousue dans un col", width: 1600, height: 1205 },
+          { src: "/img/projets/elo-tampon.webp", alt: "Mise en situation : tampon Elo sur une pochette en kraft", width: 1600, height: 1205 },
           { src: "/img/projets/elo-3.webp", alt: "Composition florale avec le logo Elo Ab", width: 1062, height: 1332 },
         ],
       },
@@ -305,8 +308,8 @@ export const projects = [
     tags: ["identite"],
     tone: "nb",
     img: {
-      src: "/img/projets-mosaique/ewa-5-nb-hd.webp",
-      alt: "Univers de marque Ewa FLR : tote bag, menu et légumes de saison",
+      src: "/img/projets-mosaique/ewa-assiette-nb-hd.webp",
+      alt: "Ewa FLR : assiette en verre gris-bleu comme une pierre, betterave rôtie et chèvre frais",
       width: 2102,
       height: 1400,
     },
@@ -321,11 +324,13 @@ export const projects = [
       gallery: {
         screens: false,
         images: [
-          { src: "/img/projets/ewa-5.webp", alt: "Univers de marque Ewa FLR : tote bag, menu et légumes de saison", width: 1264, height: 842 },
+          { src: "/img/projets/ewa-assiette.webp", alt: "Mise en situation : assiette en verre gris-bleu comme une pierre, betterave rôtie et chèvre frais", width: 1599, height: 1205 },
+          { src: "/img/projets/ewa-tote.webp", alt: "Mise en situation : tote bag bleu béton, légumes dessinés et « La saison d'abord »", width: 1600, height: 1993 },
           { src: "/img/projets/ewa-1.webp", alt: "Image de situation : la cheffe Ewa avec une cagette de légumes", width: 1080, height: 1350 },
           { src: "/img/projets/ewa-2.webp", alt: "Cartes de visite recto-verso", width: 1600, height: 1200 },
           { src: "/img/projets/ewa-3.webp", alt: "Tablier bleu béton avec le logo", width: 1600, height: 1067 },
           { src: "/img/projets/ewa-4.webp", alt: "Planche d'identité : couleur, situation et typographie", width: 1600, height: 2263 },
+          { src: "/img/projets/ewa-carte-saison.webp", alt: "Mise en situation : carte de saison dans une serviette en lin bleu béton", width: 1599, height: 1205 },
         ],
       },
     },
